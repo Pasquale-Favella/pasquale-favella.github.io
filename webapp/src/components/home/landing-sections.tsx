@@ -1,104 +1,75 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { BlogPostList, type BlogPostSummary } from "@/components/blog/post-list";
 import { EditorialArtwork } from "@/components/home/editorial-motion";
-import { WatchtowerPreview } from "@/components/home/watchtower-preview";
+import { ProjectStage } from "@/components/home/project-stage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { siteConfig } from "@/config/site";
 import type { RepositoryProject } from "@/lib/projects";
 
 type LandingSectionsProps = {
   featured: RepositoryProject;
   work: RepositoryProject[];
-  lab: RepositoryProject[];
   posts: BlogPostSummary[];
 };
 
-const section = "scroll-mt-8 border-t border-foreground/25 py-14 sm:py-20 lg:py-24";
-const heading = "font-editorial text-5xl leading-none tracking-[-0.065em] sm:text-6xl lg:text-7xl";
-const projectLink = "h-auto min-h-11 justify-start px-0 text-link hover:text-primary";
+const section = "mx-auto w-full max-w-360";
+const heading = "font-editorial text-[clamp(3.4rem,8vw,8.4rem)] leading-[0.87] tracking-[-0.075em]";
 
-function ProjectCard({ project, artwork }: { project: RepositoryProject; artwork: "landscape" | "writing" }) {
+function ProjectLinks({ projects }: { projects: RepositoryProject[] }) {
   return (
-    <Card className="overflow-hidden rounded-xl border-foreground/20 bg-background pt-0 shadow-none">
-      <EditorialArtwork artwork={artwork} className="aspect-4/1 max-h-44 w-full" />
-      <CardHeader className="gap-2">
-        <CardTitle><h3 className="font-editorial text-3xl leading-tight tracking-tight">{project.title}</h3></CardTitle>
-        {project.description && <CardDescription className="text-base leading-relaxed">{project.description}</CardDescription>}
-      </CardHeader>
-      <CardContent>
-        <Button asChild variant="link" className={projectLink}>
-          <a href={project.url}>View repository <ArrowUpRight aria-hidden="true" /></a>
-        </Button>
-      </CardContent>
-    </Card>
+    <ul className="grid gap-x-16 gap-y-8 md:grid-cols-2">
+      {projects.map((project) => (
+        <li key={project.url}>
+          <h3>
+            <Button asChild variant="link" className="group h-auto min-h-11 justify-start gap-4 px-0 text-left font-editorial text-4xl/none tracking-tight whitespace-normal text-foreground hover:text-primary hover:no-underline sm:text-5xl/none">
+              <a href={project.url}>
+                <span className="wrap-anywhere">{project.title}</span>
+                <ArrowUpRight aria-hidden="true" className="size-5 text-primary motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
+              </a>
+            </Button>
+          </h3>
+          {project.description && <p className="mt-2 max-w-[48ch] text-sm leading-relaxed text-muted-foreground sm:text-base">{project.description}</p>}
+        </li>
+      ))}
+    </ul>
   );
 }
 
-export function LandingSections({ featured, work, lab, posts }: LandingSectionsProps) {
-  const { author, contact, github } = siteConfig;
+export function LandingSections({ featured, work, posts }: LandingSectionsProps) {
   return (
-    <div className="mx-auto max-w-360">
+    <>
       <section id="work" className={section} aria-labelledby="work-heading">
-        <h2 id="work-heading" className={heading}>Selected work</h2>
-        <div className="mt-9 grid items-center gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
-          <div>
-            <h3 className="font-editorial text-4xl leading-none tracking-[-0.055em] sm:text-5xl">{featured.title}</h3>
-            {featured.description && <p className="mt-5 max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg">{featured.description}</p>}
+        <h2 id="work-heading" className={heading}>Selected <em className="text-primary">work</em></h2>
+        <div className="mt-7 sm:mt-10">
+          <ProjectStage>
+            <h3 className="font-editorial text-[clamp(2.8rem,5vw,5.5rem)] leading-[0.93] tracking-[-0.065em] wrap-anywhere">{featured.title}</h3>
+            {featured.description && <p className="mt-4 max-w-[40ch] text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">{featured.description}</p>}
             {featured.topics.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Featured project topics">
-                {featured.topics.map((topic) => <li key={topic}><Badge variant="outline">{topic}</Badge></li>)}
+                {featured.topics.map((topic) => <li key={topic}><Badge variant="outline" className="min-h-7 border-link/30 text-xs text-link">{topic}</Badge></li>)}
               </ul>
             )}
-            <Button asChild variant="outline" className="mt-6 min-h-11 border-foreground/35 px-4">
-              <a href={featured.url}>View on GitHub <ArrowUpRight aria-hidden="true" /></a>
+            <Button asChild variant="link" className="group mt-4 min-h-11 justify-start gap-2 px-0 text-base text-link hover:text-primary">
+              <a href={featured.url}>Explore {featured.title} <ArrowUpRight aria-hidden="true" className="text-primary motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" /></a>
             </Button>
-          </div>
-          {siteConfig.featuredProject.repo === "watchtower" ? (
-            <WatchtowerPreview title={featured.title} />
-          ) : <EditorialArtwork artwork="landscape" className="aspect-2/1 w-full rounded-xl" />}
+          </ProjectStage>
         </div>
-        {work.length > 0 && (
-          <div className="mt-9 grid gap-5 sm:grid-cols-2">
-            {work.map((project) => <ProjectCard key={project.url} project={project} artwork="landscape" />)}
-          </div>
-        )}
+        {work.length > 0 && <div className="mt-9 sm:mt-12"><ProjectLinks projects={work} /></div>}
       </section>
 
       <section id="writing" className={section} aria-labelledby="writing-heading">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="writing-heading" className={heading}>Writing</h2>
-          <Button asChild variant="outline" className="min-h-11 border-foreground/35 px-4"><Link href="/blog">Article archive</Link></Button>
-        </div>
-        <div className="mt-9 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,24%)] lg:gap-16">
-          {posts.length > 0 ? <BlogPostList posts={posts} /> : <p>No articles published yet.</p>}
-          <EditorialArtwork artwork="writing" className="hidden aspect-square w-full rounded-xl lg:block" />
-        </div>
-      </section>
-
-      <section id="lab" className={section} aria-labelledby="lab-heading">
-        <h2 id="lab-heading" className={heading}>Lab</h2>
-        <div className="mt-9 grid gap-5 sm:grid-cols-2">
-          {lab.map((project, index) => <ProjectCard key={project.url} project={project} artwork={index % 2 === 0 ? "writing" : "landscape"} />)}
-        </div>
-      </section>
-
-      <section id="about" className={section} aria-labelledby="about-heading">
-        <div className="grid items-start gap-6 lg:grid-cols-[0.65fr_1fr] lg:gap-12">
-          <h2 id="about-heading" className={heading}>About</h2>
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-[clamp(2rem,6vw,6.25rem)]">
           <div>
-            <p className="max-w-[28ch] font-editorial text-3xl leading-tight tracking-tight sm:text-4xl">
-              I’m {author.name}, a software engineer building products, systems and interfaces.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild variant="outline" className="min-h-11 border-foreground/35 px-4"><a href={`https://github.com/${github.owner}`}>GitHub <ArrowUpRight aria-hidden="true" /></a></Button>
-              <Button asChild variant="outline" className="min-h-11 border-foreground/35 px-4"><a href={contact.linkedin}>LinkedIn <ArrowUpRight aria-hidden="true" /></a></Button>
-            </div>
+            <h2 id="writing-heading" className={heading}>Writing</h2>
+            <Button asChild variant="link" className="mt-4 h-11 gap-3 px-0 text-base text-link hover:text-primary">
+              <Link href="/blog">Article archive <ArrowRight aria-hidden="true" /></Link>
+            </Button>
+            <EditorialArtwork artwork="writing" className="mt-5 hidden aspect-[1.85] w-full rounded-bl-[3rem] rounded-tr-[3rem] lg:block" />
           </div>
+          {posts.length > 0 ? <BlogPostList posts={posts} headingLevel={3} /> : <p>No articles published yet.</p>}
         </div>
       </section>
-    </div>
+    </>
   );
 }

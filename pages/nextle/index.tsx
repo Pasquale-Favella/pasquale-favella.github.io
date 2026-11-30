@@ -31,7 +31,7 @@ const NextlePage : React.FC<Props>  = ({ words })=> {
 }
 
 export const getStaticProps: GetStaticProps<Props> = async () => {
-  const {data : words} = await GithubService.getNextleWords();
+  const words = await GithubService.getNextleWords();
     
   return {
     props: {

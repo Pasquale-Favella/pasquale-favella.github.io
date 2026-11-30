@@ -31,9 +31,15 @@ export function SiteCommandMenu() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button type="button" variant="outline" className="h-10 gap-2 border-border bg-background/80 px-2.5" aria-label="Open command menu" aria-keyshortcuts="Control+K Meta+K">
+        <Button
+          type="button"
+          variant="ghost"
+          className="size-10 rounded-full border-border/60 bg-transparent text-muted-foreground hover:border-border hover:bg-accent/25 aria-expanded:bg-accent/25 dark:hover:bg-accent/25 md:w-auto md:gap-2 md:px-3 motion-reduce:transition-none"
+          aria-label="Open command menu"
+          aria-keyshortcuts="Control+K Meta+K"
+        >
           <Search className="size-4" aria-hidden="true" />
-          <Kbd className="hidden bg-transparent px-0 md:inline-flex" aria-hidden="true">Ctrl / ⌘ K</Kbd>
+          <Kbd className="hidden bg-transparent px-0 text-current md:inline-flex" aria-hidden="true">Ctrl / ⌘ K</Kbd>
         </Button>
       </DialogTrigger>
       <DialogContent className="gap-0 overflow-hidden border-border bg-popover p-0 sm:max-w-xl" showCloseButton={false}>

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import type { BlogPost } from "@/lib/blog";
@@ -9,24 +10,26 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
-export function BlogPostList({ posts }: { posts: readonly BlogPostSummary[] }) {
+export function BlogPostList({ posts, headingLevel = 2 }: { posts: readonly BlogPostSummary[]; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
-    <ul className="divide-y border-y" aria-label="Articles">
+    <ul className="grid gap-9 sm:gap-11" aria-label="Articles">
       {posts.map((post) => (
         <li key={post.number}>
-          <article className="grid gap-2 py-6 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5 sm:py-8">
-            <time dateTime={post.createdAt} className="text-sm text-muted-foreground sm:mt-1.5">
+          <article className="grid gap-2 sm:gap-3">
+            <time dateTime={post.createdAt} className="text-[0.69rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
               {dateFormatter.format(new Date(post.createdAt))}
             </time>
             <div className="min-w-0 space-y-2.5">
-              <h2 className="font-heading text-2xl leading-tight tracking-tight sm:text-3xl">
+              <Heading className="font-editorial text-[clamp(1.65rem,3.1vw,2.65rem)] leading-[1.04] tracking-[-0.045em]">
                 <Link
                   href={`/blog/${post.number}`}
-                  className="rounded-sm wrap-anywhere underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="group/article flex items-start justify-between gap-3 rounded-sm wrap-anywhere hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
-                  {post.title}
+                  <span>{post.title}</span>
+                  <ArrowUpRight aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary motion-safe:transition-transform motion-safe:group-hover/article:translate-x-0.5 motion-safe:group-hover/article:-translate-y-0.5" />
                 </Link>
-              </h2>
+              </Heading>
               {post.description && (
                 <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {post.description}
@@ -36,7 +39,9 @@ export function BlogPostList({ posts }: { posts: readonly BlogPostSummary[] }) {
                 <ul aria-label="Tags" className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <li key={tag}>
-                      <Badge variant="outline" className="h-auto min-h-6 text-muted-foreground">{tag}</Badge>
+                      <Badge asChild variant="outline" className="h-auto min-h-7 border-link/20 bg-background/60 text-xs text-link hover:border-primary/50 hover:text-primary">
+                        <Link href={{ pathname: "/blog", query: { tag } }}>{tag}</Link>
+                      </Badge>
                     </li>
                   ))}
                 </ul>

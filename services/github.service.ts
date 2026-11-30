@@ -58,7 +58,12 @@ const getAllRepos = async ()=>{
 
 const getNextleWords = async ()=>{
     const {data : gistResponse } = await api.get<NextleGist>(`gists/${GitOwner.nextle_gist_id}`);
-    return await axios.get<string[]>(gistResponse.files["words.json"].raw_url)
+    const file = gistResponse.files["words.json"];
+    if (!file.truncated && typeof file.content === "string") {
+        return JSON.parse(file.content) as string[];
+    }
+    const { data } = await axios.get<string[]>(file.raw_url);
+    return data;
 }
 
 const GithubService = {

@@ -8,7 +8,7 @@
 @theme inline {
     --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
     --font-heading: "Instrument Serif", Georgia, serif;
-    --font-editorial: "Bodoni Moda Variable", "Times New Roman", serif;
+    --font-editorial: var(--editorial-serif);
     --color-link: var(--link);
     --color-vermilion: var(--vermilion);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -53,10 +53,12 @@
 
 @layer components {
   .typeset-editorial {
-    --typeset-font-heading: "Instrument Serif", Georgia, serif;
+    --typeset-font-heading: var(--editorial-serif);
     --typeset-size: 1rem;
     --typeset-leading: 1.8;
     --typeset-flow: 1.35em;
+    --syntax-string: #276544;
+    --syntax-number: #664187;
 
     @media (min-width: 48rem) {
       --typeset-size: 1.125rem;
@@ -70,9 +72,41 @@
   .typeset-editorial :where(a) {
     @apply text-link hover:text-primary;
   }
+
+  .dark .typeset-editorial {
+    --syntax-string: #9ad2a8;
+    --syntax-number: #d6b0f4;
+  }
+
+  .typeset-editorial :where(.article-permalink) {
+    @apply ml-2 rounded-sm px-1 font-mono text-sm text-muted-foreground no-underline hover:text-primary focus-visible:outline-2 focus-visible:outline-ring;
+  }
+
+  .typeset-editorial :where(.hljs-comment, .hljs-quote) {
+    @apply text-muted-foreground italic;
+  }
+
+  .typeset-editorial :where(.hljs-keyword, .hljs-selector-tag, .hljs-meta) {
+    @apply text-primary;
+  }
+
+  .typeset-editorial :where(.hljs-title, .hljs-type, .hljs-attr, .hljs-tag, .hljs-built_in) {
+    @apply text-link;
+  }
+
+  .typeset-editorial :where(.hljs-string, .hljs-regexp, .hljs-symbol) {
+    color: var(--syntax-string);
+  }
+
+  .typeset-editorial :where(.hljs-number, .hljs-literal, .hljs-variable.constant_) {
+    color: var(--syntax-number);
+  }
 }
 
 :root {
+    --site-gutter: clamp(1.25rem, 3.65vw, 4.5rem);
+    --site-header-height: clamp(4.5rem, 9.5vh, 6rem);
+    --editorial-serif: "Bodoni Moda Variable", "Times New Roman", serif;
     --background: #fbf0e4;
     --foreground: #101324;
     --card: #fefefe;
@@ -134,7 +168,7 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
   html {
-    @apply scheme-light;
+    @apply scheme-light scroll-pt-24;
   }
   html.dark {
     @apply scheme-dark;

@@ -1,4 +1,4 @@
-export type Artwork = "field" | "landscape" | "writing";
+export type Artwork = "field" | "landscape" | "writing" | "contours";
 
 type Frame = {
   width: number;
@@ -17,9 +17,12 @@ const navy = "#101c4a";
 
 // The spine follows the blue-to-red sweep in the homepage reference.
 const spine = [
-  [0.035, 0.87], [0.19, 0.865], [0.34, 0.815], [0.45, 0.71],
-  [0.57, 0.63], [0.7, 0.53], [0.715, 0.435], [0.649, 0.347],
-  [0.72, 0.268], [0.85, 0.19], [0.895, 0.105], [0.95, 0.015],
+  [0.025, 0.91, 0.026], [0.18, 0.9, 0.038], [0.27, 0.91, 0.031],
+  [0.38, 0.88, 0.038], [0.445, 0.814, 0.06], [0.51, 0.766, 0.043],
+  [0.57, 0.719, 0.097], [0.648, 0.652, 0.106], [0.695, 0.567, 0.063],
+  [0.701, 0.491, 0.043], [0.669, 0.41, 0.067], [0.634, 0.343, 0.104],
+  [0.684, 0.29, 0.083], [0.765, 0.24, 0.046], [0.83, 0.181, 0.078],
+  [0.878, 0.085, 0.106], [0.907, -0.065, 0.112],
 ];
 
 function interpolate(values: number[], t: number) {
@@ -40,7 +43,8 @@ function interpolate(values: number[], t: number) {
 
 const horizontal = spine.map(([x]) => x);
 const vertical = spine.map(([, y]) => y);
-const sampleCount = 132;
+const widths = spine.map(([, , spread]) => spread);
+const sampleCount = 152;
 const samples = Array.from({ length: sampleCount + 1 }, (_, index) => {
   const t = index / sampleCount;
   const before = Math.max(0, t - 0.003);
@@ -48,11 +52,10 @@ const samples = Array.from({ length: sampleCount + 1 }, (_, index) => {
   const dx = interpolate(horizontal, after) - interpolate(horizontal, before);
   const dy = interpolate(vertical, after) - interpolate(vertical, before);
   const distance = Math.hypot(dx, dy);
-  const flare = Math.exp(-(((t - 0.91) / 0.095) ** 2));
   return {
     t, x: interpolate(horizontal, t), y: interpolate(vertical, t),
     nx: -dy / distance, ny: dx / distance,
-    spread: 0.029 + 0.053 * Math.sin(Math.PI * t) ** 2 + 0.026 * Math.sin(t * tau * 2.1) ** 2 + 0.032 * flare,
+    spread: interpolate(widths, t),
   };
 });
 
@@ -69,15 +72,15 @@ function createInkParticles() {
     radius: number;
   }[]);
 
-  for (let index = 0; index < 10800; index++) {
-    const diffuse = random();
-    const core = diffuse < 0.56;
-    const center = diffuse < 0.23 ? 0.28 : 0.63 + 0.12 * random();
-    const t = core ? center + (random() + random() - 1) * 0.15 : random();
-    const offset = (random() + random() + random() - 1.5) * (core ? 0.67 : 2.95);
-    const radius = 0.42 + random() ** 4 * 2.02;
-    const hue = t + (random() - 0.5) * 0.25;
-    const color = hue < 0.34 ? 0 : hue < 0.48 ? 1 : hue < 0.62 ? 2 : 3;
+  for (let index = 0; index < 18500; index++) {
+    const layer = random();
+    const core = layer < 0.78;
+    const center = layer < 0.27 ? 0.26 : layer < 0.53 ? 0.43 + random() * 0.16 : 0.68 + random() * 0.16;
+    const t = core ? center + (random() + random() - 1) * 0.12 : random();
+    const offset = (random() + random() + random() - 1.5) * (core ? 0.73 : 3.45);
+    const radius = 0.38 + random() ** 5 * (core ? 1.48 : 2.42);
+    const hue = t + (random() - 0.5) * 0.18 - offset * 0.12;
+    const color = hue < 0.35 ? 0 : hue < 0.47 ? 1 : hue < 0.6 ? 2 : 3;
     groups[color * 2 + Number(radius > 0.95)].push({
       sample: Math.floor(t * sampleCount), offset, radius, wobble: random() * tau,
     });
@@ -87,7 +90,7 @@ function createInkParticles() {
 }
 
 const inkParticles = createInkParticles();
-const inkColors = [ultramarine, navy, "#a13231", vermilion];
+const inkColors = [ultramarine, navy, "#932618", "#f2340b"];
 const darkInkColors = ["#709fff", "#7795d3", "#ed755b", "#ff7851"];
 
 function addInkWash(context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string) {
@@ -137,31 +140,32 @@ function drawField(context: CanvasRenderingContext2D, { width, height, phase, po
     };
   });
 
-  for (const t of [0.21, 0.27, 0.35, 0.64, 0.72, 0.81]) {
+  for (const t of [0.26, 0.48, 0.61, 0.72, 0.83]) {
     const point = flow[Math.round(t * sampleCount)];
     const warm = t > 0.5;
-    const wash = warm ? (dark ? "#fb5a3773" : "#ff542b66") : (dark ? "#406ffc5c" : "#18379053");
-    addInkWash(context, point.x, point.y, unit * (warm ? 0.125 : 0.085), wash);
+    const wash = warm ? (dark ? "#fb5a3762" : "#ff572946") : (dark ? "#406ffc48" : "#173c9039");
+    addInkWash(context, point.x, point.y, unit * (warm ? 0.135 : 0.095), wash);
   }
 
   const ink = context.createLinearGradient(width * 0.25, height * 0.82, width * 0.82, height * 0.17);
   ink.addColorStop(0, "transparent");
-  ink.addColorStop(0.3, dark ? darkInkColors[0] : ultramarine);
-  ink.addColorStop(0.49, dark ? "#c882b1" : "#70324d");
-  ink.addColorStop(0.65, dark ? darkInkColors[3] : "#d9301b");
-  ink.addColorStop(1, dark ? "#ff825bd9" : "#f04422b3");
+  ink.addColorStop(0.22, dark ? darkInkColors[0] : ultramarine);
+  ink.addColorStop(0.46, dark ? "#b576aa" : "#572338");
+  ink.addColorStop(0.66, dark ? darkInkColors[3] : "#d8280d");
+  ink.addColorStop(1, dark ? "#ff825be5" : "#f64a13dd");
   context.strokeStyle = ink;
-  context.lineWidth = 0.65;
-  const strandCount = size < 1 ? 36 : 64;
+  context.lineWidth = 0.64;
+  const strandCount = size < 1 ? 44 : 84;
 
   for (let index = 0; index < strandCount; index++) {
-    const lateral = index / (strandCount - 1) * 2 - 1;
-    context.globalAlpha = 0.24 + (1 - Math.abs(lateral)) * 0.38;
+    const lateral = (index + 0.5) / strandCount * 2 - 1;
+    context.globalAlpha = 0.14 + (1 - Math.abs(lateral)) * 0.48;
     context.beginPath();
     for (const point of flow) {
-      const fan = Math.cos(point.t * 9 + lateral * 1.5 + Math.sin(phase) * 0.2);
-      const offset = lateral * point.spread * (0.46 + Math.abs(fan));
-      const drift = point.spread * 0.42 * lateral * Math.sin(point.t * 14 + phase);
+      const twist = point.t * 15 + lateral * 0.83 + 0.32 * Math.sin(phase - point.t * 6);
+      const curl = Math.sin(Math.PI * point.t);
+      const offset = point.spread * lateral * (0.5 + curl * (0.86 + Math.cos(twist)));
+      const drift = point.spread * lateral * (0.34 + curl * 0.50) * Math.sin(twist);
       const x = point.x + point.nx * offset - point.ny * drift;
       const y = point.y + point.ny * offset + point.nx * drift;
       if (point === flow[0]) context.moveTo(x, y);
@@ -172,11 +176,11 @@ function drawField(context: CanvasRenderingContext2D, { width, height, phase, po
 
   inkParticles.forEach((particles, group) => {
     context.fillStyle = (dark ? darkInkColors : inkColors)[Math.floor(group / 2)];
-    context.globalAlpha = group % 2 ? 0.82 : 0.48;
+    context.globalAlpha = group % 2 ? 0.93 : 0.58;
     for (let index = 0; index < particles.length; index += size < 1 ? 2 : 1) {
       const particle = particles[index];
       const shimmer = Math.sin(phase * 2 + particle.wobble);
-      const drift = 7 * Math.sin(phase - particle.sample * 0.039 + particle.wobble * 0.4);
+      const drift = (particle.radius > 0.95 ? 8 : 5) * Math.sin(phase - particle.sample * 0.065 + particle.wobble * 0.42);
       const travelled = Math.max(0, Math.min(sampleCount - 0.01, particle.sample + drift));
       const segment = Math.floor(travelled);
       const fraction = travelled - segment;
@@ -261,7 +265,35 @@ function drawWriting(context: CanvasRenderingContext2D, { width, height, phase, 
   context.globalAlpha = 1;
 }
 
-const renderers = { field: drawField, landscape: drawLandscape, writing: drawWriting };
+function drawContours(context: CanvasRenderingContext2D, { width, height, phase, dark }: Frame) {
+  const ink = context.createLinearGradient(width * 0.23, height * 0.78, width * 0.78, height * 0.19);
+  ink.addColorStop(0, dark ? "#8cb7ff" : "#164381");
+  ink.addColorStop(0.46, dark ? "#c5b2e6" : "#534677");
+  ink.addColorStop(0.76, dark ? "#ff926d" : "#b63120");
+  ink.addColorStop(1, dark ? "#ffd2a4" : "#c54e27");
+  context.strokeStyle = ink;
+
+  for (let line = 0; line < 44; line++) {
+    const depth = (line + 3) / 46;
+    context.globalAlpha = (line % 5 === 0 ? 0.96 : 0.63) * (1 - depth * 0.44);
+    context.lineWidth = line % 5 === 0 ? 1.35 : 0.84;
+    context.beginPath();
+    for (let step = 0; step <= 120; step++) {
+      const angle = step / 120 * tau;
+      const bend = 1 + 0.21 * Math.sin(angle * 2 + depth * 3)
+        + 0.12 * Math.cos(angle * 3 - depth * 5 + phase)
+        + 0.045 * Math.sin(angle * 5 + depth * 8 - phase);
+      const x = width * (0.66 - 0.2 * depth + Math.cos(angle) * depth * 0.63 * bend);
+      const y = height * (0.37 + 0.21 * depth + Math.sin(angle) * depth * 0.55 * bend - Math.cos(angle) * depth * 0.22);
+      context.lineTo(x, y);
+    }
+    context.closePath();
+    context.stroke();
+  }
+  context.globalAlpha = 1;
+}
+
+const renderers = { field: drawField, landscape: drawLandscape, writing: drawWriting, contours: drawContours };
 
 export function drawArt(artwork: Artwork, context: CanvasRenderingContext2D, frame: Frame) {
   context.clearRect(0, 0, frame.width, frame.height);

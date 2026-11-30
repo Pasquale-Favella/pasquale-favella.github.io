@@ -26,15 +26,12 @@ export const siteConfig = {
     repo: "watchtower",
     topicLimit: 3,
   },
-  work: ["voxen"],
-  lab: ["munaciello", "next-concurrent-server-actions"],
+  work: ["voxen", "chimera"],
   exploring: "Local-first AI, agent tooling and product systems.",
   keyboard: { commandMenu: "Mod+K", toggleTheme: "Alt+Shift+T" },
   navigation: [
     { label: "Work", href: "/#work" },
     { label: "Writing", href: "/blog" },
-    { label: "Lab", href: "/#lab" },
-    { label: "About", href: "/#about" },
   ],
   contact: {
     linkedin: "https://it.linkedin.com/in/pasquale-favella-1a3682187",
@@ -42,6 +39,11 @@ export const siteConfig = {
   blog: {
     publicationLabel: "documentation",
     archivePageSize: 5,
+    comments: {
+      repoId: "R_kgDOIwHglw",
+      category: "Blog",
+      categoryId: "DIC_kwDOIwHgl84CTwhC",
+    },
   },
   socialImage: { width: 1200, height: 630 },
 } as const;

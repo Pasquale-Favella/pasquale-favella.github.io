@@ -18,11 +18,10 @@ export type RepositoryProject = Awaited<ReturnType<typeof getProject>>;
 
 export async function getLandingProjects() {
   const { owner, repo, topicLimit } = siteConfig.featuredProject;
-  const [featured, work, lab] = await Promise.all([
+  const [featured, work] = await Promise.all([
     getProject(owner, repo, topicLimit),
     Promise.all(siteConfig.work.map((name) => getProject(siteConfig.github.owner, name))),
-    Promise.all(siteConfig.lab.map((name) => getProject(siteConfig.github.owner, name))),
   ]);
 
-  return { featured, work, lab };
+  return { featured, work };
 }

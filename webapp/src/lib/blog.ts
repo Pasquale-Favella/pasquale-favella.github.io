@@ -14,8 +14,8 @@ export type BlogPost = {
   createdAt: string;
   updatedAt: string;
   tags: string[];
-  url: string;
   description: string;
+  metaDescription: string;
 };
 
 function excerpt(text: string) {
@@ -59,15 +59,17 @@ async function fetchBlogPosts(): Promise<BlogPost[]> {
     const labels = issue.labels.flatMap((label) => (typeof label === "string" ? label : label.name) || []);
     if (!labels.some((label) => label.toLowerCase() === publicationLabel)) continue;
 
-    const article = parseArticle(issue.body ?? "", issue.body_text ?? "", issue.number);
+    const markdown = issue.body ?? "";
+    const article = parseArticle(markdown, issue.body_text ?? "", issue.number);
     posts.set(issue.number, {
       ...article,
       number: issue.number,
       title: issue.title,
+      // The legacy blog takes everything before the first period in the raw issue body.
+      metaDescription: markdown.split(".", 1)[0].trim(),
       createdAt: issue.created_at,
       updatedAt: issue.updated_at,
       tags: labels.filter((label) => label.toLowerCase() !== publicationLabel),
-      url: issue.html_url,
     });
   }
 

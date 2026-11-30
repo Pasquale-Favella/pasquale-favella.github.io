@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/bodoni-moda/wght-italic.css";
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
@@ -13,8 +15,11 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: siteConfig.author.name, template: `${siteConfig.author.name} | %s` },
   description: siteConfig.description,
+  icons: { icon: new URL("/favicon.ico", siteUrl) },
   verification: { google: env.NEXT_PUBLIC_GOOGLE_VERIFICATION_CONTENT },
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: undefined };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

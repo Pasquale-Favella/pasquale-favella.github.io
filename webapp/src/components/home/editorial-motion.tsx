@@ -25,12 +25,12 @@ export function useEditorialClock() {
   return clock;
 }
 
-export function EditorialMotion({ children }: { children: ReactNode }) {
+export function EditorialMotion({ children, autoPlay = true }: { children: ReactNode; autoPlay?: boolean }) {
   const phase = useMotionValue(0);
   const { scrollY } = useScroll();
   const reducedMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
-  const playing = !paused && reducedMotion === false;
+  const playing = autoPlay && !paused && reducedMotion === false;
 
   useEffect(() => {
     if (!playing) return;
@@ -152,7 +152,9 @@ export function EditorialArtwork({ artwork, className }: { artwork: Artwork; cla
     });
     intersection.observe(canvas);
     const unsubscribe = phase.on("change", schedulePaint);
-    if (artwork === "field" && playing) window.addEventListener("pointermove", movePointer, { passive: true });
+    if (artwork === "field" && playing) {
+      window.addEventListener("pointermove", movePointer, { passive: true });
+    }
     resize();
 
     return () => {
