@@ -8,7 +8,7 @@ import { env } from "@/env";
 
 const GitHubClient = Octokit.plugin(retry);
 
-// Use the Node HTTP client directly so every static build reads fresh issues.
+// Use the Node HTTP client directly so every static build reads fresh GitHub data.
 const fetchGitHub = (...[url, options]: Parameters<typeof nodeFetch>) => nodeFetch(url, {
   ...options,
   signal: options?.signal ?? AbortSignal.timeout(15_000),
@@ -22,12 +22,12 @@ export const github = new GitHubClient({
   },
 });
 
-export function githubIssueHeaders() {
+export function githubHeaders(accept = "application/vnd.github+json") {
   const id = env.NEXT_PUBLIC_GITHUB_CLIENTID;
   const secret = env.NEXT_PUBLIC_GITHUB_SECRET;
 
   return {
-    accept: "application/vnd.github.full+json",
+    accept,
     "x-github-api-version": siteConfig.github.apiVersion,
     ...(id && secret && { authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}` }),
   };

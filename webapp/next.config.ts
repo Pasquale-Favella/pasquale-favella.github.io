@@ -3,10 +3,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  devIndicators: false,
   turbopack: {
     root: fileURLToPath(new URL(".", import.meta.url)),
     rules: {
-      "*.css": {
+      "globals.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

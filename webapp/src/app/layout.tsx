@@ -3,6 +3,7 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { AppTheme } from "@/components/theme";
 import { siteConfig } from "@/config/site";
 import { env } from "@/env";
 import { siteUrl } from "@/lib/site";
@@ -17,9 +18,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={siteConfig.language}>
+    <html lang={siteConfig.language} suppressHydrationWarning>
       <body>
-        <NuqsAdapter>{children}</NuqsAdapter>
+        <AppTheme>
+          <NuqsAdapter>{children}</NuqsAdapter>
+        </AppTheme>
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ const author = {
   monogram: "PF",
   role: "Software engineer",
 };
+const githubOwner = "Pasquale-Favella";
 
 export const siteConfig = {
   author: { ...author, name: `${author.firstName} ${author.lastName}` },
@@ -16,14 +17,20 @@ export const siteConfig = {
     emphasis: "interfaces",
   },
   github: {
-    owner: "Pasquale-Favella",
+    owner: githubOwner,
     repo: "pasquale-favella.github.io",
     apiVersion: "2026-03-10",
   },
+  featuredProject: {
+    owner: githubOwner,
+    repo: "watchtower",
+    topicLimit: 3,
+  },
+  exploring: "Local-first AI, agent tooling and product systems.",
+  keyboard: { toggleTheme: "Alt+Shift+T" },
   blog: {
     publicationLabel: "documentation",
     archivePageSize: 5,
-    latestPostCount: 3,
   },
   socialImage: { width: 1200, height: 630 },
 } as const;

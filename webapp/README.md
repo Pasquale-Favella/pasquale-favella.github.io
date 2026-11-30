@@ -24,12 +24,14 @@ L’output è in `webapp/out/` e può essere pubblicato su un host statico che s
 
 ## Blog e design
 
-- `src/app/(site)` condivide il layout tra `/`, `/blog` e `/blog/[slug]`. Le parentesi organizzano i file dell’App Router e lasciano gli URL pubblici invariati.
+- `src/app/(site)` raggruppa `/`, `/blog` e `/blog/[slug]`. Archivio e articoli condividono il layout di `/blog`.
 - `src/config/site.ts` raccoglie l’identità del sito, il repository GitHub, l’etichetta di pubblicazione e le dimensioni delle liste.
 - `src/lib/github.ts` configura Octokit con i retry. `src/lib/blog.ts` carica le issue chiuse con etichetta `documentation` di `Pasquale-Favella/pasquale-favella.github.io` e legge l’eventuale front matter YAML. La build conserva il numero issue negli indirizzi e genera una pagina per ogni articolo.
+- `siteConfig.featuredProject` seleziona il repository da mostrare in homepage. Octokit legge nome, link, descrizione e topic da GitHub.
 - Il layout radice ospita l’adapter nuqs. L’archivio esporta una prima pagina di articoli e usa `search`, `tag` e `page` nell’URL per ricerca, filtri e paginazione.
 - Il tema usa carta calda, inchiostro blu notte, vermiglio e pesca. Inter e Instrument Serif sono serviti localmente. Gli articoli usano Markdown GitHub Flavored con [shadcn Typeset](https://ui.shadcn.com/docs/typeset) e il preset `typeset-editorial`.
-- Il campo grafico della homepage usa [Motion](https://motion.dev/docs/react) per reagire al puntatore. Il canvas si ferma fuori vista e mostra un disegno fisso quando il sistema richiede movimento ridotto.
+- La homepage usa Bodoni Moda e illustrazioni generative ispirate al mockup in `newdesign/`. Una timeline di Motion sincronizza le tre illustrazioni. Il movimento si può mettere in pausa e rispetta la preferenza di sistema.
+- Il pulsante del tema alterna chiaro e scuro. La stessa azione è disponibile con `Alt+Shift+T` tramite TanStack Hotkeys. La prima visita segue il tema di sistema e la scelta viene salvata nel browser.
 
 ## SEO
 

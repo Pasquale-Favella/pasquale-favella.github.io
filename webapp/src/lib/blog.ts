@@ -3,7 +3,7 @@ import "server-only";
 import frontMatter from "front-matter";
 import { cache } from "react";
 import { siteConfig } from "@/config/site";
-import { github, githubIssueHeaders } from "@/lib/github";
+import { github, githubHeaders } from "@/lib/github";
 
 const publicationLabel = siteConfig.blog.publicationLabel.toLowerCase();
 
@@ -49,7 +49,7 @@ async function fetchBlogPosts(): Promise<BlogPost[]> {
     sort: "created",
     direction: "desc",
     per_page: 100,
-    headers: githubIssueHeaders(),
+    headers: githubHeaders("application/vnd.github.full+json"),
   });
 
   const posts = new Map<number, BlogPost>();
