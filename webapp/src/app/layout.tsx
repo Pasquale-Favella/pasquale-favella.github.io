@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { siteConfig } from "@/config/site";
+import { env } from "@/env";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Pasquale Favella",
-  description: "Portfolio e progetti di Pasquale Favella.",
+  metadataBase: siteUrl,
+  title: { default: siteConfig.author.name, template: `${siteConfig.author.name} | %s` },
+  description: siteConfig.description,
+  verification: { google: env.NEXT_PUBLIC_GOOGLE_VERIFICATION_CONTENT },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="it">
-      <body>{children}</body>
+    <html lang={siteConfig.language}>
+      <body>
+        <NuqsAdapter>{children}</NuqsAdapter>
+      </body>
     </html>
   );
 }

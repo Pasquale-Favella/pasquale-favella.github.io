@@ -1,10 +1,10 @@
-# Webapp di Pasquale Favella
+# Blogfolio di Pasquale Favella
 
-Base Next.js con App Router, TypeScript, Tailwind CSS 4 e shadcn/ui. Il progetto usa npm e ha un proprio `package-lock.json`.
+Sito statico con Next.js App Router, TypeScript, Tailwind CSS 4 e shadcn/ui.
 
-## Avvio locale
+## Sviluppo e build
 
-Con Node.js 20.9 o superiore, esegui dalla root del repository i seguenti comandi.
+Con Node.js 20.9 o superiore, dalla root del repository esegui questi comandi.
 
 ```bash
 cd webapp
@@ -12,18 +12,35 @@ npm ci
 npm run dev
 ```
 
-Apri l’indirizzo `Local` stampato da Next.js, di norma [localhost:3000](http://localhost:3000).
-
-## Struttura
-
-- `src/app` contiene le route, il layout e gli stili globali con i token del tema.
-- `src/components/ui` contiene i componenti shadcn/ui. La pagina iniziale usa `Button`.
-- `components.json` configura il preset Nova con Radix, la palette Neutral e gli alias `@/` verso `src/`.
-
-Per aggiungere un componente dalla cartella `webapp`, usa la CLI installata nel progetto.
+Per generare l’export di produzione e servirlo in locale dalla cartella `webapp`, esegui questi comandi.
 
 ```bash
-npm exec -- shadcn add input
+npm run lint
+npm run build
+npx --yes serve@14.2.8 out
 ```
 
-Esegui `npm run lint` per il lint e `npm run build` per la build di produzione. Per avviare la build in locale, esegui `npm start`.
+L’output è in `webapp/out/` e può essere pubblicato su un host statico che serva URL come `/blog/31` dal file `blog/31.html`. La pipeline GitHub Pages del sito attuale punta ancora alla root del repository.
+
+## Blog e design
+
+- `src/app/(site)` condivide il layout tra `/`, `/blog` e `/blog/[slug]`. Le parentesi organizzano i file dell’App Router e lasciano gli URL pubblici invariati.
+- `src/config/site.ts` raccoglie l’identità del sito, il repository GitHub, l’etichetta di pubblicazione e le dimensioni delle liste.
+- `src/lib/github.ts` configura Octokit con i retry. `src/lib/blog.ts` carica le issue chiuse con etichetta `documentation` di `Pasquale-Favella/pasquale-favella.github.io` e legge l’eventuale front matter YAML. La build conserva il numero issue negli indirizzi e genera una pagina per ogni articolo.
+- Il layout radice ospita l’adapter nuqs. L’archivio esporta una prima pagina di articoli e usa `search`, `tag` e `page` nell’URL per ricerca, filtri e paginazione.
+- Il tema usa carta calda, inchiostro blu notte, vermiglio e pesca. Inter e Instrument Serif sono serviti localmente. Gli articoli usano Markdown GitHub Flavored con [shadcn Typeset](https://ui.shadcn.com/docs/typeset) e il preset `typeset-editorial`.
+- Il campo grafico della homepage usa [Motion](https://motion.dev/docs/react) per reagire al puntatore. Il canvas si ferma fuori vista e mostra un disegno fisso quando il sistema richiede movimento ridotto.
+
+## SEO
+
+Next.js genera durante la build titoli, descrizioni, URL canonici, metadati Open Graph, `sitemap.xml` e `robots.txt`. Gli articoli includono dati strutturati `BlogPosting`. La sitemap legge lo stesso elenco di issue usato per le pagine e usa la data di modifica di ogni issue.
+
+Per pubblicare un articolo nuovo o aggiornato, rigenera e pubblica `out/`. Vedi la [guida all’export statico](https://nextjs.org/docs/app/guides/static-exports) e la [documentazione dei metadati](https://nextjs.org/docs/app/getting-started/metadata-and-og-images).
+
+## Configurazione
+
+Next.js carica i file `.env*` in `webapp/` come nel progetto originario. Usa `.env.example` come riferimento per `.env.local`. T3 Env valida i valori durante la build in `src/env.ts`.
+
+- `NEXT_PUBLIC_GITHUB_CLIENTID` e `NEXT_PUBLIC_GITHUB_SECRET` autenticano il download degli articoli durante la build. Se mancano, la build legge le issue pubbliche senza autenticazione.
+- `NEXT_PUBLIC_SITE_URL` imposta il dominio usato da canonici, Open Graph, sitemap e robots. Il valore predefinito è `https://pasquale-favella.github.io`.
+- `NEXT_PUBLIC_GOOGLE_VERIFICATION_CONTENT` aggiunge il meta tag di verifica Search Console quando impostata.
