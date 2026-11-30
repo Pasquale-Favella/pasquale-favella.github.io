@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
-function useToggleTheme() {
+export function useToggleTheme() {
   const { resolvedTheme, setTheme } = useTheme();
   return () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
 }

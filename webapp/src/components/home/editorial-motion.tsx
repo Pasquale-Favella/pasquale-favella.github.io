@@ -1,7 +1,7 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
-import { animate, type MotionValue, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { animate, type MotionValue, useMotionValue, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useTheme } from "next-themes";
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { drawArt, type Artwork } from "./draw-art";
 
 type MotionState = {
   phase: MotionValue<number>;
+  scrollY: MotionValue<number>;
   paused: boolean;
   playing: boolean;
   toggle: () => void;
@@ -18,7 +19,7 @@ const EditorialClock = createContext<MotionState | null>(null);
 const pointerSpring = { stiffness: 58, damping: 24, mass: 0.75 };
 const fullTurn = 2 * Math.PI;
 
-function useEditorialClock() {
+export function useEditorialClock() {
   const clock = useContext(EditorialClock);
   if (!clock) throw new Error("Editorial artwork requires an EditorialMotion provider.");
   return clock;
@@ -26,9 +27,10 @@ function useEditorialClock() {
 
 export function EditorialMotion({ children }: { children: ReactNode }) {
   const phase = useMotionValue(0);
+  const { scrollY } = useScroll();
   const reducedMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
-  const playing = !paused && !reducedMotion;
+  const playing = !paused && reducedMotion === false;
 
   useEffect(() => {
     if (!playing) return;
@@ -54,7 +56,7 @@ export function EditorialMotion({ children }: { children: ReactNode }) {
   }, [phase, playing]);
 
   return (
-    <EditorialClock.Provider value={{ phase, paused, playing, toggle: () => setPaused((value) => !value) }}>
+    <EditorialClock.Provider value={{ phase, scrollY, paused, playing, toggle: () => setPaused((value) => !value) }}>
       {children}
     </EditorialClock.Provider>
   );
@@ -81,7 +83,7 @@ export function EditorialMotionToggle() {
 
 export function EditorialArtwork({ artwork, className }: { artwork: Artwork; className: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { phase, playing } = useEditorialClock();
+  const { phase, scrollY, playing } = useEditorialClock();
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";
   const pointerX = useSpring(0, pointerSpring);
@@ -98,11 +100,13 @@ export function EditorialArtwork({ artwork, className }: { artwork: Artwork; cla
     let visible = false;
     let pendingFrame = 0;
     let lastPaint = 0;
+    const frozenScroll = scrollY.get();
 
     const paint = () => {
       if (!width || !height) return;
       drawArt(artwork, context, {
         width, height, phase: phase.get(), pointerX: pointerX.get(), pointerY: pointerY.get(), dark,
+        scroll: artwork === "field" ? Math.min((playing ? scrollY.get() : frozenScroll) / height, 1) : 0,
       });
     };
 
@@ -158,7 +162,7 @@ export function EditorialArtwork({ artwork, className }: { artwork: Artwork; cla
       unsubscribe();
       window.removeEventListener("pointermove", movePointer);
     };
-  }, [artwork, dark, phase, playing, pointerX, pointerY]);
+  }, [artwork, dark, phase, playing, pointerX, pointerY, scrollY]);
 
   return <canvas ref={canvasRef} data-artwork={artwork} aria-hidden="true" className={className} />;
 }

@@ -7,10 +7,11 @@ type Frame = {
   pointerX: number;
   pointerY: number;
   dark: boolean;
+  scroll: number;
 };
 
 const tau = 2 * Math.PI;
-const vermilion = "#ef3319";
+const vermilion = "#f43017";
 const ultramarine = "#123781";
 const navy = "#101c4a";
 
@@ -47,10 +48,11 @@ const samples = Array.from({ length: sampleCount + 1 }, (_, index) => {
   const dx = interpolate(horizontal, after) - interpolate(horizontal, before);
   const dy = interpolate(vertical, after) - interpolate(vertical, before);
   const distance = Math.hypot(dx, dy);
+  const flare = Math.exp(-(((t - 0.91) / 0.095) ** 2));
   return {
     t, x: interpolate(horizontal, t), y: interpolate(vertical, t),
     nx: -dy / distance, ny: dx / distance,
-    spread: 0.029 + 0.053 * Math.sin(Math.PI * t) ** 2 + 0.026 * Math.sin(t * tau * 2.1) ** 2,
+    spread: 0.029 + 0.053 * Math.sin(Math.PI * t) ** 2 + 0.026 * Math.sin(t * tau * 2.1) ** 2 + 0.032 * flare,
   };
 });
 
@@ -67,13 +69,13 @@ function createInkParticles() {
     radius: number;
   }[]);
 
-  for (let index = 0; index < 7400; index++) {
+  for (let index = 0; index < 10800; index++) {
     const diffuse = random();
     const core = diffuse < 0.56;
     const center = diffuse < 0.23 ? 0.28 : 0.63 + 0.12 * random();
     const t = core ? center + (random() + random() - 1) * 0.15 : random();
-    const offset = (random() + random() + random() - 1.5) * (core ? 0.95 : 2.65);
-    const radius = 0.34 + random() ** 4 * 1.7;
+    const offset = (random() + random() + random() - 1.5) * (core ? 0.67 : 2.95);
+    const radius = 0.42 + random() ** 4 * 2.02;
     const hue = t + (random() - 0.5) * 0.25;
     const color = hue < 0.34 ? 0 : hue < 0.48 ? 1 : hue < 0.62 ? 2 : 3;
     groups[color * 2 + Number(radius > 0.95)].push({
@@ -87,6 +89,14 @@ function createInkParticles() {
 const inkParticles = createInkParticles();
 const inkColors = [ultramarine, navy, "#a13231", vermilion];
 const darkInkColors = ["#709fff", "#7795d3", "#ed755b", "#ff7851"];
+
+function addInkWash(context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string) {
+  const wash = context.createRadialGradient(x, y, 0, x, y, radius);
+  wash.addColorStop(0, color);
+  wash.addColorStop(1, "transparent");
+  context.fillStyle = wash;
+  context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+}
 
 function drawGuides(context: CanvasRenderingContext2D, width: number, height: number, dark: boolean) {
   const unit = Math.min(width, height);
@@ -113,28 +123,35 @@ function drawGuides(context: CanvasRenderingContext2D, width: number, height: nu
   context.fillRect(width * 0.72 - 2, height * 0.69 - 2, 4, 4);
 }
 
-function drawField(context: CanvasRenderingContext2D, { width, height, phase, pointerX, pointerY, dark }: Frame) {
+function drawField(context: CanvasRenderingContext2D, { width, height, phase, pointerX, pointerY, dark, scroll }: Frame) {
   drawGuides(context, width, height, dark);
   const unit = Math.min(width, height);
   const size = unit < 480 ? 0.68 : 1;
   const flow = samples.map(({ t, x, y, nx, ny, spread }) => {
-    const bend = Math.sin(phase * 2 - t * 12) * unit * 0.018 * Math.sin(t * Math.PI);
+    const bend = Math.sin(phase * 2 - t * 12 + scroll * 2.5) * unit * 0.025 * Math.sin(t * Math.PI);
     const focus = 1 - Math.min(1, Math.hypot(x - 0.5 - pointerX / 2, y - 0.5 - pointerY / 2) * 2);
     return {
-      x: x * width + nx * bend + pointerX * (12 + focus * 18),
-      y: y * height + ny * bend + pointerY * (8 + focus * 14),
+      x: x * width + nx * bend + pointerX * (12 + focus * 21) + scroll * Math.sin(t * 4) * width * 0.11,
+      y: y * height + ny * bend + pointerY * (8 + focus * 16) - scroll * Math.sin(t * Math.PI) * height * 0.13,
       nx, ny, t, spread: spread * unit * (1 + Math.sin(phase - t * 9) * 0.17),
     };
   });
 
+  for (const t of [0.21, 0.27, 0.35, 0.64, 0.72, 0.81]) {
+    const point = flow[Math.round(t * sampleCount)];
+    const warm = t > 0.5;
+    const wash = warm ? (dark ? "#fb5a3773" : "#ff542b66") : (dark ? "#406ffc5c" : "#18379053");
+    addInkWash(context, point.x, point.y, unit * (warm ? 0.125 : 0.085), wash);
+  }
+
   const ink = context.createLinearGradient(width * 0.25, height * 0.82, width * 0.82, height * 0.17);
-  ink.addColorStop(0, dark ? "#709fff55" : "#173c8333");
+  ink.addColorStop(0, "transparent");
   ink.addColorStop(0.3, dark ? darkInkColors[0] : ultramarine);
   ink.addColorStop(0.49, dark ? "#c882b1" : "#70324d");
   ink.addColorStop(0.65, dark ? darkInkColors[3] : "#d9301b");
   ink.addColorStop(1, dark ? "#ff825bd9" : "#f04422b3");
   context.strokeStyle = ink;
-  context.lineWidth = 0.55;
+  context.lineWidth = 0.65;
   const strandCount = size < 1 ? 36 : 64;
 
   for (let index = 0; index < strandCount; index++) {
@@ -159,11 +176,15 @@ function drawField(context: CanvasRenderingContext2D, { width, height, phase, po
     for (let index = 0; index < particles.length; index += size < 1 ? 2 : 1) {
       const particle = particles[index];
       const shimmer = Math.sin(phase * 2 + particle.wobble);
-      const drift = Math.round(5 * Math.sin(phase + particle.wobble));
-      const point = flow[Math.max(0, Math.min(sampleCount, particle.sample + drift))];
+      const drift = 7 * Math.sin(phase - particle.sample * 0.039 + particle.wobble * 0.4);
+      const travelled = Math.max(0, Math.min(sampleCount - 0.01, particle.sample + drift));
+      const segment = Math.floor(travelled);
+      const fraction = travelled - segment;
+      const point = flow[segment];
+      const next = flow[segment + 1];
       const offset = point.spread * (particle.offset + shimmer * 0.2);
-      const x = point.x + point.nx * offset + Math.cos(particle.wobble + phase) * unit * 0.007;
-      const y = point.y + point.ny * offset + shimmer * unit * 0.006;
+      const x = point.x + (next.x - point.x) * fraction + point.nx * offset + Math.cos(particle.wobble + phase) * unit * 0.007;
+      const y = point.y + (next.y - point.y) * fraction + point.ny * offset + shimmer * unit * 0.006;
       const radius = size * particle.radius;
       context.fillRect(x, y, radius, radius);
     }

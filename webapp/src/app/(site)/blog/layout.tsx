@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteCommandMenu } from "@/components/site-command-menu";
 import { ThemeToggle } from "@/components/theme";
 import { siteConfig } from "@/config/site";
 
@@ -18,6 +19,7 @@ export default function BlogLayout({ children }: LayoutProps<"/blog">) {
               Writing
             </Link>
           </nav>
+          <SiteCommandMenu />
           <ThemeToggle />
         </div>
       </header>

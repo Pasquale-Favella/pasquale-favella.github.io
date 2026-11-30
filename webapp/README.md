@@ -32,6 +32,7 @@ L’output è in `webapp/out/` e può essere pubblicato su un host statico che s
 - Il tema usa carta calda, inchiostro blu notte, vermiglio e pesca. Inter e Instrument Serif sono serviti localmente. Gli articoli usano Markdown GitHub Flavored con [shadcn Typeset](https://ui.shadcn.com/docs/typeset) e il preset `typeset-editorial`.
 - La homepage usa Bodoni Moda e illustrazioni generative ispirate al mockup in `newdesign/`. Una timeline di Motion sincronizza le tre illustrazioni. Il movimento si può mettere in pausa e rispetta la preferenza di sistema.
 - Il pulsante del tema alterna chiaro e scuro. La stessa azione è disponibile con `Alt+Shift+T` tramite TanStack Hotkeys. La prima visita segue il tema di sistema e la scelta viene salvata nel browser.
+- Il Command Menu è disponibile nella navbar e con `Ctrl+K` oppure `⌘K`. La landing comprende Work, Writing, Lab e About. I repository di Work e Lab sono configurati in `src/config/site.ts`.
 
 ## SEO
 

@@ -16,6 +16,7 @@
     "@t3-oss/env-core": "^0.13.11",
     "@tanstack/react-hotkeys": "^0.29.6",
     "class-variance-authority": "^0.7.1",
+    "cmdk": "^1.1.1",
     "cn": "^0.5.2",
     "front-matter": "^4.0.2",
     "lucide-react": "^1.84.0",
