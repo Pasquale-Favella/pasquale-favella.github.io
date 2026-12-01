@@ -18,6 +18,8 @@ export type BlogPost = {
   metaDescription: string;
 };
 
+export type BlogSearchEntry = Pick<BlogPost, "number" | "title" | "description" | "tags">;
+
 function excerpt(text: string) {
   const description = text.replace(/\s+/g, " ").trim();
   if (description.length <= 160) return description;
@@ -86,4 +88,9 @@ export const getBlogPosts = cache(() => {
     buildPosts = undefined;
     throw error;
   });
+});
+
+export const getBlogSearchEntries = cache(async (): Promise<BlogSearchEntry[]> => {
+  const posts = await getBlogPosts();
+  return posts.map(({ number, title, description, tags }) => ({ number, title, description, tags }));
 });

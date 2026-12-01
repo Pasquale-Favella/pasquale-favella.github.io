@@ -1,11 +1,12 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { BlogPostList, type BlogPostSummary } from "@/components/blog/post-list";
-import { EditorialArtwork } from "@/components/home/editorial-motion";
+import { InkArtwork } from "@/components/home/editorial-motion";
 import { ProjectStage } from "@/components/home/project-stage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { RepositoryProject } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 type LandingSectionsProps = {
   featured: RepositoryProject;
@@ -13,14 +14,14 @@ type LandingSectionsProps = {
   posts: BlogPostSummary[];
 };
 
-const section = "mx-auto w-full max-w-360";
+const section = "ink-section mx-auto max-w-360";
 const heading = "font-editorial text-[clamp(3.4rem,8vw,8.4rem)] leading-[0.87] tracking-[-0.075em]";
 
 function ProjectLinks({ projects }: { projects: RepositoryProject[] }) {
   return (
     <ul className="grid gap-x-16 gap-y-8 md:grid-cols-2">
       {projects.map((project) => (
-        <li key={project.url}>
+        <li key={project.url} className="ink-reveal">
           <h3>
             <Button asChild variant="link" className="group h-auto min-h-11 justify-start gap-4 px-0 text-left font-editorial text-4xl/none tracking-tight whitespace-normal text-foreground hover:text-primary hover:no-underline sm:text-5xl/none">
               <a href={project.url}>
@@ -40,7 +41,10 @@ export function LandingSections({ featured, work, posts }: LandingSectionsProps)
   return (
     <>
       <section id="work" className={section} aria-labelledby="work-heading">
-        <h2 id="work-heading" className={heading}>Selected <em className="text-primary">work</em></h2>
+        <div className="flex items-start justify-between gap-6">
+          <h2 id="work-heading" className={cn(heading, "ink-reveal")}>Selected <em className="text-primary">work</em></h2>
+          <span aria-hidden="true" lang="ja" className="ink-hanko">作品</span>
+        </div>
         <div className="mt-7 sm:mt-10">
           <ProjectStage>
             <h3 className="font-editorial text-[clamp(2.8rem,5vw,5.5rem)] leading-[0.93] tracking-[-0.065em] wrap-anywhere">{featured.title}</h3>
@@ -61,11 +65,14 @@ export function LandingSections({ featured, work, posts }: LandingSectionsProps)
       <section id="writing" className={section} aria-labelledby="writing-heading">
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-[clamp(2rem,6vw,6.25rem)]">
           <div>
-            <h2 id="writing-heading" className={heading}>Writing</h2>
+            <div className="flex items-start justify-between gap-6">
+              <h2 id="writing-heading" className={cn(heading, "ink-reveal")}>Writing</h2>
+              <span aria-hidden="true" lang="ja" className="ink-hanko">執筆</span>
+            </div>
             <Button asChild variant="link" className="mt-4 h-11 gap-3 px-0 text-base text-link hover:text-primary">
               <Link href="/blog">Article archive <ArrowRight aria-hidden="true" /></Link>
             </Button>
-            <EditorialArtwork artwork="writing" className="mt-5 hidden aspect-[1.85] w-full rounded-bl-[3rem] rounded-tr-[3rem] lg:block" />
+            <InkArtwork artwork="ranges" className="ink-plate relative mt-6 aspect-[2.3] w-full sm:aspect-[2.6] lg:aspect-[1.8]" />
           </div>
           {posts.length > 0 ? <BlogPostList posts={posts} headingLevel={3} /> : <p>No articles published yet.</p>}
         </div>

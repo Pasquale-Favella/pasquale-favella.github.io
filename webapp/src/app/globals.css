@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     --font-heading: "Instrument Serif", Georgia, serif;
     --font-editorial: var(--editorial-serif);
     --color-link: var(--link);
@@ -105,32 +105,37 @@
 
 :root {
     --site-gutter: clamp(1.25rem, 3.65vw, 4.5rem);
+    --footer-panorama-height: clamp(10rem, 29vw, 26rem);
     --site-header-height: clamp(4.5rem, 9.5vh, 6rem);
-    --editorial-serif: "Bodoni Moda Variable", "Times New Roman", serif;
-    --background: #fbf0e4;
-    --foreground: #101324;
-    --card: #fefefe;
+    --editorial-serif: var(--font-bodoni), "Times New Roman", serif;
+    --background: #f6e8cf;
+    --foreground: #211a15;
+    --card: #fff6e6;
     --card-foreground: var(--foreground);
     --popover: var(--card);
     --popover-foreground: var(--foreground);
-    --primary: #b92f19;
+    --primary: #a62e1a;
     --primary-foreground: var(--card);
-    --secondary: #f3ece2;
+    --secondary: #ecddc2;
     --secondary-foreground: var(--foreground);
     --muted: var(--secondary);
-    --muted-foreground: #545763;
-    --accent: #e3c2a0;
+    --muted-foreground: #605248;
+    --accent: #e8cda4;
     --accent-foreground: var(--foreground);
-    --link: #223c5b;
-    --vermilion: #e8502b;
+    --link: #76430e;
+    --vermilion: #bc3b20;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: #c9b7a6;
-    --input: #82786f;
+    --border: #baa285;
+    --input: #88735b;
     --ring: var(--link);
+    --circuit: #ae6615;
+    --thread-line: #b0701a;
+    --thread-glow: #f2b440;
+    --paper-bloom: #e6bc82;
     --chart-1: var(--link);
     --chart-2: var(--primary);
     --chart-3: var(--accent);
-    --chart-4: #476b94;
+    --chart-4: #8b623a;
     --chart-5: var(--vermilion);
     --radius: 0.625rem;
     --sidebar: var(--secondary);
@@ -144,20 +149,24 @@
 }
 
 .dark {
-    --background: #111727;
-    --foreground: #f3e6d8;
-    --card: #1a2237;
-    --primary: #ff8a6c;
+    --background: #1b1714;
+    --foreground: #f3e6d1;
+    --card: #2a221c;
+    --primary: #f89170;
     --primary-foreground: var(--background);
-    --secondary: #202a40;
-    --muted-foreground: #b9bfd0;
-    --accent: #293651;
-    --link: #9dc2f6;
-    --vermilion: #ff7459;
+    --secondary: #342a22;
+    --muted-foreground: #c8b6a1;
+    --accent: #473324;
+    --link: #f2be72;
+    --vermilion: #ed7859;
     --destructive: #ff8774;
-    --border: #404b62;
-    --input: #768096;
-    --chart-4: #7598cd;
+    --border: #624a36;
+    --input: #a78a6e;
+    --chart-4: #d7a278;
+    --circuit: #e6a94f;
+    --thread-line: #e9ac55;
+    --thread-glow: #ffcf73;
+    --paper-bloom: #51311f;
 }
 
 @layer base {
@@ -166,11 +175,223 @@
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    background-image: url("/paper-grain.webp"),
+      radial-gradient(ellipse at 2% 9%, color-mix(in srgb, var(--paper-bloom) 37%, transparent), transparent 48%),
+      radial-gradient(ellipse at 100% 46%, color-mix(in srgb, var(--paper-bloom) 29%, transparent), transparent 52%);
+    background-size: 16rem 16rem, 100% 72rem, 100% 94rem;
+    background-repeat: repeat, no-repeat, no-repeat;
   }
   html {
     @apply scheme-light scroll-pt-24;
   }
   html.dark {
     @apply scheme-dark;
+  }
+}
+
+
+@layer components {
+  .ink-hero,
+  .ink-section {
+    width: min(90rem, calc(100% - 2 * var(--site-gutter)));
+  }
+
+  /* On small screens the hero stroke bleeds to the edges of the screen, between the headline and the project. */
+  .ink-hero-art {
+    position: relative;
+    margin-block: -0.75rem -0.5rem;
+    margin-inline: calc(-1 * var(--site-gutter));
+    min-height: 13rem;
+    aspect-ratio: 1.5;
+  }
+
+  @media (min-width: 40rem) {
+    .ink-hero-art {
+      aspect-ratio: 2.1;
+    }
+  }
+
+  /* A vermilion hanko pressed beside each chapter title. */
+  .ink-hanko {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    margin-top: 0.4rem;
+    padding: 0.42em 0.24em;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    color: var(--vermilion);
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "Noto Serif JP", serif;
+    font-size: clamp(0.8rem, 1.1vw, 1rem);
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+    writing-mode: vertical-rl;
+    rotate: -4deg;
+    opacity: 0.88;
+  }
+
+  .ink-lower-landing {
+    display: grid;
+    gap: var(--landing-gap);
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+    padding-bottom: clamp(5rem, 12vw, 11rem);
+  }
+
+  .ink-section {
+    position: relative;
+    padding-top: clamp(1.6rem, 3.5vw, 3.25rem);
+  }
+
+  /* A hairline ruled across the page, ending in a vermilion seal. */
+  .ink-section::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), var(--border) 82%, color-mix(in srgb, var(--vermilion) 55%, var(--border)));
+    transform-origin: left;
+    content: "";
+  }
+
+  .ink-section::after {
+    position: absolute;
+    top: -3px;
+    right: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background: var(--vermilion);
+    rotate: 45deg;
+    scale: 0.7;
+    transition: background-color 0.6s, box-shadow 0.9s;
+    content: "";
+  }
+
+  /* The story thread lights each seal as it reaches the chapter. */
+  .ink-section[data-lit]::after {
+    background: var(--thread-glow);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--thread-glow) 22%, transparent), 0 0 16px 3px color-mix(in srgb, var(--thread-glow) 55%, transparent);
+  }
+
+  .ink-plate {
+    mask-image: radial-gradient(ellipse 71% 79%, black 58%, transparent 100%);
+  }
+
+  .ink-archive-header::after {
+    position: absolute;
+    bottom: -0.75rem;
+    left: 0;
+    width: 6rem;
+    height: 1px;
+    background: var(--primary);
+    content: "";
+  }
+
+  .ink-archive-art {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 95%, transparent);
+  }
+
+  .ink-footer-panorama {
+    height: var(--footer-panorama-height);
+  }
+
+  .ink-footer-content {
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--paper-bloom) 16%, transparent));
+  }
+
+  .ink-footer-content::before {
+    position: absolute;
+    top: 0;
+    right: var(--site-gutter);
+    left: var(--site-gutter);
+    height: 1px;
+    background: linear-gradient(to right, var(--border), var(--circuit) 74%, transparent);
+    opacity: 0.65;
+    content: "";
+  }
+
+  @media (min-width: 64rem) {
+    .ink-hero-art {
+      position: absolute;
+      top: calc(-1 * var(--site-header-height));
+      left: 27%;
+      width: 47%;
+      height: min(calc(100% + var(--site-header-height)), 52rem);
+      margin: 0;
+    }
+  }
+
+  /* Hero copy settles like ink drying: it rises out of a soft blur, one line after another. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ink-rise {
+      animation: ink-rise 1.15s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+      animation-delay: calc(var(--rise, 0) * 85ms + 140ms);
+    }
+
+    @supports (animation-timeline: view()) {
+      .ink-reveal {
+        animation: ink-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 5% entry 70%;
+      }
+
+      .ink-hanko {
+        animation: ink-stamp linear both;
+        animation-timeline: view();
+        animation-range: entry 35% entry 85%;
+      }
+
+      .ink-section::before {
+        animation: ink-rule linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+
+      .ink-section::after {
+        animation: ink-seal linear both;
+        animation-timeline: view();
+        animation-range: entry 60% entry 95%;
+      }
+    }
+  }
+
+  @keyframes ink-rise {
+    from {
+      opacity: 0;
+      translate: 0 0.45em;
+    }
+  }
+
+  @keyframes ink-reveal {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+  }
+
+  @keyframes ink-stamp {
+    0% {
+      opacity: 0;
+      scale: 1.7;
+      rotate: -14deg;
+    }
+    70% {
+      opacity: 0.95;
+      scale: 0.96;
+    }
+  }
+
+  @keyframes ink-rule {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes ink-seal {
+    from {
+      opacity: 0;
+      scale: 0;
+    }
   }
 }

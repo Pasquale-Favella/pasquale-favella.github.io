@@ -13,9 +13,9 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
 export function BlogPostList({ posts, headingLevel = 2 }: { posts: readonly BlogPostSummary[]; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
-    <ul className="grid gap-9 sm:gap-11" aria-label="Articles">
+    <ul className="grid" aria-label="Articles">
       {posts.map((post) => (
-        <li key={post.number}>
+        <li key={post.number} className="relative border-t border-border/80 py-5 before:absolute before:-top-[2px] before:left-0 before:size-[4px] before:rounded-full before:bg-(--circuit) sm:py-6">
           <article className="grid gap-2 sm:gap-3">
             <time dateTime={post.createdAt} className="text-[0.69rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
               {dateFormatter.format(new Date(post.createdAt))}

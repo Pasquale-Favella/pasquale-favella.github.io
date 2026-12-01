@@ -1,24 +1,27 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EditorialArtwork, EditorialMotion, EditorialMotionToggle } from "@/components/home/editorial-motion";
+import { EditorialMotion, EditorialMotionToggle } from "@/components/home/editorial-motion";
+import { HeroCircuit } from "@/components/home/hero-circuit";
 import { SiteControls } from "@/components/site-controls";
 import { Button } from "@/components/ui/button";
+import { getBlogSearchEntries } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false, follow: true },
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  const articles = await getBlogSearchEntries();
+
   return (
     <EditorialMotion>
-      <div className="mx-auto flex min-h-svh max-w-[120rem] flex-col overflow-clip">
+      <div className="flex min-h-svh flex-col overflow-clip">
         <a href="#main-content" className="sr-only bg-background p-3 focus:not-sr-only focus:absolute focus:top-2 focus:left-(--site-gutter) focus:z-40">Skip to content</a>
-        <SiteControls className="min-h-(--site-header-height) px-(--site-gutter)" />
+        <SiteControls articles={articles} className="min-h-(--site-header-height) px-(--site-gutter)" />
         <main id="main-content" className="relative isolate mx-auto flex w-full max-w-[calc(90rem+2*var(--site-gutter))] flex-1 items-center px-(--site-gutter) pt-10 pb-20 sm:pt-16 lg:pt-0">
-          <EditorialArtwork
-            artwork="field"
+          <HeroCircuit
             className="pointer-events-none absolute right-[-18%] bottom-0 -z-10 h-[50%] w-[115%] [mask-image:linear-gradient(transparent,black_20%,black_84%,transparent)] sm:right-[-12%] md:right-[-4%] lg:top-[-4rem] lg:h-[calc(100%+4rem)] lg:w-[75%] lg:[mask-image:radial-gradient(ellipse_at_62%_46%,black_44%,transparent_74%)]"
           />
           <div className="w-full lg:max-w-[52%]">

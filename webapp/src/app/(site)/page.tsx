@@ -1,7 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { EditorialArtwork, EditorialMotion, EditorialMotionToggle } from "@/components/home/editorial-motion";
+import { EditorialMotionToggle, InkArtwork } from "@/components/home/editorial-motion";
 import { LandingSections } from "@/components/home/landing-sections";
+import { StoryThread } from "@/components/home/story-thread";
+import { HeroCircuit } from "@/components/home/hero-circuit";
 import { PageOpenGraph } from "@/components/page-open-graph";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,26 +30,24 @@ export default async function Home() {
   const { author, headline, exploring } = siteConfig;
 
   return (
-    <EditorialMotion>
+    <>
       <PageOpenGraph title={title} description={description} />
-      <main id="main-content" className="grid gap-y-(--landing-gap) px-(--site-gutter) pb-(--landing-gap) [--landing-gap:clamp(3.5rem,6vw,6.5rem)]">
-        <div className="relative isolate mx-auto grid w-full max-w-360 grid-cols-1 lg:block">
-          <EditorialArtwork
-            artwork="field"
-            className="pointer-events-none order-2 -z-10 -mt-2 -mb-4 aspect-[1402/1122] h-auto max-h-[31rem] w-full [mask-image:linear-gradient(transparent,black_12%,black_92%,transparent)] sm:-mt-5 lg:absolute lg:top-[max(-10vh,-6.5rem)] lg:left-[1%] lg:m-0 lg:aspect-auto lg:h-[min(100%,57rem)] lg:max-h-none lg:w-3/4 lg:mask-none"
-          />
+      <main id="main-content" className="ink-landing relative [--landing-gap:clamp(3.5rem,6vw,6rem)]">
+        <StoryThread />
+        <div className="ink-hero relative isolate mx-auto grid max-w-360 grid-cols-1 lg:block">
+          <HeroCircuit scrub className="ink-hero-art order-2 -z-10" />
 
-          <div className={cn("contents lg:min-h-[clamp(32rem,66vh,48rem)]", grid)}>
-            <section aria-labelledby="author-name" className="order-1 pt-[clamp(1.8rem,6vh,4rem)] lg:col-span-5 lg:pt-[clamp(4.2rem,11.6vh,7.5rem)]">
-              <h1 id="author-name" className="font-editorial text-[clamp(4.1rem,12.8vw,7.7rem)] leading-[0.85] font-medium tracking-[-0.075em] lg:text-[clamp(4.3rem,7.45vw,8.95rem)]">{author.firstName}<br />{author.lastName}</h1>
-              <p className={cn(label, labelRule, "mt-[1.65rem] gap-4 text-primary after:w-9 after:bg-current lg:mt-[clamp(1.85rem,5.2vh,3.1rem)]")}>{author.role}</p>
-              <p className="mt-[clamp(1.55rem,4.3vh,2.65rem)] max-w-[11em] font-editorial text-[clamp(2rem,5.35vw,3.5rem)] leading-[0.99] font-medium tracking-[-0.059em] text-balance lg:text-[clamp(2.1rem,2.78vw,3.4rem)]">
+          <div className={cn("contents lg:min-h-[clamp(31rem,65vh,46rem)]", grid)}>
+            <section aria-labelledby="author-name" className="order-1 pt-[clamp(1.8rem,6vh,4rem)] lg:col-span-5 lg:pt-[clamp(4.2rem,9.1vh,7.5rem)]">
+              <h1 id="author-name" className="ink-rise font-editorial text-[clamp(4.1rem,12.8vw,7.7rem)] leading-[0.85] font-medium tracking-[-0.075em] lg:text-[clamp(4.3rem,7.45vw,8.95rem)]">{author.firstName}<br />{author.lastName}</h1>
+              <p className={cn(label, labelRule, "ink-rise [--rise:2] mt-[1.65rem] gap-4 text-primary after:w-9 after:bg-current lg:mt-[clamp(1.85rem,5.2vh,3.1rem)]")}>{author.role}</p>
+              <p className="ink-rise [--rise:3] mt-[clamp(1.55rem,4.3vh,2.65rem)] max-w-[11em] font-editorial text-[clamp(2rem,5.35vw,3.5rem)] leading-[0.99] font-medium tracking-[-0.059em] text-balance lg:text-[clamp(2.1rem,2.78vw,3.4rem)]">
                 {headline.text} <em className="text-primary">{headline.emphasis}</em>.
               </p>
             </section>
 
-            <section aria-labelledby="featured-project" className="order-3 self-start pt-5 lg:col-span-4 lg:col-start-9 lg:ml-2 lg:pt-[clamp(5rem,17.7vh,11rem)]">
-              <div className="lg:pr-[clamp(0rem,1.65vw,2rem)] lg:pl-[clamp(1rem,2.15vw,2.6rem)]">
+            <section aria-labelledby="featured-project" className="order-3 self-start pt-5 lg:col-span-4 lg:col-start-9 lg:ml-2 lg:pt-[clamp(4rem,12vh,8rem)]">
+              <div className="ink-rise [--rise:4] lg:pr-[clamp(0rem,1.65vw,2rem)] lg:pl-[clamp(1rem,2.15vw,2.6rem)]">
                 <p className={cn(label, labelRule)}>Featured project</p>
                 <h2 id="featured-project" className="mt-3.5">
                   <Button asChild variant="link" className={cn(editorialLink, "text-[clamp(2.8rem,3.75vw,4.8rem)]/none tracking-[-0.07em]")}>
@@ -63,12 +63,12 @@ export default async function Home() {
                   </ul>
                 )}
               </div>
-              <EditorialArtwork artwork="landscape" className="mt-4.5 aspect-3/1 h-auto w-full rounded-b-[0.65rem]" />
+              <InkArtwork artwork="landscape" className="ink-plate relative mt-4.5 aspect-[2.8] h-auto w-full" />
             </section>
           </div>
 
           <div className={cn("order-4 mt-8 grid grid-cols-1 items-start gap-y-10 lg:mt-0 lg:pt-1", grid)}>
-            <div className="lg:col-span-6 lg:pt-5">
+            <div className="ink-rise [--rise:6] lg:col-span-6 lg:pt-5">
               <div className="grid gap-5 sm:grid-cols-[0.94fr_1.06fr] lg:gap-6">
                 <section aria-labelledby="now-building">
                   <h2 id="now-building" className={cn(label, labelDot)}>Now building</h2>
@@ -84,8 +84,8 @@ export default async function Home() {
             </div>
 
             {latestPost && (
-              <section className="grid grid-cols-[minmax(4rem,23%)_minmax(0,1fr)] items-start gap-[clamp(0.8rem,1.8vw,1.85rem)] lg:col-span-4 lg:col-start-9 lg:-ml-[clamp(0rem,2vw,2.2rem)] lg:grid-cols-[minmax(5rem,27%)_minmax(0,1fr)]" aria-labelledby="latest-writing">
-                <EditorialArtwork artwork="writing" className="aspect-square h-auto w-full" />
+              <section className="ink-rise [--rise:7] grid grid-cols-[minmax(4rem,23%)_minmax(0,1fr)] items-start gap-[clamp(0.8rem,1.8vw,1.85rem)] lg:col-span-4 lg:col-start-9 lg:-ml-[clamp(0rem,2vw,2.2rem)] lg:grid-cols-[minmax(5rem,27%)_minmax(0,1fr)]" aria-labelledby="latest-writing">
+                <InkArtwork artwork="grain" className="ink-plate relative aspect-square h-auto w-full" />
                 <div className="min-w-0 pt-1">
                   <h2 id="latest-writing" className={cn(label, labelDot)}>Latest writing</h2>
                   <Button asChild variant="link" className={cn(editorialLink, "mt-3 w-full justify-between text-left text-[clamp(1.55rem,1.9vw,2.15rem)] leading-[1.05] tracking-[-0.045em] whitespace-normal")}>
@@ -97,12 +97,14 @@ export default async function Home() {
               </section>
             )}
           </div>
-          <div className="order-5 mt-2 flex justify-end lg:absolute lg:right-0 lg:-bottom-8 lg:mt-0">
+          <div className="order-5 mt-5 flex justify-end">
             <EditorialMotionToggle />
           </div>
         </div>
-        <LandingSections {...projects} posts={posts.slice(0, 3)} />
+        <div className="ink-lower-landing relative isolate">
+          <LandingSections {...projects} posts={posts.slice(0, 3)} />
+        </div>
       </main>
-    </EditorialMotion>
+    </>
   );
 }
