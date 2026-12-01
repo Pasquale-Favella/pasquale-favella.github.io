@@ -1,8 +1,8 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EditorialMotion, EditorialMotionToggle } from "@/components/home/editorial-motion";
-import { HeroCircuit } from "@/components/home/hero-circuit";
+import { EditorialMotion, EditorialMotionToggle } from "@/components/ink/editorial-motion";
+import { HeroCircuit } from "@/components/ink/hero-circuit";
 import { SiteControls } from "@/components/site-controls";
 import { Button } from "@/components/ui/button";
 import { getBlogSearchEntries } from "@/lib/blog";

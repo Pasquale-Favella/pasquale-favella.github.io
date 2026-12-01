@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { InkArtwork } from "./editorial-motion";
+import { InkArtwork } from "@/components/ink/editorial-motion";
 
 export function ProjectStage({ children }: { children: ReactNode }) {
   return (

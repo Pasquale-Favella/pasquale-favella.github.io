@@ -1,4 +1,4 @@
-import { EditorialMotion } from "@/components/home/editorial-motion";
+import { EditorialMotion } from "@/components/ink/editorial-motion";
 import { SiteControls } from "@/components/site-controls";
 import { SiteFooter } from "@/components/site-footer";
 import { getBlogSearchEntries } from "@/lib/blog";

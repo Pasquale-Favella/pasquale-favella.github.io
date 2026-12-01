@@ -278,18 +278,14 @@
     mask-image: radial-gradient(ellipse 71% 79%, black 58%, transparent 100%);
   }
 
-  .ink-archive-header::after {
-    position: absolute;
-    bottom: -0.75rem;
-    left: 0;
-    width: 6rem;
-    height: 1px;
-    background: var(--primary);
-    content: "";
+  .ink-archive-art {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
 
-  .ink-archive-art {
-    mask-image: linear-gradient(to right, transparent, black 8%, black 95%, transparent);
+  @media (min-width: 40rem) {
+    .ink-archive-art {
+      mask-image: linear-gradient(to right, transparent, black 8%, black 95%, transparent);
+    }
   }
 
   .ink-footer-panorama {

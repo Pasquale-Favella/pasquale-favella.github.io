@@ -1,9 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { EditorialMotionToggle, InkArtwork } from "@/components/home/editorial-motion";
-import { LandingSections } from "@/components/home/landing-sections";
-import { StoryThread } from "@/components/home/story-thread";
-import { HeroCircuit } from "@/components/home/hero-circuit";
+import { EditorialMotionToggle, InkArtwork } from "@/components/ink/editorial-motion";
+import { LandingSections } from "./_components/landing-sections";
+import { StoryThread } from "./_components/story-thread";
+import { HeroCircuit } from "@/components/ink/hero-circuit";
 import { PageOpenGraph } from "@/components/page-open-graph";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

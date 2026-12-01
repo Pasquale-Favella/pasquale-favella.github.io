@@ -288,6 +288,9 @@ const farHills = hills(5, 0.62, 0.3, 4);
 const midHills = hills(9, 0.8, 0.34, 3);
 const nearHills = hills(13, 0.98, 0.3, 2);
 
+// The archive plate sits beside the title on wide screens; stacked under it on phones (a wide, short canvas) it centres itself.
+const archiveCenter = (w: number, h: number) => (w / h > 2.2 ? w * 0.5 : w * 0.6);
+
 export const scenes: Record<Artwork, Scene> = {
   hero: {
     sun: (w, h) => {
@@ -353,13 +356,14 @@ export const scenes: Record<Artwork, Scene> = {
     origin: (w, h) => [w * 0.56, h * 0.52],
   },
   archive: {
-    sun: (w, h) => ({ x: w * 0.6, y: h * 0.42, radius: Math.min(w, h) * 0.17, guide: 1.55, motion: "drift" }),
-    origin: (w, h) => [w * 0.6, h * 0.42],
+    sun: (w, h) => ({ x: archiveCenter(w, h), y: h * 0.42, radius: Math.min(w, h) * 0.17, guide: 1.55, motion: "drift" }),
+    origin: (w, h) => [archiveCenter(w, h), h * 0.42],
     brushes: (w, h) => {
       const radius = Math.min(w, h) * 0.4;
+      const cx = archiveCenter(w, h);
       const spine = Array.from({ length: 9 }, (_, index): Point => {
         const angle = Math.PI * (0.92 + index / 8 * 1.5);
-        return [w * 0.6 + Math.cos(angle) * radius * 1.08, h * 0.5 + Math.sin(angle) * radius];
+        return [cx + Math.cos(angle) * radius * 1.08, h * 0.5 + Math.sin(angle) * radius];
       });
       return [{ spine, width: Math.min(w, h) * 0.12, seed: 11, dry: 0.82, splatter: 0.5, taper: [0.04, 0.5] }];
     },

@@ -2,11 +2,11 @@
 
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { startTransition, useContext, useEffect, useRef, useState } from "react";
-import { EditorialClock } from "./editorial-motion";
-import { type CircuitTrace, InkDefs, InkTraceBody, InkTraceLife, shapeTrace, useBakedInk, useInkColor } from "./hero-circuit";
-import { buildInkTrace, harness, type InkTraceSpec } from "./ink-circuit";
-import { type Point, randomFrom } from "./ink-core";
-import { heroTail, panoramaSkyline, scenes } from "./ink-scenes";
+import { EditorialClock } from "@/components/ink/editorial-motion";
+import { type CircuitTrace, InkDefs, InkTraceBody, InkTraceLife, shapeTrace, useBakedInk, useInkColor } from "@/components/ink/hero-circuit";
+import { buildInkTrace, harness, type InkTraceSpec } from "@/components/ink/ink-circuit";
+import { type Point, randomFrom } from "@/components/ink/ink-core";
+import { heroTail, panoramaSkyline, scenes } from "@/components/ink/ink-scenes";
 
 type Story = {
   width: number;

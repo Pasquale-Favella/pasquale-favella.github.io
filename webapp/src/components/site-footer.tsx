@@ -1,6 +1,6 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { InkArtwork } from "@/components/home/editorial-motion";import { Button } from "@/components/ui/button";
+import { InkArtwork } from "@/components/ink/editorial-motion";import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
 const footerLink = "group h-auto min-h-11 justify-start gap-2 px-0 text-base text-foreground hover:text-(--footer-accent) hover:no-underline";

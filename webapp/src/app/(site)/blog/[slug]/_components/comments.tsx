@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { useCommentsTheme } from "./use-comments-theme";
+import { useCommentsTheme } from "../_hooks/use-comments-theme";
 
 const repo = `${siteConfig.github.owner}/${siteConfig.github.repo}` as const;
 export function BlogComments({ title }: { title: string }) {

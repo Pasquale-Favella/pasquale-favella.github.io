@@ -1,8 +1,8 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { BlogPostList, type BlogPostSummary } from "@/components/blog/post-list";
-import { InkArtwork } from "@/components/home/editorial-motion";
-import { ProjectStage } from "@/components/home/project-stage";
+import { BlogPostList, type BlogPostSummary } from "@/app/(site)/blog/_components/post-list";
+import { InkArtwork } from "@/components/ink/editorial-motion";
+import { ProjectStage } from "./project-stage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { RepositoryProject } from "@/lib/projects";
