@@ -242,37 +242,6 @@
     padding-top: clamp(1.6rem, 3.5vw, 3.25rem);
   }
 
-  /* A hairline ruled across the page, ending in a vermilion seal. */
-  .ink-section::before {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 1px;
-    background: linear-gradient(to right, var(--border), var(--border) 82%, color-mix(in srgb, var(--vermilion) 55%, var(--border)));
-    transform-origin: left;
-    content: "";
-  }
-
-  .ink-section::after {
-    position: absolute;
-    top: -3px;
-    right: 0;
-    width: 7px;
-    height: 7px;
-    border-radius: 1px;
-    background: var(--vermilion);
-    rotate: 45deg;
-    scale: 0.7;
-    transition: background-color 0.6s, box-shadow 0.9s;
-    content: "";
-  }
-
-  /* The story thread lights each seal as it reaches the chapter. */
-  .ink-section[data-lit]::after {
-    background: var(--thread-glow);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--thread-glow) 22%, transparent), 0 0 16px 3px color-mix(in srgb, var(--thread-glow) 55%, transparent);
-  }
 
   .ink-plate {
     mask-image: radial-gradient(ellipse 71% 79%, black 58%, transparent 100%);
@@ -337,18 +306,6 @@
         animation-timeline: view();
         animation-range: entry 35% entry 85%;
       }
-
-      .ink-section::before {
-        animation: ink-rule linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 80%;
-      }
-
-      .ink-section::after {
-        animation: ink-seal linear both;
-        animation-timeline: view();
-        animation-range: entry 60% entry 95%;
-      }
     }
   }
 
@@ -378,16 +335,5 @@
     }
   }
 
-  @keyframes ink-rule {
-    from {
-      transform: scaleX(0);
-    }
-  }
 
-  @keyframes ink-seal {
-    from {
-      opacity: 0;
-      scale: 0;
-    }
-  }
 }

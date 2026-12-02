@@ -72,7 +72,7 @@ export function LandingSections({ featured, work, posts }: LandingSectionsProps)
             <Button asChild variant="link" className="mt-4 h-11 gap-3 px-0 text-base text-link hover:text-primary">
               <Link href="/blog">Article archive <ArrowRight aria-hidden="true" /></Link>
             </Button>
-            <InkArtwork artwork="ranges" className="ink-plate relative mt-6 aspect-[2.3] w-full sm:aspect-[2.6] lg:aspect-[1.8]" />
+            <InkArtwork artwork="marbling" className="ink-plate relative mt-6 aspect-[2.3] w-full sm:aspect-[2.6] lg:aspect-[1.8]" />
           </div>
           {posts.length > 0 ? <BlogPostList posts={posts} headingLevel={3} /> : <p>No articles published yet.</p>}
         </div>

@@ -1,9 +1,9 @@
 import type { BrushSpec } from "./ink-brush";
-import { type Frame, type Palette, type Point, fbm2, noise1, randomFrom, trace, turn } from "./ink-core";
+import { type Frame, type Palette, type Point, fbm2, noise1, randomFrom, resample, smoothstep, trace, turn } from "./ink-core";
 import { harness, type InkTraceSpec, walk } from "./ink-circuit";
 import type { Route } from "./ink-thread";
 
-export type Artwork = "hero" | "landscape" | "ranges" | "contours" | "grain" | "archive" | "panorama";
+export type Artwork = "hero" | "tide" | "strata" | "marbling" | "grain" | "archive" | "panorama";
 
 type Sun = { x: number; y: number; radius: number; guide?: number; motion: "drift" | "rise" };
 
@@ -70,6 +70,20 @@ function registration(context: CanvasRenderingContext2D, x: number, y: number, s
   context.restore();
 }
 
+/** Fades a drawing out towards the edges of its plate, inside an ellipse that fills the plate. */
+function vignette(context: CanvasRenderingContext2D, w: number, h: number, inner: number) {
+  context.save();
+  context.globalCompositeOperation = "destination-in";
+  context.translate(w / 2, h / 2);
+  context.scale(w / 2, h / 2);
+  const edge = context.createRadialGradient(0, 0, inner, 0, 0, 1);
+  edge.addColorStop(0, "black");
+  edge.addColorStop(1, "transparent");
+  context.fillStyle = edge;
+  context.fillRect(-1, -1, 2, 2);
+  context.restore();
+}
+
 /** A line drawn with a fine brush: its weight swells and it lifts off the paper now and then. */
 function inkLine(context: CanvasRenderingContext2D, points: Point[], color: string, width: number, alpha: number, seed: number, breaks = 0.16) {
   context.save();
@@ -94,15 +108,6 @@ const vesuvius: Point[] = [
   [0.45, 0.71], [0.53, 0.63], [0.59, 0.56], [0.65, 0.42], [0.72, 0.31],
   [0.75, 0.33], [0.77, 0.38], [0.81, 0.32], [0.85, 0.44], [0.93, 0.59], [1, 0.66],
 ];
-
-function hills(seed: number, base: number, amplitude: number, peaks: number): Point[] {
-  const random = randomFrom(seed);
-  return Array.from({ length: peaks * 2 + 1 }, (_, index): Point => {
-    const x = index / (peaks * 2);
-    const rise = index % 2 ? amplitude * (0.55 + random() * 0.45) : amplitude * random() * 0.25;
-    return [x, base - rise];
-  });
-}
 
 const ridgeCache = new Map<string, Point[]>();
 
@@ -184,24 +189,350 @@ function drawRidge(context: CanvasRenderingContext2D, { width: w, height: h }: F
   context.restore();
 }
 
-/* ---------------------------------------------------------------- contour field */
+/* ---------------------------------------------------------------- seigaiha tide */
 
-function contourY(x: number, depth: number) {
-  const wave = Math.sin(x * 13 + depth * 4.1) * Math.sin(x * Math.PI);
-  return 0.71 - 0.46 * x + wave * 0.199 + (depth - 0.5) * 0.47;
+type Scale = { cx: number; cy: number; radius: number; row: number; signal: number };
+
+const tideCache = new Map<string, Scale[]>();
+
+/**
+ * Seigaiha, the wave crests of the old patterns, in perspective: the rows swell towards the
+ * viewer and, across the plate, the brushed arcs straighten into octilinear circuitry.
+ */
+function tideScales(w: number, h: number) {
+  const key = w + ":" + h;
+  const cached = tideCache.get(key);
+  if (cached) return cached;
+  const scales: Scale[] = [];
+  let radius = h * 0.085;
+  let y = h * 0.3;
+  for (let row = 0; y - radius < h; row++) {
+    const offset = row % 2 ? radius : 0;
+    for (let x = -offset; x < w + radius * 2; x += radius * 2) {
+      scales.push({ cx: x, cy: y, radius, row, signal: smoothstep(0.46, 0.84, x / w) });
+    }
+    y += radius * 0.56;
+    radius *= 1.11;
+  }
+  tideCache.set(key, scales);
+  return scales;
 }
 
-const contourPoint = (w: number, h: number, x: number, depth: number): Point => [w * (0.04 + 0.92 * x), h * contourY(x, depth)];
+/** A point on a crest: a true arc in the brushed waves, an octagon (45° routing) in the circuit. */
+function crestPoint({ cx, cy, signal }: Scale, radius: number, angle: number): Point {
+  const sector = Math.PI / 4;
+  const octagon = radius / Math.cos(angle - Math.round(angle / sector) * sector);
+  const reach = radius + (octagon - radius) * signal;
+  return [cx + Math.cos(angle) * reach, cy + Math.sin(angle) * reach];
+}
 
-function drawContourField(context: CanvasRenderingContext2D, { width: w, height: h }: Frame, colors: Palette) {
-  drawDraftingCircle(context, w * 0.72, h * 0.36, Math.min(w, h) * 0.26, colors, 0.26);
-  for (let line = 0; line < 40; line++) {
-    const depth = line / 39;
-    const points = Array.from({ length: 160 }, (_, step) => contourPoint(w, h, step / 159, depth));
-    const accent = line === 27;
-    inkLine(context, points, accent ? colors.red : colors.ink, accent ? 1.5 : 0.85,
-      accent ? 0.85 : 0.14 + Math.sin(depth * Math.PI) * 0.3, 40 + line, accent ? 0.08 : 0.2);
+function crest(scale: Scale, radius: number, steps = 56) {
+  return Array.from({ length: steps + 1 }, (_, step) => crestPoint(scale, radius, Math.PI + (step / steps) * Math.PI));
+}
+
+/** The scale whose crest is inked in vermilion, where the waves turn into circuitry. */
+const tideAccent = (w: number, h: number) => tideScales(w, h).find((scale) => scale.row === 2 && scale.cx > w * 0.6)!;
+
+function drawTide(context: CanvasRenderingContext2D, { width: w, height: h }: Frame, colors: Palette) {
+  const scales = tideScales(w, h);
+  const rows = scales[scales.length - 1].row + 1;
+  const accent = tideAccent(w, h);
+  for (const [index, scale] of scales.entries()) {
+    const near = scale.row / Math.max(1, rows - 1);
+    // Each crest hides the ones behind it.
+    context.save();
+    context.globalCompositeOperation = "destination-out";
+    trace(context, crest(scale, scale.radius));
+    context.closePath();
+    context.fill();
+    context.restore();
+    const arcs = 5;
+    for (let arc = 0; arc < arcs; arc++) {
+      const radius = scale.radius * (1 - arc * 0.17);
+      const red = scale === accent && arc < 2;
+      const breaks = 0.2 * (1 - scale.signal);
+      inkLine(context, crest(scale, radius), red ? colors.red : arc === arcs - 1 ? colors.wash : colors.ink,
+        (red ? 1.5 : 0.7) * (0.75 + near * 0.6), red ? 0.95 : (0.2 + near * 0.5) * (1 - arc * 0.1), index * 7 + arc, breaks);
+    }
+    if (scale.signal > 0.7) {
+      // Where the crest has become a trace, its ends land on vias.
+      context.save();
+      context.strokeStyle = colors.ink;
+      context.globalAlpha = (scale.signal - 0.7) * 2 * (0.3 + near * 0.4);
+      context.lineWidth = 0.8;
+      for (const end of [crestPoint(scale, scale.radius, Math.PI), crestPoint(scale, scale.radius, turn)]) {
+        context.beginPath();
+        context.arc(end[0], end[1], 1.6 + near, 0, turn);
+        context.stroke();
+      }
+      context.restore();
+    }
   }
+  vignette(context, w, h, 0.6);
+  const [ax, ay] = crestPoint(accent, accent.radius, Math.PI * 1.5);
+  drawDraftingCircle(context, accent.cx, accent.cy, accent.radius * 1.6, colors, 0.22);
+  registration(context, ax, ay - accent.radius * 1.15, 5, colors);
+  registration(context, w * 0.1, h * 0.12, 5, colors);
+}
+
+/* ---------------------------------------------------------------- isometric strata */
+
+type Plate = { cx: number; cy: number; a: number; t: number };
+
+/**
+ * Three boards of a system in an exploded isometric view: each one sits a step off the one
+ * beneath it, the way a cabinetmaker draws a joint pulled apart.
+ */
+function strataPlates(w: number, h: number): Plate[] {
+  const a = Math.min(w * 0.25, h * 0.47);
+  const gap = h * 0.15;
+  const t = Math.max(3, a * 0.055);
+  return [0, 1, 2].map((layer) => ({ cx: w * 0.52 + (1 - layer) * a * 0.2, cy: h * 0.33 + layer * gap, a, t }));
+}
+
+/** Isometric (2:1) coordinates on a plate: u and v run from -1 to 1 along its edges. */
+const iso = ({ cx, cy, a }: Plate, u: number, v: number, drop = 0): Point => [cx + (u - v) * a / 2, cy + (u + v) * a / 4 + drop];
+
+function fillPath(context: CanvasRenderingContext2D, points: Point[]) {
+  trace(context, points);
+  context.closePath();
+  context.fill();
+}
+
+/** A board painted in ink: a wash pooling towards the front, wood grain flowing round a knot, a dusting of pigment. */
+function drawPlate(context: CanvasRenderingContext2D, plate: Plate, layer: number, colors: Palette) {
+  const { t, a } = plate;
+  const random = randomFrom(600 + layer * 37);
+  const [north, east, south, west] = [iso(plate, -1, -1), iso(plate, 1, -1), iso(plate, 1, 1), iso(plate, -1, 1)];
+  const below = ([x, y]: Point): Point => [x, y + t];
+  const face = [north, east, south, west];
+
+  context.save();
+  context.globalCompositeOperation = "destination-out";
+  fillPath(context, [north, east, below(east), below(south), below(west), west]);
+  context.restore();
+
+  context.save();
+  const side = context.createLinearGradient(0, south[1] - t, 0, south[1] + t * 2);
+  side.addColorStop(0, colors.ink);
+  side.addColorStop(1, colors.wash);
+  context.fillStyle = side;
+  context.globalAlpha = 0.42;
+  fillPath(context, [west, south, below(south), below(west)]);
+  context.globalAlpha = 0.7;
+  fillPath(context, [south, east, below(east), below(south)]);
+  trace(context, face);
+  context.closePath();
+  context.clip();
+  const wash = context.createLinearGradient(0, north[1], 0, south[1]);
+  wash.addColorStop(0, "transparent");
+  wash.addColorStop(0.6, colors.wash);
+  wash.addColorStop(1, colors.ink);
+  context.fillStyle = wash;
+  context.globalAlpha = 0.12 + layer * 0.04;
+  context.fillRect(west[0], north[1], a * 2, a);
+
+  // The grain runs across the grain of the board beneath it, like the plies of a panel, and parts round a knot.
+  const along = (s: number, k: number) => (layer === 1 ? iso(plate, s, k) : iso(plate, k, s));
+  const knot = { s: -0.25 + layer * 0.3, k: 0.15 - layer * 0.25, r: 0.17 };
+  const lines = 34;
+  const inlay = layer === 0 ? 21 : -1;
+  for (let line = 0; line < lines; line++) {
+    const k0 = -1 + (line + 0.5) / lines * 2;
+    const phase = random() * turn;
+    const points: Point[] = [];
+    for (let step = 0; step <= 64; step++) {
+      const s = -1 + step / 32;
+      const ds = s - knot.s;
+      const dk = k0 - knot.k;
+      const push = knot.r * knot.r / (ds * ds * 0.6 + dk * dk + knot.r * knot.r * 0.4);
+      const k = k0 + Math.sign(dk || 1) * push * 0.075 + Math.sin(s * 2.6 + phase) * 0.012 + (noise1(s * 6, line) - 0.5) * 0.012;
+      if (k > -1 && k < 1) points.push(along(s, k));
+    }
+    if (points.length < 2) continue;
+    const front = (k0 + 1) / 2;
+    const red = line === inlay;
+    inkLine(context, points, red ? colors.red : line % 5 === 0 ? colors.wash : colors.ink, red ? 1.4 : 0.5 + random() * 1.1,
+      red ? 0.9 : (0.08 + front * 0.32) * (0.4 + random() * 0.6), 700 + layer * 60 + line, red ? 0.04 : 0.3);
+  }
+  // The knot itself: a few tight rings of darker ink.
+  const [kx, ky] = along(knot.s, knot.k);
+  for (let ring = 0; ring < 4; ring++) {
+    const radius = a * knot.r * (0.12 + ring * 0.09);
+    const points = Array.from({ length: 41 }, (_, step): Point => {
+      const angle = (step / 40) * turn;
+      const wobble = 1 + (noise1(step / 5, ring + layer * 9) - 0.5) * 0.3;
+      return [kx + Math.cos(angle) * radius * 1.6 * wobble, ky + Math.sin(angle) * radius * 0.8 * wobble];
+    });
+    inkLine(context, points, colors.ink, 0.8, 0.5 - ring * 0.08, 900 + layer * 10 + ring, 0.12);
+  }
+  for (let fleck = 0; fleck < a * a * 0.04; fleck++) {
+    const u = random() * 2 - 1;
+    const v = random() * 2 - 1;
+    const [x, y] = iso(plate, u, v);
+    context.fillStyle = random() > 0.35 ? colors.ink : colors.wash;
+    context.globalAlpha = ((u + v + 2) / 4) ** 2.2 * random() * 0.6;
+    context.fillRect(x, y, 0.45 + random() ** 3 * 2.6, 0.45 + random() ** 2 * 1.4);
+  }
+  context.restore();
+
+  // The far rim dissolves into the paper; the front one is drawn with a loaded brush.
+  inkLine(context, [west, north, east], colors.ink, 0.7, 0.3, 400 + layer, 0.32);
+  inkLine(context, [west, south, east], colors.ink, 1.4, 0.88, 410 + layer, 0.06);
+  inkLine(context, [below(west), below(south), below(east)], colors.ink, 1, 0.65, 420 + layer, 0.14);
+}
+
+/** A drafting dimension: a fine line with ticks at its ends. */
+function dimension(context: CanvasRenderingContext2D, from: Point, to: Point, colors: Palette) {
+  const angle = Math.atan2(to[1] - from[1], to[0] - from[0]) + Math.PI / 4;
+  context.save();
+  context.strokeStyle = colors.guide;
+  context.globalAlpha = 0.5;
+  context.lineWidth = 0.7;
+  trace(context, [from, to]);
+  context.stroke();
+  for (const [x, y] of [from, to]) {
+    trace(context, [[x - Math.cos(angle) * 4, y - Math.sin(angle) * 4], [x + Math.cos(angle) * 4, y + Math.sin(angle) * 4]]);
+    context.stroke();
+  }
+  context.restore();
+}
+
+function drawStrata(context: CanvasRenderingContext2D, { width: w, height: h }: Frame, colors: Palette) {
+  const plates = strataPlates(w, h);
+  const last = plates[plates.length - 1];
+  // The stack casts a soft pool of ink on the paper below it.
+  context.save();
+  const [gx, gy] = iso(last, 0.15, 0.15, last.t + last.a * 0.3);
+  context.translate(gx, gy);
+  context.scale(1, 0.32);
+  const pool = context.createRadialGradient(0, 0, 0, 0, 0, last.a * 1.05);
+  pool.addColorStop(0, colors.wash);
+  pool.addColorStop(1, "transparent");
+  context.fillStyle = pool;
+  context.globalAlpha = 0.26;
+  context.beginPath();
+  context.arc(0, 0, last.a * 1.05, 0, turn);
+  context.fill();
+  context.restore();
+
+  // Leaders from the west corner of every board meet a dimension line at the left of the stack.
+  const ruleX = Math.min(...plates.map((plate) => iso(plate, -1, 1)[0])) - Math.max(18, w * 0.03);
+  context.save();
+  context.strokeStyle = colors.guide;
+  context.globalAlpha = 0.34;
+  context.lineWidth = 0.7;
+  context.setLineDash([2, 4]);
+  for (const plate of plates) {
+    const [x, y] = iso(plate, -1, 1);
+    trace(context, [[ruleX - 6, y], [x - 4, y]]);
+    context.stroke();
+  }
+  context.restore();
+  for (let layer = 0; layer < plates.length - 1; layer++) {
+    dimension(context, [ruleX, iso(plates[layer], -1, 1)[1]], [ruleX, iso(plates[layer + 1], -1, 1)[1]], colors);
+  }
+
+  for (let layer = plates.length - 1; layer >= 0; layer--) drawPlate(context, plates[layer], layer, colors);
+
+  // The width of the top board, dimensioned along its far edge.
+  const top = plates[0];
+  // Offset along the outward normal of the far edge, with short leaders back to its corners.
+  const lift = Math.max(10, top.a * 0.07);
+  const [ox, oy] = [lift * 0.447, -lift * 0.894];
+  const [nx, ny] = iso(top, -1, -1);
+  const [ex, ey] = iso(top, 1, -1);
+  context.save();
+  context.strokeStyle = colors.guide;
+  context.globalAlpha = 0.34;
+  context.lineWidth = 0.7;
+  context.setLineDash([2, 3]);
+  for (const [x, y] of [[nx, ny], [ex, ey]]) {
+    trace(context, [[x + ox * 0.25, y + oy * 0.25], [x + ox * 1.3, y + oy * 1.3]]);
+    context.stroke();
+  }
+  context.restore();
+  dimension(context, [nx + ox, ny + oy], [ex + ox, ey + oy], colors);
+  registration(context, w * 0.08, h * 0.14, 6, colors);
+  registration(context, w * 0.9, h * 0.86, 6, colors);
+}
+
+/* ---------------------------------------------------------------- suminagashi */
+
+const marbleCache = new Map<string, { rings: Point[][]; centre: number }[]>();
+
+/**
+ * Suminagashi, ink floated on water: drops of ink and clear water fall in turn on a few points,
+ * each one pushing the rings already afloat outwards; then a stylus is drawn through the bath.
+ */
+function marble(w: number, h: number) {
+  const key = w + ":" + h;
+  const cached = marbleCache.get(key);
+  if (cached) return cached;
+  const unit = Math.min(w, h);
+  const centres: Point[] = [[w * 0.27, h * 0.5], [w * 0.62, h * 0.34], [w * 0.47, h * 0.8], [w * 0.84, h * 0.68]];
+  const counts = [18, 16, 12, 10];
+  const drop = unit * 0.1;
+  const rings: { points: Point[]; centre: number }[] = [];
+  const closed = (points: Point[]) => resample([...points, points[0]], 2.5).slice(0, -1);
+  for (let round = 0; round < Math.max(...counts); round++) {
+    for (const [index, [cx, cy]] of centres.entries()) {
+      if (round >= counts[index]) continue;
+      const radius = drop * (index > 1 ? 0.85 : 1);
+      for (const ring of rings) {
+        ring.points = closed(ring.points.map(([x, y]): Point => {
+          const dx = x - cx;
+          const dy = y - cy;
+          const grow = Math.sqrt(1 + radius * radius / Math.max(1e-6, dx * dx + dy * dy));
+          return [cx + dx * grow, cy + dy * grow];
+        }));
+      }
+      const steps = Math.max(28, Math.round(turn * radius / 2.5));
+      rings.push({ centre: index, points: Array.from({ length: steps }, (_, step): Point => [cx + Math.cos(step / steps * turn) * radius, cy + Math.sin(step / steps * turn) * radius]) });
+    }
+  }
+  // The stylus: a swirl through the middle of the bath, then two strokes across it.
+  const [vx, vy] = [w * 0.5, h * 0.46];
+  const sigma = unit * 0.55;
+  const tines = [{ y: h * 0.62, shift: w * 0.16, width: h * 0.05 }, { y: h * 0.3, shift: -w * 0.1, width: h * 0.04 }];
+  const result = rings.map(({ points, centre }) => ({
+    centre,
+    rings: [closed(points.map(([x, y]): Point => {
+      const dx = x - vx;
+      const dy = y - vy;
+      const angle = 1.1 * Math.exp(-(dx * dx + dy * dy) / (sigma * sigma));
+      let px = vx + dx * Math.cos(angle) - dy * Math.sin(angle);
+      const py = vy + dx * Math.sin(angle) + dy * Math.cos(angle);
+      for (const tine of tines) px += tine.shift * tine.width / (Math.abs(py - tine.y) + tine.width);
+      return [px, py];
+    }))],
+  }));
+  marbleCache.set(key, result);
+  return result;
+}
+
+function drawMarbling(context: CanvasRenderingContext2D, { width: w, height: h }: Frame, colors: Palette) {
+  const floats = marble(w, h);
+  const seen = [0, 0, 0, 0];
+  for (const [index, { centre, rings: [ring] }] of floats.entries()) {
+    // Rings are listed oldest first: the oldest have been pushed furthest out.
+    const order = seen[centre]++;
+    if (order % 2 === 0) {
+      context.save();
+      context.fillStyle = colors.wash;
+      context.globalAlpha = 0.012;
+      fillPath(context, ring);
+      context.restore();
+    }
+    const red = centre === 0 && order === 5;
+    const strong = order % 3 === 0;
+    inkLine(context, [...ring, ring[0]], red ? colors.red : order % 4 === 1 ? colors.wash : colors.ink,
+      red ? 1.6 : strong ? 1.25 : 0.7, red ? 0.9 : strong ? 0.62 : 0.34, 500 + index, red ? 0.04 : 0.12);
+  }
+  // The bath ends softly: the paper only lifted the middle of the floating ink.
+  vignette(context, w, h, 0.55);
+  registration(context, w * 0.9, h * 0.12, 6, colors);
+  registration(context, w * 0.07, h * 0.86, 6, colors);
 }
 
 /* ---------------------------------------------------------------- wood grain */
@@ -284,10 +615,6 @@ const ridgeScene = (seed: number, profile: Point[], sunAt: [number, number], mot
   origin: (w, h) => [w * sunAt[0], h * 0.6],
 });
 
-const farHills = hills(5, 0.62, 0.3, 4);
-const midHills = hills(9, 0.8, 0.34, 3);
-const nearHills = hills(13, 0.98, 0.3, 2);
-
 // The archive plate sits beside the title on wide screens; stacked under it on phones (a wide, short canvas) it centres itself.
 const archiveCenter = (w: number, h: number) => (w / h > 2.2 ? w * 0.5 : w * 0.6);
 
@@ -329,27 +656,32 @@ export const scenes: Record<Artwork, Scene> = {
       return [x, y];
     },
   },
-  landscape: ridgeScene(120, vesuvius, [0.67, 0.33], "drift"),
-  panorama: ridgeScene(120, vesuvius, [0.67, 0.36], "rise"),
-  ranges: {
-    sun: (w, h) => ({ x: w * 0.74, y: h * 0.3, radius: Math.min(w, h) * 0.1, guide: 1.6, motion: "drift" }),
-    sky: (w, h) => skyAbove(ridgeLine(w, h, farHills, 5), w),
-    art: (context, frame, colors) => {
-      const { width: w, height: h } = frame;
-      drawRidge(context, frame, colors, ridgeLine(w, h, farHills, 5), { seed: 5, depth: 0.22, alpha: 0.42, bands: 22, flecks: 1600 });
-      drawRidge(context, frame, colors, ridgeLine(w, h, midHills, 9), { seed: 9, depth: 0.26, alpha: 0.7, bands: 28, flecks: 2600 });
-      drawRidge(context, frame, colors, ridgeLine(w, h, nearHills, 13), { seed: 13, depth: 0.3, bands: 30, flecks: 3600 });
+  tide: {
+    art: drawTide,
+    origin: (w, h) => {
+      const accent = tideAccent(w, h);
+      return [accent.cx, accent.cy];
     },
-    origin: (w, h) => [w * 0.74, h * 0.4],
+    // The vermilion crest is where the waves are read as signal: circuitry runs out of it to the edge.
+    traces: (w, h) => {
+      const accent = tideAccent(w, h);
+      const [x, y] = crestPoint(accent, accent.radius, Math.PI * 1.5);
+      const low = tideScales(w, h).find((scale) => scale.row === 4 && scale.cx > w * 0.76) ?? accent;
+      const [lx, ly] = crestPoint(low, low.radius, Math.PI * 1.75);
+      return [
+        ...harness(walk([x, y], [[-90, h * 0.1], [-45, h * 0.08], [0, w]]), { lanes: 3, pitch: 5, stagger: 12, weight: 1.15 }),
+        ...harness(walk([lx, ly], [[-45, h * 0.06], [0, w]]), { lanes: 2, pitch: 5, stagger: 10, delay: 0.2, weight: 1.05 }),
+      ];
+    },
   },
-  contours: {
-    art: drawContourField,
-    origin: (w, h) => [w * 0.2, h * 0.7],
-    // The circuitry leaves from the vermilion contour, the one line drawn in colour.
-    traces: (w, h) => [
-      ...harness(walk(contourPoint(w, h, 0.56, 27 / 39), [[0, w * 0.07], [-45, h * 0.14], [0, w * 0.17]]), { lanes: 3, pitch: 6, stagger: 14, weight: 1.25 }),
-      ...harness(walk(contourPoint(w, h, 0.3, 27 / 39), [[90, h * 0.08], [135, h * 0.1], [180, w * 0.1]]), { lanes: 2, pitch: 6, stagger: 10, delay: 0.18, weight: 1.15 }),
-    ],
+  panorama: ridgeScene(120, vesuvius, [0.67, 0.36], "rise"),
+  marbling: {
+    art: drawMarbling,
+    origin: (w, h) => [w * 0.3, h * 0.52],
+  },
+  strata: {
+    art: drawStrata,
+    origin: (w, h) => [strataPlates(w, h)[0].cx, h * 0.45],
   },
   grain: {
     art: drawGrain,

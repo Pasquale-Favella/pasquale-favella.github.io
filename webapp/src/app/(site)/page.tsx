@@ -63,7 +63,7 @@ export default async function Home() {
                   </ul>
                 )}
               </div>
-              <InkArtwork artwork="landscape" className="ink-plate relative mt-4.5 aspect-[2.8] h-auto w-full" />
+              <InkArtwork artwork="tide" className="ink-plate relative mt-4.5 aspect-[2.8] h-auto w-full" />
             </section>
           </div>
 
