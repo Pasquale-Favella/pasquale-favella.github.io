@@ -276,14 +276,18 @@
     content: "";
   }
 
+  /* On wide screens the circuit takes the stage to the right of the name and bleeds off the right edge. */
   @media (min-width: 64rem) {
     .ink-hero-art {
       position: absolute;
-      top: calc(-1 * var(--site-header-height));
-      left: 27%;
-      width: 47%;
-      height: min(calc(100% + var(--site-header-height)), 52rem);
+      top: 50%;
+      left: 33%;
+      right: calc(-1 * var(--site-gutter));
+      width: auto;
+      min-height: 0;
+      aspect-ratio: 1.55;
       margin: 0;
+      translate: 0 -46%;
     }
   }
 

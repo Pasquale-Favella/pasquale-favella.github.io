@@ -54,8 +54,6 @@ function strokeRun(context: CanvasRenderingContext2D, route: Route, from: number
   context.stroke();
 }
 
-const pads = [0.17, 0.41, 0.64, 0.86];
-
 /** The filament itself, inlaid into the ink: a dark bed with a fine gold line on top. */
 export function drawThread(context: CanvasRenderingContext2D, route: Route, reveal: number, colors: Palette) {
   if (reveal <= 0) return;
@@ -72,19 +70,6 @@ export function drawThread(context: CanvasRenderingContext2D, route: Route, reve
   context.lineWidth = 0.9;
   strokeRun(context, route, 0, to);
 
-  for (const pad of pads) {
-    if (pad > reveal) break;
-    const point = pointAt(route, pad * route.length);
-    if (!point) continue;
-    context.globalAlpha = 0.9;
-    context.fillStyle = colors.threadBase;
-    context.beginPath();
-    context.arc(point[0], point[1], 3.1, 0, turn);
-    context.fill();
-    context.strokeStyle = colors.threadLine;
-    context.lineWidth = 0.9;
-    context.stroke();
-  }
   context.restore();
 }
 

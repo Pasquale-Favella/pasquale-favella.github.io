@@ -12,7 +12,6 @@ type Story = {
   width: number;
   height: number;
   traces: CircuitTrace[];
-  seals: { at: number; section: Element }[];
   sun: { x: number; y: number; ring: number; at: number };
   /** The finale around the sun, revealed by its own timeline once the circuit arrives. */
   finale: { traces: CircuitTrace[]; centre: Point; radius: number; sky: string };
@@ -47,15 +46,19 @@ function layoutStory(main: HTMLElement): Story | null {
   const top = base.top + window.scrollY;
   const lastReading = document.documentElement.scrollHeight - window.innerHeight * 0.28 - top - 12;
   const seal = workBox.x + workBox.width;
-  // Run in the gutter beside the content column, however wide the screen is.
-  const rail = seal + Math.min(36, Math.max(0, width - seal) / 2);
+  const [tailX, tailY] = heroTail(heroBox.width, heroBox.height);
+  const heroEnd = heroBox.x + tailX;
+  // Run in the gutter beside the content column, however wide the screen is: right under the hero's
+  // drop when it lands in the gutter, so the two read as one line.
+  const rail = heroEnd > seal + 4 && heroEnd < width - 2 ? heroEnd : seal + Math.min(36, Math.max(0, width - seal) / 2);
   const room = width - rail;
   const wide = window.matchMedia("(min-width: 64rem)").matches && room >= 20;
-  const pitch = wide ? 6 : 4;
-  const weight = wide ? 1.55 : 1.3;
+  // The pitch of the hero bus, on every screen, so its two lanes run straight on into these.
+  const pitch = 6;
+  // The same nib as the hero circuit, so the line carries on from it unchanged.
+  const weight = 1.3;
   const workY = workBox.y;
   const writingY = writingBox.y;
-  const [tailX, tailY] = heroTail(heroBox.width, heroBox.height);
   const tail: Point = [Math.min(heroBox.x + tailX, rail), heroBox.y + tailY];
   const sunSpec = scenes.panorama.sun!(footer.width, footer.height);
   const sun = { x: footer.x + sunSpec.x, y: footer.y + sunSpec.y, ring: sunSpec.radius * 1.55 };
@@ -64,23 +67,20 @@ function layoutStory(main: HTMLElement): Story | null {
   const add = (specs: InkTraceSpec[], from: number, to: number) => pieces.push({ specs, window: [from, Math.min(lastReading, Math.max(to, from + 24))] });
   const single = (points: Point[], pad = 2.6): InkTraceSpec[] => [{ points, weight: weight * 0.85, pad }];
 
-  // 1. The circuit leaves the hero's main trace and runs along the first chapter rule.
+  // 1. The circuit picks up the hero's main trace where it leaves the plate and, with one 45° jog,
+  // carries it over to the margin and down it: a single unbroken trace, with no joint to show.
   const ruleY = workY - 22;
-  const lead: Point[] = wide
-    ? [tail, [tail[0], ruleY], [rail - 22, ruleY], [rail, workY], [rail, workY + 8]]
-    : [tail, [rail, tail[1] + 10], [rail, workY + 8]];
-  const leadTo = Math.max(workY + 30, tail[1] - 30 + lengthOf(lead) * 0.5);
-  add(harness(lead, { lanes: wide ? 2 : 1, pitch, stagger: 0, weight }), tail[1] - 30, leadTo);
-
-  // A branch settles on the seal of the first chapter.
-  const workTap: Point[] = wide ? [[seal - 22, ruleY], [seal, workY]] : [[rail, workY - (rail - seal)], [seal, workY]];
-  add(single(workTap, 2.2), leadTo - 40, leadTo + 10);
-
-  // 2. Down through the margin.
   const footerY = footer.y - 40;
-  // It starts once the lead reaches the margin and catches up with the reading line by the footer.
   const railFrom = workY + 8;
-  add(harness([[rail, railFrom], [rail, footerY]], { lanes: wide ? 2 : 1, pitch, stagger: 0, weight }), leadTo, footerY);
+  const jog = rail - tail[0];
+  const jogY = Math.max(tail[1] + 4, ruleY - jog);
+  const lead: Point[] = jog < 2 ? [tail, [rail, railFrom]] : [tail, [tail[0], jogY], [rail, jogY + jog], [rail, railFrom]];
+  const trunk: Point[] = [...lead, [rail, footerY]];
+  const trunkFrom = tail[1] - 30;
+  // The reading position at which the tip reaches the margin, if it is inked at an even pace.
+  const leadTo = trunkFrom + (footerY - trunkFrom) * lengthOf(lead) / Math.max(1, lengthOf(trunk));
+  add(harness(trunk, { lanes: 2, pitch, stagger: 0, weight, round: 16, swell: 0.25, landing: 0 }), trunkFrom, footerY);
+
   /** The reading position at which the tip of the margin trace passes `y`. */
   const railReading = (y: number) => leadTo + (y - railFrom) / Math.max(1, footerY - railFrom) * (footerY - leadTo);
   const railPace = (footerY - leadTo) / Math.max(1, footerY - railFrom);
@@ -90,9 +90,7 @@ function layoutStory(main: HTMLElement): Story | null {
     add(specs, from, from + lengthOf(specs[0].points) * railPace * slower);
   };
 
-  // 3. A second branch touches the Writing seal, and from a via beside it a new lane is born.
-  const writingTapY = writingY - (rail - seal) + pitch / 2;
-  grow(single([[rail - pitch / 2, writingTapY - 14], [rail - pitch / 2, writingTapY], [seal, writingY]], 2.2), writingTapY - 14);
+  // 3. Beside the Writing chapter a new lane is born from a via.
   const spawnX = rail + pitch * 1.5;
   if (wide) {
     const spawnY = writingY + 26;
@@ -124,7 +122,7 @@ function layoutStory(main: HTMLElement): Story | null {
   }
 
   // 4. The lanes turn into the sky of the footer and come to rest on the ring around the sun.
-  const lanes = wide ? 3 : 1;
+  const lanes = wide ? 3 : 2;
   const centre = wide ? rail + pitch / 2 : rail;
   // Aim for the upper right of the ring, in open sky above the ridge.
   const landing: Point = [sun.x + Math.cos(-0.62) * sun.ring, sun.y + Math.sin(-0.62) * sun.ring];
@@ -159,7 +157,6 @@ function layoutStory(main: HTMLElement): Story | null {
   const finaleEnd = pieces.at(-1)!.window[1];
   return {
     width, height, traces,
-    seals: [{ at: pieces[1].window[1], section: work }, { at: writingY + 10, section: writing }],
     sun: { ...sun, x: landing[0], y: footer.y + 6 + bend, at: finaleEnd },
     finale: {
       traces: finaleTraces,
@@ -210,7 +207,6 @@ export function StoryThread() {
   };
 
   useMotionValueEvent(progress, "change", (value) => {
-    for (const { at, section } of story?.seals ?? []) section.toggleAttribute("data-lit", value >= at);
     arrive(value);
   });
 
@@ -265,15 +261,13 @@ export function StoryThread() {
     if (!story) return;
     const value = progress.get();
     arrive(value);
-    for (const { at, section } of story.seals) section.toggleAttribute("data-lit", value >= at);
-    return () => story.seals.forEach(({ section }) => section.removeAttribute("data-lit"));
     // arrive only reads refs and motion values.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progress, story]);
 
   if (!story || !color) return <svg ref={svg} aria-hidden="true" className="pointer-events-none absolute top-0 left-0" width={0} height={0} />;
   const frame = { width: story.width, height: story.height, viewBox: `0 0 ${story.width} ${story.height}` };
-  const layer = "pointer-events-none absolute top-0 left-0 z-[1] overflow-visible will-change-transform";
+  const layer = "pointer-events-none absolute top-0 left-0 z-[1] overflow-visible will-change-transform dark:opacity-80";
 
   return (
     <>

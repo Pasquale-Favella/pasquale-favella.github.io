@@ -5,7 +5,15 @@ import { type Palette, type Point, clamp, noise1, resample, roundCorners, turn }
  * a little at every bend; each trace ends in a pad that blooms like a drop of ink drying
  * darker at its rim.
  */
-export type InkTraceSpec = { points: Point[]; weight?: number; pad?: number; via?: number; delay?: number };
+export type InkTraceSpec = {
+  points: Point[]; weight?: number; pad?: number; via?: number; delay?: number;
+  /** Radius of the curve at each corner. */
+  round?: number;
+  /** How much the line swells where it bends. */
+  swell?: number;
+  /** How much the nib pools where the line starts; 0 for a trace that carries on from another. */
+  landing?: number;
+};
 
 const nib = 0.6;
 const spacing = 1.5;
@@ -13,7 +21,7 @@ const spacing = 1.5;
 export function buildInkTrace(spec: InkTraceSpec, seed: number) {
   const clean = spec.points.filter(([x, y], index, all) =>
     Number.isFinite(x) && Number.isFinite(y) && (index === 0 || Math.hypot(x - all[index - 1][0], y - all[index - 1][1]) > 0.5));
-  const points = resample(roundCorners(clean, 5), spacing);
+  const points = resample(roundCorners(clean, spec.round ?? 5, Math.max(6, Math.round((spec.round ?? 5) / 1.5))), spacing);
   const last = points.length - 1;
   const weight = spec.weight ?? 1.5;
   const angles = points.map((_, index) => {
@@ -23,9 +31,9 @@ export function buildInkTrace(spec: InkTraceSpec, seed: number) {
   });
   const widths = points.map((_, index) => {
     const bend = Math.abs(Math.sin((angles[Math.min(last, index + 3)] - angles[Math.max(0, index - 3)]) / 2));
-    const landing = 1 + Math.max(0, 1 - index / 5) * 0.6;
+    const landing = 1 + Math.max(0, 1 - index / 5) * (spec.landing ?? 0.6);
     const calligraphy = 0.5 + 0.5 * Math.abs(Math.sin(angles[index] - nib));
-    return weight * calligraphy * landing * (1 + bend * 0.9) * (0.85 + noise1(index / 14, seed) * 0.3);
+    return weight * calligraphy * landing * (1 + bend * (spec.swell ?? 0.9)) * (0.85 + noise1(index / 14, seed) * 0.3);
   });
   const left: Point[] = [];
   const right: Point[] = [];
@@ -214,8 +222,8 @@ function trimEnd(points: Point[], amount: number) {
 }
 
 /** A harness of parallel lanes along a route; the outer lanes stop short on staggered pads. */
-export function harness(route: Point[], options: { lanes: number; pitch: number; stagger?: number; delay?: number; weight?: number }): InkTraceSpec[] {
-  const { lanes, pitch, stagger = pitch * 3, delay = 0, weight } = options;
+export function harness(route: Point[], options: { lanes: number; pitch: number; stagger?: number; delay?: number; weight?: number; round?: number; swell?: number; landing?: number }): InkTraceSpec[] {
+  const { lanes, pitch, stagger = pitch * 3, delay = 0, weight, round, swell, landing } = options;
   const middle = (lanes - 1) / 2;
   return Array.from({ length: lanes }, (_, lane) => ({
     points: trimEnd(offsetLane(route, (lane - middle) * pitch), Math.abs(lane - middle) * stagger * 2 + (lane < middle ? stagger : 0)),
@@ -223,5 +231,9 @@ export function harness(route: Point[], options: { lanes: number; pitch: number;
     pad: lane === Math.round(middle) ? 4 : 3.1,
     via: lanes > 1 && lane === 0 ? 0.7 : undefined,
     delay: delay + lane * 0.025,
+    // Outer lanes take a wider curve, so the bundle bends as one.
+    round: round === undefined ? undefined : round + (lane - middle) * pitch,
+    swell,
+    landing,
   }));
 }

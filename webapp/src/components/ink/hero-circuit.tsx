@@ -32,9 +32,12 @@ function blobPath(x: number, y: number, radius: number, blob: number[]) {
  * a pad that dries darker at its rim.
  */
 function buildCircuit(width: number, height: number) {
-  const weight = tall(width, height) ? 2.05 : 1.65;
-  const specs = heroNetwork(width, height).routes.flatMap(({ route, lanes, pitch, stagger, delay }) =>
-    harness(route, { lanes, pitch, stagger, delay, weight }));
+  const wide = !tall(width, height);
+  const weight = wide ? 1.3 : 2.05;
+  // On the wide stage the bundles turn in broad, even curves and barely swell at the bends.
+  // The main trace runs off the plate into the story thread, so it ends without a pad.
+  const specs = heroNetwork(width, height).routes.flatMap(({ route, lanes, pitch, stagger, delay }, index) =>
+    harness(route, { lanes, pitch, stagger, delay, weight, ...(wide ? { round: 18, swell: 0.25 } : {}) }).map((spec) => (index === 0 ? { ...spec, pad: 0 } : spec)));
   const traces = specs.map((spec, index) => buildInkTrace(spec, index * 13 + 3));
   const longest = Math.max(...traces.map((trace) => trace.length));
   return traces.map((trace, index) => {
@@ -368,7 +371,7 @@ export function HeroCircuit({ className, scrub = false }: { className?: string; 
       <InkArtwork artwork="hero" className="absolute inset-0" />
       {size && color && (
         <>
-          <svg className="absolute inset-0 h-full w-full overflow-visible will-change-transform" viewBox={`0 0 ${size.width} ${size.height}`}>
+          <svg className="absolute inset-0 h-full w-full overflow-visible will-change-transform dark:opacity-80" viewBox={`0 0 ${size.width} ${size.height}`}>
             {circuit.map((trace, index) => (
               <InkTraceBody key={`${size.width}-${size.height}-${index}`} trace={trace} progress={still ? intro : progress} image={images[index]} />
             ))}

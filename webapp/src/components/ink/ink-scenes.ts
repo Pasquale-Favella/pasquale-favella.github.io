@@ -1,9 +1,9 @@
 import type { BrushSpec } from "./ink-brush";
-import { type Frame, type Palette, type Point, fbm2, noise1, randomFrom, resample, smoothstep, trace, turn } from "./ink-core";
-import { harness, type InkTraceSpec, walk } from "./ink-circuit";
+import { type Frame, type Palette, type Point, noise1, randomFrom, resample, smoothstep, trace, turn } from "./ink-core";
+import { type InkTraceSpec, walk } from "./ink-circuit";
 import type { Route } from "./ink-thread";
 
-export type Artwork = "hero" | "tide" | "strata" | "marbling" | "grain" | "archive" | "panorama";
+export type Artwork = "hero" | "strata" | "marbling" | "archive" | "panorama";
 
 type Sun = { x: number; y: number; radius: number; guide?: number; motion: "drift" | "rise" };
 
@@ -189,32 +189,33 @@ function drawRidge(context: CanvasRenderingContext2D, { width: w, height: h }: F
   context.restore();
 }
 
-/* ---------------------------------------------------------------- seigaiha tide */
+/* ---------------------------------------------------------------- seigaiha sea */
 
 type Scale = { cx: number; cy: number; radius: number; row: number; signal: number };
+type SeaOptions = { top: number; radius: number; from: number; to: number };
 
-const tideCache = new Map<string, Scale[]>();
+const seaCache = new Map<string, Scale[]>();
 
 /**
  * Seigaiha, the wave crests of the old patterns, in perspective: the rows swell towards the
- * viewer and, across the plate, the brushed arcs straighten into octilinear circuitry.
+ * viewer and, across the plate (between from and to), the brushed arcs straighten into octilinear circuitry.
  */
-function tideScales(w: number, h: number) {
-  const key = w + ":" + h;
-  const cached = tideCache.get(key);
+function seaScales(w: number, h: number, { top, radius: start, from, to }: SeaOptions) {
+  const key = [w, h, top, start, from, to].join(":");
+  const cached = seaCache.get(key);
   if (cached) return cached;
   const scales: Scale[] = [];
-  let radius = h * 0.085;
-  let y = h * 0.3;
+  let radius = h * start;
+  let y = h * top;
   for (let row = 0; y - radius < h; row++) {
     const offset = row % 2 ? radius : 0;
     for (let x = -offset; x < w + radius * 2; x += radius * 2) {
-      scales.push({ cx: x, cy: y, radius, row, signal: smoothstep(0.46, 0.84, x / w) });
+      scales.push({ cx: x, cy: y, radius, row, signal: smoothstep(from, to, x / w) });
     }
     y += radius * 0.56;
     radius *= 1.11;
   }
-  tideCache.set(key, scales);
+  seaCache.set(key, scales);
   return scales;
 }
 
@@ -230,13 +231,8 @@ function crest(scale: Scale, radius: number, steps = 56) {
   return Array.from({ length: steps + 1 }, (_, step) => crestPoint(scale, radius, Math.PI + (step / steps) * Math.PI));
 }
 
-/** The scale whose crest is inked in vermilion, where the waves turn into circuitry. */
-const tideAccent = (w: number, h: number) => tideScales(w, h).find((scale) => scale.row === 2 && scale.cx > w * 0.6)!;
-
-function drawTide(context: CanvasRenderingContext2D, { width: w, height: h }: Frame, colors: Palette) {
-  const scales = tideScales(w, h);
+function drawSea(context: CanvasRenderingContext2D, scales: Scale[], colors: Palette, weight = 1) {
   const rows = scales[scales.length - 1].row + 1;
-  const accent = tideAccent(w, h);
   for (const [index, scale] of scales.entries()) {
     const near = scale.row / Math.max(1, rows - 1);
     // Each crest hides the ones behind it.
@@ -249,10 +245,8 @@ function drawTide(context: CanvasRenderingContext2D, { width: w, height: h }: Fr
     const arcs = 5;
     for (let arc = 0; arc < arcs; arc++) {
       const radius = scale.radius * (1 - arc * 0.17);
-      const red = scale === accent && arc < 2;
-      const breaks = 0.2 * (1 - scale.signal);
-      inkLine(context, crest(scale, radius), red ? colors.red : arc === arcs - 1 ? colors.wash : colors.ink,
-        (red ? 1.5 : 0.7) * (0.75 + near * 0.6), red ? 0.95 : (0.2 + near * 0.5) * (1 - arc * 0.1), index * 7 + arc, breaks);
+      inkLine(context, crest(scale, radius), arc === arcs - 1 ? colors.wash : colors.ink, 0.7 * weight * (0.75 + near * 0.6),
+        (0.2 + near * 0.5) * (1 - arc * 0.1), index * 7 + arc, 0.2 * (1 - scale.signal));
     }
     if (scale.signal > 0.7) {
       // Where the crest has become a trace, its ends land on vias.
@@ -262,17 +256,12 @@ function drawTide(context: CanvasRenderingContext2D, { width: w, height: h }: Fr
       context.lineWidth = 0.8;
       for (const end of [crestPoint(scale, scale.radius, Math.PI), crestPoint(scale, scale.radius, turn)]) {
         context.beginPath();
-        context.arc(end[0], end[1], 1.6 + near, 0, turn);
+        context.arc(end[0], end[1], 1.4 + near, 0, turn);
         context.stroke();
       }
       context.restore();
     }
   }
-  vignette(context, w, h, 0.6);
-  const [ax, ay] = crestPoint(accent, accent.radius, Math.PI * 1.5);
-  drawDraftingCircle(context, accent.cx, accent.cy, accent.radius * 1.6, colors, 0.22);
-  registration(context, ax, ay - accent.radius * 1.15, 5, colors);
-  registration(context, w * 0.1, h * 0.12, 5, colors);
 }
 
 /* ---------------------------------------------------------------- isometric strata */
@@ -284,10 +273,10 @@ type Plate = { cx: number; cy: number; a: number; t: number };
  * beneath it, the way a cabinetmaker draws a joint pulled apart.
  */
 function strataPlates(w: number, h: number): Plate[] {
-  const a = Math.min(w * 0.25, h * 0.47);
-  const gap = h * 0.15;
+  const a = Math.min(w * 0.3, h * 0.4);
+  const gap = h * 0.17;
   const t = Math.max(3, a * 0.055);
-  return [0, 1, 2].map((layer) => ({ cx: w * 0.52 + (1 - layer) * a * 0.2, cy: h * 0.33 + layer * gap, a, t }));
+  return [0, 1, 2].map((layer) => ({ cx: w * 0.45 + (1 - layer) * a * 0.2, cy: h * 0.3 + layer * gap, a, t }));
 }
 
 /** Isometric (2:1) coordinates on a plate: u and v run from -1 to 1 along its edges. */
@@ -453,8 +442,28 @@ function drawStrata(context: CanvasRenderingContext2D, { width: w, height: h }: 
   }
   context.restore();
   dimension(context, [nx + ox, ny + oy], [ex + ox, ey + oy], colors);
-  registration(context, w * 0.08, h * 0.14, 6, colors);
-  registration(context, w * 0.9, h * 0.86, 6, colors);
+  // Each board is called out with the number of the project it stands for.
+  const size = Math.max(10, Math.min(13, w * 0.017));
+  plates.forEach((plate, layer) => {
+    const [x, y] = iso(plate, 1, -1);
+    const end = x + Math.max(22, w * 0.05);
+    context.save();
+    context.strokeStyle = colors.guide;
+    context.globalAlpha = 0.45;
+    context.lineWidth = 0.7;
+    context.setLineDash([2, 3]);
+    trace(context, [[x + 6, y], [end, y]]);
+    context.stroke();
+    context.setLineDash([]);
+    context.globalAlpha = layer === 0 ? 0.95 : 0.7;
+    context.fillStyle = layer === 0 ? colors.red : colors.guide;
+    context.font = "600 " + size + "px ui-sans-serif, system-ui, sans-serif";
+    context.textBaseline = "middle";
+    context.fillText(String(layer + 1).padStart(2, "0"), end + 6, y);
+    context.restore();
+  });
+  registration(context, w * 0.08, h * 0.08, 6, colors);
+  registration(context, w * 0.92, h * 0.92, 6, colors);
 }
 
 /* ---------------------------------------------------------------- suminagashi */
@@ -535,26 +544,6 @@ function drawMarbling(context: CanvasRenderingContext2D, { width: w, height: h }
   registration(context, w * 0.07, h * 0.86, 6, colors);
 }
 
-/* ---------------------------------------------------------------- wood grain */
-
-function drawGrain(context: CanvasRenderingContext2D, { width: w, height: h }: Frame, colors: Palette) {
-  const unit = Math.min(w, h);
-  for (let ring = 0; ring < 21; ring++) {
-    const radius = unit * (0.04 + ring * 0.026);
-    const cx = w * (0.56 - ring * 0.004);
-    const cy = h * (0.52 + ring * 0.003);
-    const points: Point[] = [];
-    for (let step = 0; step <= 180; step++) {
-      const angle = (step / 180) * turn;
-      const wobble = 1 + (fbm2(Math.cos(angle) * 1.1 + 4, Math.sin(angle) * 1.1 + ring * 0.035, 11) - 0.5) * 0.55;
-      points.push([cx + Math.cos(angle) * radius * wobble * 1.3, cy + Math.sin(angle) * radius * wobble]);
-    }
-    const accent = ring === 8;
-    inkLine(context, points, accent ? colors.red : colors.ink, accent ? 1.6 : 0.9,
-      accent ? 0.9 : 0.2 + (ring % 4 === 0 ? 0.25 : 0.1), 70 + ring, accent ? 0.05 : 0.22);
-  }
-}
-
 /* ---------------------------------------------------------------- scenes */
 
 export const tall = (w: number, h: number) => w / h < 1.25;
@@ -584,22 +573,35 @@ export function heroNetwork(w: number, h: number): Network {
       ],
     };
   }
-  const [cx, cy, radius] = [w * 0.18, h * 0.4, h * 0.11];
+  // On phones the plate spans the screen under the headline, so the sun sits in the middle.
+  const [cx, cy, radius] = [w * (w > 720 ? 0.7 : 0.5), h * 0.4, h * 0.1];
+  /** The west runs shrink with the room left of the sun. */
+  const west = cx / (w * 0.7);
   const ring = radius * 1.75;
   const at = (degrees: number): Point => [cx + Math.cos(degrees * Math.PI / 180) * ring, cy + Math.sin(degrees * Math.PI / 180) * ring];
-  const trunk = walk(at(0), [[0, w * 0.18], [45, h * 0.14]]);
-  trunk.push([w + 12, trunk[trunk.length - 1][1]]);
-  const northWest = walk(at(-135), [[-135, h * 0.07], [-90, h * 0.08]]);
+  // The sun sits on the right. Through the west gap of the ensō the circuitry reaches back across the
+  // stage towards the name; through the east gap the bus leaves and drops off the edge, where the
+  // story thread carries it on down the page.
+  const [sx, sy] = at(0);
+  // The plate bleeds off the right edge of the page, so the drop lands in the margin, on the story thread's rail.
+  const drop = w - Math.max(10, w * 0.025);
+  const turnAt = drop - w * 0.1;
+  const trunk: Point[] = [[sx, sy], [turnAt, sy], [drop, sy + drop - turnAt], [drop, h + 12]];
   return {
     sun: [cx, cy, radius], ring,
     routes: [
-      { route: trunk, lanes: 3, pitch: 5, stagger: 16, delay: 0 },
-      { route: walk(at(-45), [[-45, h * 0.1], [0, w * 0.22]]), lanes: 2, pitch: 5, stagger: 10, delay: 0.1 },
-      { route: walk(at(90), [[90, h * 0.12], [45, h * 0.1], [0, w * 0.12]]), lanes: 2, pitch: 5, stagger: 10, delay: 0.18 },
-      { route: northWest, lanes: 1, pitch: 0, delay: 0.26 },
+      // Two lanes at the story thread's own pitch, so the bus runs on into it without a seam.
+      { route: trunk, lanes: 2, pitch: 6, stagger: 0, delay: 0 },
+      { route: walk(at(180), [[180, w * 0.44 * west]]), lanes: 3, pitch: 8, stagger: 22, delay: 0.04 },
+      { route: walk(at(194), [[180, w * 0.05], [225, h * 0.11], [180, w * 0.24 * west]]), lanes: 2, pitch: 7, stagger: 14, delay: 0.12 },
+      { route: walk(at(166), [[180, w * 0.07], [135, h * 0.15], [180, w * 0.2 * west]]), lanes: 2, pitch: 7, stagger: 14, delay: 0.18 },
+      { route: walk(at(-14), [[0, w * 0.035], [-45, h * 0.09], [0, w * 0.2]]), lanes: 2, pitch: 7, stagger: 10, delay: 0.1 },
     ],
   };
 }
+
+/** The sea under the hero: brushed waves towards the name, circuitry under the sun. */
+const heroSea = (w: number, h: number) => seaScales(w, h, { top: 0.7, radius: 0.04, from: 0.3, to: 0.78 });
 
 /** Where the hero's main trace leaves the plate: the story thread picks up from here. */
 export const heroTail = (w: number, h: number) => heroNetwork(w, h).routes[0].route.at(-1)!;
@@ -627,6 +629,10 @@ export const scenes: Record<Artwork, Scene> = {
     art: (context, { width: w, height: h }, colors) => {
       const unit = Math.min(w, h);
       const { sun: [cx, cy], ring, routes } = heroNetwork(w, h);
+      if (!tall(w, h)) {
+        drawSea(context, heroSea(w, h), colors, 0.9);
+        vignette(context, w, h, 0.5);
+      }
       drawDraftingCircle(context, cx, cy, ring, colors, 0.36);
       drawDraftingCircle(context, cx, cy, ring * 2.3, colors, 0.14);
       // A via on the ring where every route leaves the sun.
@@ -640,39 +646,43 @@ export const scenes: Record<Artwork, Scene> = {
         context.stroke();
       }
       context.restore();
-      const marks = tall(w, h) ? [[0.18, 0.08], [0.9, 0.52], [0.26, 0.84]] : [[0.5, 0.1], [0.62, 0.86], [0.92, 0.22]];
+      const marks = tall(w, h) ? [[0.18, 0.08], [0.9, 0.52], [0.26, 0.84]] : [[0.1, 0.14], [0.46, 0.9], [0.96, 0.1]];
       for (const [x, y] of marks) registration(context, w * x, h * y, 6, colors);
+      // Ripples spread from the sun towards the middle of the page, fainter as they go.
       context.save();
       context.strokeStyle = colors.guide;
-      context.globalAlpha = 0.18;
       context.lineWidth = 0.7;
-      context.beginPath();
-      context.arc(cx, cy, unit * 0.62, Math.PI * 0.62, Math.PI * 1.05);
-      context.stroke();
+      for (let ripple = 0; ripple < 4; ripple++) {
+        const reach = ring * 2.3 + unit * 0.16 * ripple;
+        const spread = 0.34 - ripple * 0.04;
+        context.globalAlpha = 0.24 - ripple * 0.05;
+        context.setLineDash(ripple % 2 ? [2, 5] : []);
+        context.beginPath();
+        context.arc(cx, cy, reach, Math.PI * (1 - spread), Math.PI * (1 + spread));
+        context.stroke();
+      }
       context.restore();
     },
     origin: (w, h) => {
       const [x, y] = heroNetwork(w, h).sun;
       return [x, y];
     },
-  },
-  tide: {
-    art: drawTide,
-    origin: (w, h) => {
-      const accent = tideAccent(w, h);
-      return [accent.cx, accent.cy];
-    },
-    // The vermilion crest is where the waves are read as signal: circuitry runs out of it to the edge.
-    traces: (w, h) => {
-      const accent = tideAccent(w, h);
-      const [x, y] = crestPoint(accent, accent.radius, Math.PI * 1.5);
-      const low = tideScales(w, h).find((scale) => scale.row === 4 && scale.cx > w * 0.76) ?? accent;
-      const [lx, ly] = crestPoint(low, low.radius, Math.PI * 1.75);
+    // An ensō in two dry strokes round the sun, open east and west where the circuitry leaves it;
+    // a gold filament runs through the upper stroke.
+    brushes: (w, h) => {
+      const { sun: [cx, cy, radius], ring } = heroNetwork(w, h);
+      const reach = ring * 1.32;
+      const arc = (from: number, to: number) => Array.from({ length: 9 }, (_, index): Point => {
+        const angle = Math.PI * (from + index / 8 * (to - from));
+        return [cx + Math.cos(angle) * reach * 1.03, cy + Math.sin(angle) * reach];
+      });
+      if (tall(w, h)) return [{ spine: arc(0.16, 1.82), width: radius * 0.42, seed: 31, dry: 0.84, splatter: 0.4, taper: [0.05, 0.55] }];
       return [
-        ...harness(walk([x, y], [[-90, h * 0.1], [-45, h * 0.08], [0, w]]), { lanes: 3, pitch: 5, stagger: 12, weight: 1.15 }),
-        ...harness(walk([lx, ly], [[-45, h * 0.06], [0, w]]), { lanes: 2, pitch: 5, stagger: 10, delay: 0.2, weight: 1.05 }),
+        { spine: arc(1.13, 1.9), width: radius * 0.42, seed: 31, dry: 0.84, splatter: 0.4, taper: [0.05, 0.55] },
+        { spine: arc(0.12, 0.86), width: radius * 0.36, seed: 37, dry: 0.86, splatter: 0.3, taper: [0.08, 0.5] },
       ];
     },
+    thread: true,
   },
   panorama: ridgeScene(120, vesuvius, [0.67, 0.36], "rise"),
   marbling: {
@@ -682,10 +692,6 @@ export const scenes: Record<Artwork, Scene> = {
   strata: {
     art: drawStrata,
     origin: (w, h) => [strataPlates(w, h)[0].cx, h * 0.45],
-  },
-  grain: {
-    art: drawGrain,
-    origin: (w, h) => [w * 0.56, h * 0.52],
   },
   archive: {
     sun: (w, h) => ({ x: archiveCenter(w, h), y: h * 0.42, radius: Math.min(w, h) * 0.17, guide: 1.55, motion: "drift" }),
