@@ -34,7 +34,7 @@ export function LanguagePicker({ languages, value, onChange }: { languages: read
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 rounded-xl border border-border p-0 ring-0">
         <Command className="bg-transparent">
-          <CommandInput placeholder="Search languages…" className="text-base sm:text-sm" />
+          <CommandInput placeholder="Search languages…" className="text-base sm:text-sm" groupClassName="border-border bg-background dark:bg-background" />
           <CommandList className="max-h-[min(45dvh,18rem)]">
             <CommandEmpty>No language found.</CommandEmpty>
             <CommandGroup>
