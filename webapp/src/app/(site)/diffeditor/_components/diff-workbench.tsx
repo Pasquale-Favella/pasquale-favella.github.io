@@ -188,7 +188,7 @@ export function DiffWorkbench() {
               <ChevronDown aria-hidden="true" />
             </Button>
           </Hint>
-          <Separator orientation="vertical" className="mx-1 h-5!" />
+          <Separator orientation="vertical" className="mx-1 h-5 data-vertical:self-center" />
           <Hint label="Swap sides">
             <Button type="button" variant="ghost" size="icon-lg" aria-label="Swap sides" disabled={!ready} onClick={swap}>
               <ArrowLeftRight aria-hidden="true" />
