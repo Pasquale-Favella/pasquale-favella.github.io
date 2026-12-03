@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Built from src/components/assistant/litert-worker.ts by `npm run build:worker`
+/public/workers/

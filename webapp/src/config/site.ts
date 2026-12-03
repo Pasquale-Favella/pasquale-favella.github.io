@@ -28,13 +28,14 @@ export const siteConfig = {
   },
   work: ["voxen", "chimera"],
   exploring: "Local-first AI, agent tooling and product systems.",
-  keyboard: { commandMenu: "Mod+K", toggleTheme: "Alt+Shift+T" },
+  keyboard: { commandMenu: "Mod+K", toggleTheme: "Alt+Shift+T", assistant: "Alt+Shift+A" },
   navigation: [
     { label: "Work", href: "/#work" },
     { label: "Writing", href: "/blog" },
   ],
   contact: {
     linkedin: "https://it.linkedin.com/in/pasquale-favella-1a3682187",
+    email: "paskfdev@gmail.com",
   },
   blog: {
     publicationLabel: "documentation",

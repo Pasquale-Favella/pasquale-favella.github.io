@@ -2,10 +2,11 @@
 
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { defaultFilter } from "cmdk";
-import { ArrowUpRight, BookOpen, BriefcaseBusiness, CornerDownLeft, House, Search, SearchX, Sun } from "lucide-react";
+import { ArrowUpRight, BookOpen, BriefcaseBusiness, CornerDownLeft, House, MessageSquareQuote, Search, SearchX, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useToggleTheme } from "@/components/theme";
+import { useAssistant } from "@/hooks/use-assistant";
+import { useToggleTheme } from "@/hooks/use-toggle-theme";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -39,6 +40,7 @@ export function SiteCommandMenu({ articles }: { articles: readonly BlogSearchEnt
   const [query, setQuery] = useState("");
   const router = useRouter();
   const toggleTheme = useToggleTheme();
+  const assistant = useAssistant();
   const githubUrl = `https://github.com/${siteConfig.github.owner}`;
   const isSearching = query.trim().length > 0;
   const visibleArticles = isSearching ? articles : articles.slice(0, recentArticleCount);
@@ -142,6 +144,19 @@ export function SiteCommandMenu({ articles }: { articles: readonly BlogSearchEnt
                 <ArrowUpRight aria-hidden="true" /> GitHub
               </CommandItem>
             </CommandGroup>
+            {assistant.available && (
+              <CommandGroup heading="Assistant">
+                <CommandItem
+                  value="Ask Pakybot"
+                  keywords={["chat", "ai", "assistant", "question", "bot"]}
+                  className="min-h-10 cursor-pointer"
+                  onSelect={() => run(() => assistant.setOpen(true))}
+                >
+                  <MessageSquareQuote aria-hidden="true" /> Ask Pakybot
+                  <CommandShortcut><Kbd>{siteConfig.keyboard.assistant}</Kbd></CommandShortcut>
+                </CommandItem>
+              </CommandGroup>
+            )}
             <CommandGroup heading="Preferences">
               <CommandItem value="Change theme" keywords={["dark", "light", "appearance"]} className="min-h-10 cursor-pointer" onSelect={() => run(toggleTheme)}>
                 <Sun aria-hidden="true" /> Change theme

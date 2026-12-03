@@ -2,9 +2,10 @@
 
 import { animate, motion, type MotionValue, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useTheme } from "next-themes";
-import { startTransition, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useMotionPaused } from "@/hooks/use-still-motion";
 import { cn } from "@/lib/utils";
-import { EditorialClock, InkArtwork } from "./editorial-motion";
+import { InkArtwork } from "./editorial-motion";
 import { createInkBaker } from "./ink-bake-worker";
 import { buildInkTrace, harness } from "./ink-circuit";
 import { type Point, randomFrom, turn } from "./ink-core";
@@ -192,17 +193,38 @@ export function useInkColor() {
   return color;
 }
 
-/** The inked body of a trace, uncovered along its path as `progress` moves through its window. */
+type InkPhase = "hidden" | "drawing" | "done";
+
+const phaseOf = (drawn: number): InkPhase => (drawn <= 0.003 ? "hidden" : drawn >= 0.999 ? "done" : "drawing");
+
+/**
+ * The inked body of a trace, uncovered along its path as `progress` moves through its window.
+ *
+ * Only a trace that is being drawn needs the reveal, and it paints the baked image as a pattern on a
+ * stroke that grows along the path. An SVG mask did the same, but Chrome re-composited every masked
+ * image off-screen on each scroll frame, which dragged the whole page down to ~10 fps. A finished
+ * trace is a plain image, an unstarted one isn't drawn at all.
+ */
 export function InkTraceBody({ trace, progress, image }: { trace: CircuitTrace; progress: MotionValue<number>; image?: string }) {
   const id = useId().replace(/:/g, "");
   const drawn = useTransform(progress, trace.window as [number, number], [0, 1], { clamp: true });
-  const shown = useTransform(drawn, (value) => (value > 0.003 ? 1 : 0));
+  const [phase, setPhase] = useState<InkPhase>(() => phaseOf(drawn.get()));
+  useMotionValueEvent(drawn, "change", (value) => {
+    const next = phaseOf(value);
+    if (next !== phase) setPhase(next);
+  });
+
+  if (!image || phase === "hidden") return null;
+  const { x, y, width, height } = trace.box;
+  if (phase === "done") return <image href={image} x={x} y={y} width={width} height={height} preserveAspectRatio="none" />;
   return (
     <g>
-      <mask id={id} maskUnits="userSpaceOnUse">
-        <motion.path d={trace.centre} fill="none" stroke="#fff" strokeWidth={trace.reveal} strokeLinejoin="round" style={{ pathLength: drawn, opacity: shown }} />
-      </mask>
-      {image && <image href={image} {...trace.box} mask={`url(#${id})`} preserveAspectRatio="none" />}
+      <defs>
+        <pattern id={id} patternUnits="userSpaceOnUse" x={x} y={y} width={width} height={height}>
+          <image href={image} width={width} height={height} preserveAspectRatio="none" />
+        </pattern>
+      </defs>
+      <motion.path d={trace.centre} fill="none" stroke={`url(#${id})`} strokeWidth={trace.reveal} strokeLinejoin="round" style={{ pathLength: drawn }} />
     </g>
   );
 }
@@ -313,7 +335,7 @@ export function HeroCircuit({ className, scrub = false }: { className?: string; 
   const root = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<Size | null>(null);
   const reach = useRef(400);
-  const paused = useContext(EditorialClock)?.paused ?? false;
+  const paused = useMotionPaused();
   const reducedMotion = useReducedMotion() ?? false;
   const still = paused || reducedMotion;
   const circuit = useMemo(() => (size ? buildCircuit(size.width, size.height) : []), [size]);

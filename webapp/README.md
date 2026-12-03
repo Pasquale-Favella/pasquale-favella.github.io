@@ -35,6 +35,25 @@ L’output è in `webapp/out/` e può essere pubblicato su un host statico che s
 - Il pulsante del tema alterna chiaro e scuro. La stessa azione è disponibile con `Alt+Shift+T` tramite TanStack Hotkeys. La prima visita segue il tema di sistema e la scelta viene salvata nel browser.
 - Il Command Menu è disponibile nella navbar e con `Ctrl+K` oppure `⌘K`. La landing comprende Work e Writing. I repository di Work sono configurati in `src/config/site.ts`.
 
+## Stato e cartelle
+
+- `src/stores/` raccoglie lo stato globale con [Jotai](https://jotai.org). `app-store.ts` crea l'unico store, passato a `<StoreProvider>` nel layout radice e letto anche fuori da React (il transport della chat usa `appStore.get`). `storage.ts` definisce `atomWithSchemaStorage`: `atomWithStorage` su localStorage, validato con uno schema Zod e sincronizzato tra le schede; un valore non valido torna al valore iniziale.
+- `stores/assistant.ts` contiene modello e thinking scelti nel prompt (persistiti), l'apertura del pannello e gli atom derivati. `stores/motion.ts` contiene la pausa delle animazioni a inchiostro, ricordata tra le visite.
+- `src/hooks/` raccoglie gli hook riutilizzati: `use-assistant`, `use-still-motion`, `use-webgpu`, `use-footer-end-visible`, `use-toggle-theme`. Gli hook legati a un solo modulo restano accanto al codice che li usa (per esempio `components/ink` e `blog/[slug]/_hooks`).
+
+## Assistente
+
+Pakybot risponde a domande su Pasquale, sui progetti e sugli articoli. Gira interamente nel browser, su WebGPU: dove manca, il pulsante non compare.
+
+- I modelli sono Gemma 4 E2B (predefinito, circa 2,3 GB) ed E4B (circa 3,3 GB) di `litert-community`, caricati da Hugging Face con URI `hf://`. LiteRT-LM risolve il repository nel file per il web (`-gpu.litertlm`), fissato al commit corrente. La scelta e i dati sono in `src/config/assistant.ts`.
+- [LiteRT-LM](https://developers.google.com/edge/litert-lm/js) (`@litert-lm/core`), il runtime WebGPU di Google, gira in un Web Worker (`src/components/assistant/litert-worker.ts`). Il worker carica il runtime WASM, scarica il modello una volta in Cache Storage nel formato di cache di LiteRT-LM (chiave SHA-256, Web Lock condiviso tra le schede), lo compila e genera.
+- Prima di `dev` e `build`, `npm run build:worker` compila il worker con esbuild in `public/workers/litert-worker.js` (escluso da git; con source map solo in sviluppo), perché la build di produzione di Turbopack copierebbe `new URL("./worker.ts", import.meta.url)` come file grezzo.
+- Il runtime WASM arriva da jsDelivr alla stessa versione di `@litert-lm/core` installata, compresso Brotli e con cache immutabile di un anno.
+- `src/components/assistant/litert-language-model.ts` è un provider [AI SDK](https://ai-sdk.dev) v7 (`LanguageModelV4`): traduce prompt e risposte e usa la `Conversation` di LiteRT-LM, non `AutoToolChat`, così le chiamate ai tool tornano all'AI SDK, che le esegue. Il ragionamento di Gemma arriva come reasoning nativo.
+- I tool `searchArticles`, `readArticle` e `listArticles` leggono `/assistant-knowledge.json`, generato dalla build con titoli, tag, indice ed estratto di ogni articolo e con i progetti. Non ci sono chiamate API.
+- Gli schemi Zod validano l'indice in build e nel browser, i messaggi tra pagina e worker, gli output dei tool e i data part della chat.
+- Il profilo usato nel system prompt è in `assistantProfile`. L'interfaccia usa i componenti shadcn Message, Bubble, Message Scroller, Trace, Input Group e Dropdown Menu. Si apre dal medaglione in basso a destra, dal Command Menu oppure con `Alt+Shift+A`.
+
 ## SEO
 
 La build conserva titoli, descrizioni, metadati Open Graph, direttive di indicizzazione e URL del blog storico. Dopo l’export, `next-sitemap` genera `sitemap.xml`, `sitemap-0.xml` e `robots.txt` con le impostazioni del sito originale.

@@ -146,6 +146,13 @@
     --sidebar-accent-foreground: var(--accent-foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
+    /*
+     * Scrollbars: a trackless pen line in the colour of the paper's rules, warming to the circuit's
+     * copper on hover. Both tones come from the theme, so the bar follows light and dark on its own.
+     */
+    --app-scrollbar-width: 10px;
+    --app-scrollbar-thumb: color-mix(in srgb, var(--border) 72%, transparent);
+    --app-scrollbar-thumb-hover: color-mix(in srgb, var(--circuit) 85%, transparent);
 }
 
 .dark {
@@ -167,6 +174,43 @@
     --thread-line: #e9ac55;
     --thread-glow: #ffcf73;
     --paper-bloom: #51311f;
+}
+
+/* Keep scrollbar styles off iframe owners (the Giscus comments) to avoid WebKit resize loops: https://webkit.org/b/324485 */
+:where(:not(iframe))::-webkit-scrollbar {
+  width: var(--app-scrollbar-width);
+  height: var(--app-scrollbar-width);
+}
+:where(:not(iframe))::-webkit-scrollbar-track,
+:where(:not(iframe))::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/*
+ * The page's own gutter is the same paper as the page, grain included, so it never reads as a flat
+ * lighter strip. Chrome styles the viewport's scrollbar from body, not html.
+ */
+body::-webkit-scrollbar-track,
+body::-webkit-scrollbar-corner {
+  background: url("/paper-grain.webp") var(--background);
+  background-size: 16rem 16rem;
+}
+/* A transparent border keeps the thumb a thin line inside the gutter; on hover it widens a little. */
+:where(:not(iframe))::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--app-scrollbar-thumb) padding-box;
+}
+:where(:not(iframe))::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background: var(--app-scrollbar-thumb-hover) padding-box;
+}
+
+/* Browsers without ::-webkit-scrollbar (Firefox) get the same thin, trackless bar through the standard properties. */
+@supports not selector(::-webkit-scrollbar) {
+  :where(*) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-scrollbar-thumb) transparent;
+  }
 }
 
 @layer base {

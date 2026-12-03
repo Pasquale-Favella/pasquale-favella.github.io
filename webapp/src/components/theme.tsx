@@ -2,15 +2,11 @@
 
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { Moon, Sun } from "lucide-react";
-import { ThemeProvider, useTheme } from "next-themes";
+import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-
-export function useToggleTheme() {
-  const { resolvedTheme, setTheme } = useTheme();
-  return () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
-}
+import { useToggleTheme } from "@/hooks/use-toggle-theme";
 
 function ThemeShortcut() {
   const toggleTheme = useToggleTheme();

@@ -1,33 +1,24 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
+import { useAtom } from "jotai";
 import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
-import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { useMotionPaused } from "@/hooks/use-still-motion";
 import { cn } from "@/lib/utils";
+import { motionPausedAtom } from "@/stores/motion";
 import { type Brush, buildBrush, drawBrush, threadPath } from "./ink-brush";
 import { clamp, createDissolve, createSurface, ease, palette } from "./ink-core";
 import { type Artwork, drawDraftingCircle, drawSun, scenes } from "./ink-scenes";
 import { buildInkTrace, drawCurrent, drawInkTrace, type InkTrace } from "./ink-circuit";
 import { drawGlint, drawThread, measureRoute, nearestOnRoute, type Route } from "./ink-thread";
 
-export const EditorialClock = createContext<{ paused: boolean; toggle: () => void } | null>(null);
-
-export function EditorialMotion({ children }: { children: ReactNode }) {
-  const [paused, setPaused] = useState(false);
-
-  return (
-    <EditorialClock.Provider value={{ paused, toggle: () => setPaused((value) => !value) }}>
-      {children}
-    </EditorialClock.Provider>
-  );
-}
-
+/** Pauses and resumes the site's ink animations; the choice is remembered (see stores/motion.ts). */
 export function EditorialMotionToggle() {
-  const clock = useContext(EditorialClock);
-  if (!clock) return null;
-  const { paused, toggle } = clock;
+  const [paused, setPaused] = useAtom(motionPausedAtom);
+  const toggle = () => setPaused((value) => !value);
   const label = paused ? "Resume ink animation" : "Pause ink animation";
 
   return (
@@ -105,7 +96,7 @@ export function InkArtwork({ artwork, className, scrub = false }: { artwork: Art
   const brushLayer = useRef<HTMLCanvasElement>(null);
   const threadLayer = useRef<HTMLCanvasElement>(null);
   const played = useRef(false);
-  const paused = useContext(EditorialClock)?.paused ?? false;
+  const paused = useMotionPaused();
   const reducedMotion = useReducedMotion() ?? false;
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";

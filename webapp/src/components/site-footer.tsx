@@ -34,7 +34,7 @@ export function SiteFooter() {
               </Button>
             </nav>
           </div>
-          <div className="flex justify-end border-t border-(--footer-rule) pt-3">
+          <div data-footer-end className="flex justify-end border-t border-(--footer-rule) pt-3">
             <Button asChild variant="link" className="group min-h-11 gap-3 px-0 text-foreground hover:text-(--footer-accent) hover:no-underline">
               <a href="#site-top">
                 Back to top

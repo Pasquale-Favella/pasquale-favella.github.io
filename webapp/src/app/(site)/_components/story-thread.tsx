@@ -1,12 +1,12 @@
 "use client";
 
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { startTransition, useContext, useEffect, useRef, useState } from "react";
-import { EditorialClock } from "@/components/ink/editorial-motion";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { type CircuitTrace, InkDefs, InkTraceBody, InkTraceLife, shapeTrace, useBakedInk, useInkColor } from "@/components/ink/hero-circuit";
 import { buildInkTrace, harness, type InkTraceSpec } from "@/components/ink/ink-circuit";
 import { type Point, randomFrom } from "@/components/ink/ink-core";
 import { heroTail, panoramaSkyline, scenes } from "@/components/ink/ink-scenes";
+import { useMotionPaused } from "@/hooks/use-still-motion";
 
 type Story = {
   width: number;
@@ -177,7 +177,7 @@ export function StoryThread() {
   const svg = useRef<SVGSVGElement>(null);
   const [story, setStory] = useState<Story | null>(null);
   const top = useRef(0);
-  const paused = useContext(EditorialClock)?.paused ?? false;
+  const paused = useMotionPaused();
   const reducedMotion = useReducedMotion() ?? false;
   const still = paused || reducedMotion;
 
@@ -271,7 +271,7 @@ export function StoryThread() {
 
   return (
     <>
-      {/* The inked circuit itself: images uncovered by masks, nothing here is filtered per frame. */}
+      {/* The inked circuit itself: baked images revealed along their paths, nothing here is filtered per frame. */}
       <svg ref={svg} aria-hidden="true" className={layer} {...frame}>
         <defs>
           <clipPath id="story-sky" clipPathUnits="userSpaceOnUse"><path d={story.finale.sky} /></clipPath>

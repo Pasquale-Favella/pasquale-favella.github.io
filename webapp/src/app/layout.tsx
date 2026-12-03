@@ -3,7 +3,9 @@ import localFont from "next/font/local";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { StoreProvider } from "@/components/store-provider";
 import { AppTheme } from "@/components/theme";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/site";
 import { env } from "@/env";
 import { siteUrl } from "@/lib/site";
@@ -42,9 +44,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={siteConfig.language} className={`${bodoni.variable} ${inter.variable}`} suppressHydrationWarning>
       <body>
-        <AppTheme>
-          <NuqsAdapter>{children}</NuqsAdapter>
-        </AppTheme>
+        <StoreProvider>
+          <AppTheme>
+            <TooltipProvider delayDuration={300}>
+              <NuqsAdapter>{children}</NuqsAdapter>
+            </TooltipProvider>
+          </AppTheme>
+        </StoreProvider>
       </body>
     </html>
   );

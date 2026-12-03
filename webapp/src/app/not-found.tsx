@@ -1,7 +1,8 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EditorialMotion, EditorialMotionToggle } from "@/components/ink/editorial-motion";
+import { AssistantProvider } from "@/components/assistant/assistant";
+import { EditorialMotionToggle } from "@/components/ink/editorial-motion";
 import { HeroCircuit } from "@/components/ink/hero-circuit";
 import { SiteControls } from "@/components/site-controls";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,7 @@ export default async function NotFound() {
   const articles = await getBlogSearchEntries();
 
   return (
-    <EditorialMotion>
+    <AssistantProvider>
       <div className="flex min-h-svh flex-col overflow-clip">
         <a href="#main-content" className="sr-only bg-background p-3 focus:not-sr-only focus:absolute focus:top-2 focus:left-(--site-gutter) focus:z-40">Skip to content</a>
         <SiteControls articles={articles} className="min-h-(--site-header-height) px-(--site-gutter)" />
@@ -40,6 +41,6 @@ export default async function NotFound() {
           <div className="absolute right-(--site-gutter) bottom-5"><EditorialMotionToggle /></div>
         </main>
       </div>
-    </EditorialMotion>
+    </AssistantProvider>
   );
 }
