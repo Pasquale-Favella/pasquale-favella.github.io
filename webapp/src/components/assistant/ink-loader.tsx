@@ -55,7 +55,7 @@ const phrases = ["Thinking", "Reading the margins", "Searching the archive", "In
  * The wait before the first word: the ensō paints while a short line of copy settles in and out
  * like wet ink, and a gold pulse runs along a strip of circuit.
  */
-export function InkThinking({ label }: { label?: string }) {
+export function InkThinking({ label, mark = true }: { label?: string; mark?: boolean }) {
   const still = useStillMotion();
   const [index, setIndex] = useState(0);
 
@@ -69,7 +69,7 @@ export function InkThinking({ label }: { label?: string }) {
 
   return (
     <div role="status" aria-live="polite" className="flex items-center gap-2.5 text-sm text-muted-foreground">
-      <InkEnso className="size-5 text-(--vermilion)" />
+      {mark && <InkEnso className="size-5 text-(--vermilion)" />}
       <span className="relative inline-flex h-5 min-w-0 items-center overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

@@ -32,7 +32,7 @@ import { siteConfig } from "@/config/site";
 import { AssistantMarkdown } from "./assistant-markdown";
 import { ArticleSources, ChainOfThought, isStepPart } from "./assistant-steps";
 import { InkProgress, InkThinking } from "./ink-loader";
-import { PakybotMark } from "./pakybot-mark";
+import { PakybotSun, type PakybotMood } from "./pakybot-sun";
 import { useWebGPU } from "@/hooks/use-webgpu";
 import { assistantModelAtom, assistantModelIdAtom, assistantThinkingAtom } from "@/stores/assistant";
 import { assistantChat } from "./chat";
@@ -115,16 +115,22 @@ function ChatMessage({ message, streaming, size, onNavigate, onRetry }: ChatMess
   const download = message.parts.findLast((part) => part.type === "data-modelDownloadProgress");
   const downloading = streaming && download?.type === "data-modelDownloadProgress" && download.data.status === "downloading" ? download.data : undefined;
 
+  // What the mascot acts out: searching while a tool runs, thinking until the first word, then writing.
+  const searching = steps.some((part) => part.type.startsWith("tool-") && "state" in part && part.state !== "output-available" && part.state !== "output-error");
+  const mood: PakybotMood = !streaming ? "resting" : answering ? "writing" : searching ? "searching" : "thinking";
+
   return (
     <Message align="start">
-      <MessageAvatar className="self-start bg-transparent"><PakybotMark active={streaming} intro={false} className="size-8" /></MessageAvatar>
+      <MessageAvatar className="size-11 self-start overflow-visible rounded-none bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0">
+        <PakybotSun mood={mood} frozen={!streaming} intro={false} className="size-11" />
+      </MessageAvatar>
       <MessageContent className="gap-3">
         <MessageHeader className="px-0 font-editorial text-sm font-normal tracking-tight text-foreground">{assistantProfile.name}</MessageHeader>
         {downloading && <DownloadProgress progress={downloading.progress ?? 0} size={size} />}
         {steps.length > 0 ? (
           <ChainOfThought steps={steps} streaming={streaming} answering={answering} thoughtMs={message.metadata?.thoughtMs} onNavigate={onNavigate} />
         ) : (
-          streaming && !answering && !downloading && <InkThinking />
+          streaming && !answering && !downloading && <InkThinking mark={false} />
         )}
         {texts.map((part, index) =>
           part.type === "text" ? (
@@ -305,7 +311,15 @@ function AssistantConversation({ onNavigate }: { onNavigate: () => void }) {
                 ))
               )}
               {status === "submitted" && last?.role === "user" && (
-                <div className="pl-10"><InkThinking /></div>
+                <Message align="start">
+                  <MessageAvatar className="size-11 self-start overflow-visible rounded-none bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0">
+                    <PakybotSun mood="thinking" className="size-11" />
+                  </MessageAvatar>
+                  <MessageContent className="gap-3">
+                    <MessageHeader className="px-0 font-editorial text-sm font-normal tracking-tight text-foreground">{assistantProfile.name}</MessageHeader>
+                    <InkThinking mark={false} />
+                  </MessageContent>
+                </Message>
               )}
               {error && (
                 <Message align="start">

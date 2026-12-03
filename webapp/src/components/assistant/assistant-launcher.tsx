@@ -1,69 +1,116 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { Kbd } from "@/components/ui/kbd";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { assistantProfile } from "@/config/assistant";
 import { siteConfig } from "@/config/site";
 import { useFooterEndVisible } from "@/hooks/use-footer-end-visible";
 import { useStillMotion } from "@/hooks/use-still-motion";
-import { PakybotMark } from "./pakybot-mark";
+import { PakybotSun } from "./pakybot-sun";
+
+/** How long after arriving Pakybot says hello, and for how long. */
+const greeting = { at: 2600, for: 4800 };
 
 /**
- * A paper medallion carrying Pakybot's mark, with a small hanko stamped "AI" on its rim, the same
- * vermilion seal that sits beside each chapter title.
+ * Says what Pakybot is for in a paper speech bubble: three typing dots first, the way its answers
+ * arrive, then the words.
+ */
+function SpeechBubble({ hello }: { hello: boolean }) {
+  const still = useStillMotion();
+  const [typing, setTyping] = useState(!still);
+
+  useEffect(() => {
+    if (still) return;
+    const timer = window.setTimeout(() => setTyping(false), 750);
+    return () => window.clearTimeout(timer);
+  }, [still]);
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none absolute right-[88%] bottom-[64%] origin-bottom-right"
+      initial={still ? { opacity: 0 } : { opacity: 0, scale: 0.6, rotate: 6, y: 6 }}
+      animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
+      exit={still ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 4, transition: { duration: 0.18 } }}
+      transition={{ type: "spring", stiffness: 380, damping: 22 }}
+    >
+      <motion.div
+        layout={!still}
+        className="relative rounded-2xl rounded-br-[0.3rem] border border-border bg-card bg-[url(/paper-grain.webp)] bg-size-[10rem_10rem] px-3.5 py-2 whitespace-nowrap shadow-[0_10px_24px_-14px_color-mix(in_srgb,var(--foreground)_60%,transparent)]"
+      >
+        {typing ? (
+          <span className="flex h-5 items-center gap-1">
+            {[0, 1, 2].map((dot) => (
+              <motion.span
+                key={dot}
+                className="size-1.5 rounded-full bg-(--vermilion)"
+                animate={{ y: [0, -3, 0], opacity: [0.45, 1, 0.45] }}
+                transition={{ duration: 0.6, repeat: Infinity, delay: dot * 0.12 }}
+              />
+            ))}
+          </span>
+        ) : (
+          <motion.span className="flex items-center gap-2 font-editorial text-[0.95rem] leading-5" initial={still ? false : { opacity: 0 }} animate={{ opacity: 1 }}>
+            {hello ? <>Hi, I’m <em className="text-(--vermilion)">{assistantProfile.name}</em> — ask me anything</> : <>Ask me about {siteConfig.author.firstName}’s work</>}
+            <Kbd className="font-sans">Alt ⇧ A</Kbd>
+          </motion.span>
+        )}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/**
+ * Pakybot itself, standing on the page with no button around it: the landing's sun come to life.
+ * It greets the reader once, and says what it is for whenever it is hovered or focused.
  */
 export function AssistantLauncher({ hidden, onOpen, onPreload }: { hidden: boolean; onOpen: () => void; onPreload: () => void }) {
   const still = useStillMotion();
   const [active, setActive] = useState(false);
+  const [hello, setHello] = useState(false);
   const lifted = useFooterEndVisible();
+
+  useEffect(() => {
+    const start = window.setTimeout(() => setHello(true), greeting.at);
+    const end = window.setTimeout(() => setHello(false), greeting.at + greeting.for);
+    return () => {
+      window.clearTimeout(start);
+      window.clearTimeout(end);
+    };
+  }, []);
 
   function arrive() {
     setActive(true);
+    setHello(false);
     onPreload();
   }
+
+  const speaking = !hidden && (active || hello);
 
   return (
     <div
       data-hidden={hidden || undefined}
       data-lifted={lifted || undefined}
-      className="fixed right-(--site-gutter) bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 transition-[opacity,scale,translate] duration-300 data-hidden:pointer-events-none data-hidden:scale-90 data-hidden:opacity-0 data-lifted:-translate-y-[4.5rem] motion-reduce:transition-none"
+      className="fixed right-[max(0.5rem,calc(var(--site-gutter)-1rem))] bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-40 transition-[opacity,scale,translate] duration-300 data-hidden:pointer-events-none data-hidden:scale-90 data-hidden:opacity-0 data-lifted:-translate-y-18 motion-reduce:transition-none"
     >
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <motion.button
-            type="button"
-            aria-label={`Chat with ${assistantProfile.name}, the site assistant`}
-            aria-keyshortcuts="Alt+Shift+A"
-            onPointerEnter={arrive}
-            onPointerLeave={() => setActive(false)}
-            onFocus={arrive}
-            onBlur={() => setActive(false)}
-            onClick={onOpen}
-            initial={still ? false : { opacity: 0, scale: 0.6, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 240, damping: 18, delay: 0.6 }}
-            whileHover={still ? undefined : { y: -2 }}
-            whileTap={still ? undefined : { scale: 0.93 }}
-            className="relative grid size-16 cursor-pointer place-items-center rounded-full border border-border bg-card bg-[url(/paper-grain.webp)] bg-size-[10rem_10rem] shadow-[0_10px_26px_-12px_color-mix(in_srgb,var(--foreground)_55%,transparent)] outline-none transition-colors hover:border-(--vermilion)/50 focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <PakybotMark active={active} className="size-12" />
-            <motion.span
-              aria-hidden="true"
-              className="absolute -top-1 -right-1.5 grid place-items-center rounded-[3px] border-[1.5px] border-(--vermilion) bg-card px-[0.3rem] py-px font-editorial text-[0.62rem] leading-none font-semibold tracking-[0.06em] text-(--vermilion)"
-              initial={still ? false : { opacity: 0, scale: 1.8, rotate: -20 }}
-              animate={{ opacity: 1, scale: 1, rotate: -9 }}
-              transition={{ delay: 2.1, duration: 0.45, ease: [0.2, 0.75, 0.15, 1] }}
-            >
-              AI
-            </motion.span>
-          </motion.button>
-        </TooltipTrigger>
-        <TooltipContent side="left" sideOffset={10}>
-          Chat with {assistantProfile.name} about {siteConfig.author.firstName}’s work <Kbd>Alt ⇧ A</Kbd>
-        </TooltipContent>
-      </Tooltip>
+      <AnimatePresence>{speaking && <SpeechBubble key={active ? "ask" : "hello"} hello={!active} />}</AnimatePresence>
+      <motion.button
+        type="button"
+        aria-label={`Chat with ${assistantProfile.name}, the site assistant`}
+        aria-keyshortcuts="Alt+Shift+A"
+        onPointerEnter={arrive}
+        onPointerLeave={() => setActive(false)}
+        onFocus={arrive}
+        onBlur={() => setActive(false)}
+        onClick={onOpen}
+        whileTap={still ? undefined : { scale: 0.92 }}
+        className="relative block size-26 cursor-pointer rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        {/* Paper showing through behind it, so the page scrolling underneath never crosses the ink. */}
+        <span aria-hidden="true" className="absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--background)_80%,transparent)_55%,transparent)]" />
+        <PakybotSun active={active} className="absolute inset-0" />
+      </motion.button>
     </div>
   );
 }
