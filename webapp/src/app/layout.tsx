@@ -34,7 +34,6 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: siteConfig.author.name, template: `${siteConfig.author.name} | %s` },
   description: siteConfig.description,
-  icons: { icon: new URL("/favicon.ico", siteUrl) },
   verification: { google: env.NEXT_PUBLIC_GOOGLE_VERIFICATION_CONTENT },
 };
 

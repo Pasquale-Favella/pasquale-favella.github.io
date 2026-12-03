@@ -15,7 +15,7 @@ export function PageOpenGraph({ title, description, tags }: PageOpenGraphProps) 
       {description && <meta property="og:description" content={description} />}
       <meta property="og:url" content={siteUrl.href} />
       <meta property="og:type" content={tags ? "article" : "website"} />
-      <meta property="og:image" content={new URL("/og-image.png", siteUrl).href} />
+      <meta property="og:image" content={new URL("/og-image.jpg", siteUrl).href} />
       <meta property="og:locale" content={siteConfig.locale} />
       <meta property="og:site_name" content={`${siteConfig.author.name} blogfolio`} />
       {tags?.map((tag) => <meta key={tag} property="article:tag" content={tag} />)}
