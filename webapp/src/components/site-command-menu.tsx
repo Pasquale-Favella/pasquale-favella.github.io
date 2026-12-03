@@ -2,7 +2,7 @@
 
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { defaultFilter } from "cmdk";
-import { ArrowUpRight, BookOpen, BriefcaseBusiness, CornerDownLeft, House, MessageSquareQuote, Search, SearchX, Sun } from "lucide-react";
+import { ArrowUpRight, BookOpen, BriefcaseBusiness, CornerDownLeft, GitCompareArrows, House, MessageSquareQuote, Search, SearchX, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAssistant } from "@/hooks/use-assistant";
@@ -143,6 +143,13 @@ export function SiteCommandMenu({ articles }: { articles: readonly BlogSearchEnt
               <CommandItem value="GitHub profile" className="min-h-10 cursor-pointer" onSelect={() => run(() => window.location.assign(githubUrl))}>
                 <ArrowUpRight aria-hidden="true" /> GitHub
               </CommandItem>
+            </CommandGroup>
+            <CommandGroup heading="Tools">
+              {siteConfig.tools.map(({ label, href, keywords }) => (
+                <CommandItem key={href} value={label} keywords={[...keywords]} className="min-h-10 cursor-pointer" onSelect={() => run(() => router.push(href))}>
+                  <GitCompareArrows aria-hidden="true" /> {label}
+                </CommandItem>
+              ))}
             </CommandGroup>
             {assistant.available && (
               <CommandGroup heading="Assistant">

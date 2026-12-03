@@ -33,6 +33,7 @@ export const siteConfig = {
     { label: "Work", href: "/#work" },
     { label: "Writing", href: "/blog" },
   ],
+  tools: [{ label: "Diff editor", href: "/diffeditor", keywords: ["diff", "compare", "text", "code", "changes"] }],
   contact: {
     linkedin: "https://it.linkedin.com/in/pasquale-favella-1a3682187",
     email: "paskfdev@gmail.com",

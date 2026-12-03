@@ -57,8 +57,6 @@
     --typeset-size: 1rem;
     --typeset-leading: 1.8;
     --typeset-flow: 1.35em;
-    --syntax-string: #276544;
-    --syntax-number: #664187;
 
     @media (min-width: 48rem) {
       --typeset-size: 1.125rem;
@@ -71,11 +69,6 @@
 
   .typeset-editorial :where(a) {
     @apply text-link hover:text-primary;
-  }
-
-  .dark .typeset-editorial {
-    --syntax-string: #9ad2a8;
-    --syntax-number: #d6b0f4;
   }
 
   .typeset-editorial :where(.article-permalink) {
@@ -132,6 +125,9 @@
     --thread-line: #b0701a;
     --thread-glow: #f2b440;
     --paper-bloom: #e6bc82;
+    /* Code: strings in a pine green, numbers in plum, beside the theme's keyword red and link brown. */
+    --syntax-string: #276544;
+    --syntax-number: #664187;
     --chart-1: var(--link);
     --chart-2: var(--primary);
     --chart-3: var(--accent);
@@ -174,6 +170,8 @@
     --thread-line: #e9ac55;
     --thread-glow: #ffcf73;
     --paper-bloom: #51311f;
+    --syntax-string: #9ad2a8;
+    --syntax-number: #d6b0f4;
 }
 
 /* Keep scrollbar styles off iframe owners (the Giscus comments) to avoid WebKit resize loops: https://webkit.org/b/324485 */
