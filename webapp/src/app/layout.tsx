@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   verification: { google: env.NEXT_PUBLIC_GOOGLE_VERIFICATION_CONTENT },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: undefined };
+export const viewport: Viewport = { width: "device-width", initialScale: undefined, interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

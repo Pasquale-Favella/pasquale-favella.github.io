@@ -121,8 +121,8 @@ function ChatMessage({ message, streaming, size, onNavigate, onRetry }: ChatMess
 
   return (
     <Message align="start">
-      <MessageAvatar className="size-11 self-start overflow-visible rounded-none bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0">
-        <PakybotSun mood={mood} frozen={!streaming} intro={false} className="size-11" />
+      <MessageAvatar className="size-9 self-start overflow-visible rounded-none bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0 sm:size-11">
+        <PakybotSun mood={mood} frozen={!streaming} intro={false} className="size-9 sm:size-11" />
       </MessageAvatar>
       <MessageContent className="gap-3">
         <MessageHeader className="px-0 font-editorial text-sm font-normal tracking-tight text-foreground">{assistantProfile.name}</MessageHeader>
@@ -159,9 +159,9 @@ function ChatMessage({ message, streaming, size, onNavigate, onRetry }: ChatMess
 
 function EmptyState({ webgpu, size, onPick }: { webgpu: boolean | undefined; size: string; onPick: (text: string) => void }) {
   return (
-    <div className="flex min-h-full flex-col justify-end gap-7 pb-2">
+    <div className="flex min-h-full flex-col justify-end gap-5 pb-2 sm:gap-7">
       <div>
-        <p className="font-editorial text-[2rem] leading-[1.02] tracking-[-0.055em] text-balance">
+        <p className="font-editorial text-[1.75rem] leading-[1.02] sm:text-[2rem] tracking-[-0.055em] text-balance">
           Ask about {siteConfig.author.firstName}’s <em className="text-primary">work</em>, ideas and writing.
         </p>
         <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-muted-foreground">
@@ -280,21 +280,21 @@ function AssistantConversation({ onNavigate }: { onNavigate: () => void }) {
 
   return (
     <>
-      <SheetHeader className="gap-4 border-b border-border/70 px-5 pt-6 pb-4">
-        <div className="flex items-start gap-4 pr-9">
+      <SheetHeader className="gap-4 border-b border-border/70 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-3 sm:px-5 sm:pt-6 sm:pb-4">
+        <div className="flex items-start gap-3 pr-9 sm:gap-4">
           <div className="min-w-0 flex-1">
             <p className={eyebrow}>Local AI</p>
-            <SheetTitle className="mt-2.5 font-editorial text-[2.7rem] leading-[0.88] font-normal tracking-[-0.075em]">{assistantProfile.name}</SheetTitle>
-            <SheetDescription className="mt-2.5 leading-relaxed">Questions about {siteConfig.author.firstName}, his projects and his articles, answered in your browser.</SheetDescription>
+            <SheetTitle className="mt-1.5 font-editorial text-[2.1rem] leading-[0.88] sm:mt-2.5 sm:text-[2.7rem] font-normal tracking-[-0.075em]">{assistantProfile.name}</SheetTitle>
+            <SheetDescription className="mt-2.5 leading-relaxed max-sm:sr-only">Questions about {siteConfig.author.firstName}, his projects and his articles, answered in your browser.</SheetDescription>
           </div>
-          <span aria-hidden="true" lang="ja" className="ink-hanko">問答</span>
+          <span aria-hidden="true" lang="ja" className="ink-hanko max-sm:scale-85 max-sm:origin-top-right">問答</span>
         </div>
       </SheetHeader>
 
       <MessageScrollerProvider autoScroll>
         <MessageScroller className="flex-1">
           <MessageScrollerViewport>
-            <MessageScrollerContent className="px-5 py-6">
+            <MessageScrollerContent className="px-4 py-5 sm:px-5 sm:py-6">
               {messages.length === 0 ? (
                 <EmptyState webgpu={webgpu} size={size} onPick={send} />
               ) : (
@@ -312,8 +312,8 @@ function AssistantConversation({ onNavigate }: { onNavigate: () => void }) {
               )}
               {status === "submitted" && last?.role === "user" && (
                 <Message align="start">
-                  <MessageAvatar className="size-11 self-start overflow-visible rounded-none bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0">
-                    <PakybotSun mood="thinking" className="size-11" />
+                  <MessageAvatar className="size-9 self-start overflow-visible rounded-none bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0 sm:size-11">
+                    <PakybotSun mood="thinking" className="size-9 sm:size-11" />
                   </MessageAvatar>
                   <MessageContent className="gap-3">
                     <MessageHeader className="px-0 font-editorial text-sm font-normal tracking-tight text-foreground">{assistantProfile.name}</MessageHeader>
@@ -341,7 +341,7 @@ function AssistantConversation({ onNavigate }: { onNavigate: () => void }) {
         </MessageScroller>
       </MessageScrollerProvider>
 
-      <form onSubmit={submit} className="border-t border-border/70 px-4 pt-3 pb-3">
+      <form onSubmit={submit} className="border-t border-border/70 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4 sm:pt-3">
         <InputGroup className="rounded-xl border-border bg-card shadow-[0_6px_18px_-12px_color-mix(in_srgb,var(--foreground)_40%,transparent)] has-disabled:bg-card has-disabled:opacity-100 has-[[data-slot=input-group-control]:disabled]:opacity-60 dark:bg-card dark:has-disabled:bg-card">
           <InputGroupTextarea
             value={input}
@@ -350,6 +350,7 @@ function AssistantConversation({ onNavigate }: { onNavigate: () => void }) {
             rows={1}
             placeholder="Ask about Pasquale, his work or an article…"
             aria-label="Message"
+            enterKeyHint="send"
             disabled={unsupported}
             className="max-h-40 min-h-11 p-3 text-base sm:text-sm"
           />
@@ -394,7 +395,7 @@ export function AssistantPanel({ open, onOpenChange }: { open: boolean; onOpenCh
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="gap-0 bg-background bg-[url(/paper-grain.webp)] bg-size-[16rem_16rem] p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-lg motion-reduce:animate-none!"
+        className="gap-0 bg-background bg-[url(/paper-grain.webp)] bg-size-[16rem_16rem] p-0 data-[side=right]:h-dvh data-[side=right]:w-full max-sm:data-[side=right]:border-l-0 data-[side=right]:sm:max-w-lg motion-reduce:animate-none!"
       >
         <AssistantConversation onNavigate={() => onOpenChange(false)} />
       </SheetContent>
