@@ -5,10 +5,9 @@ import Link from "next/link";
 import { SiteCommandMenu } from "@/components/site-command-menu";
 import { ThemeToggle } from "@/components/theme";
 import { siteConfig } from "@/config/site";
-import type { BlogSearchEntry } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 
-export function SiteControls({ articles, className }: { articles: readonly BlogSearchEntry[]; className?: string }) {
+export function SiteControls({ className }: { className?: string }) {
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 98], [0, 1]);
   const offset = useTransform(scrollY, [0, 98], [0, -5]);
@@ -21,7 +20,7 @@ export function SiteControls({ articles, className }: { articles: readonly BlogS
           {siteConfig.author.monogram}
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
-          <SiteCommandMenu articles={articles} />
+          <SiteCommandMenu />
           <ThemeToggle />
         </div>
       </motion.div>
