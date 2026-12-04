@@ -1,0 +1,46 @@
+main .gsc-main .gsc-comment-box {
+  background: var(--color-canvas-overlay);
+  border-radius: 0.9rem;
+  overflow: clip;
+}
+
+main .gsc-comment-box-tabs {
+  background: var(--color-canvas-subtle);
+}
+
+#__next main .gsc-comment-box-tabs button {
+  border-radius: 0.55rem 0.55rem 0 0;
+  font-weight: 600;
+}
+
+main .gsc-comment-box-tabs button.color-text-primary {
+  background: var(--color-canvas-overlay);
+}
+
+main :is(.gsc-comment-box-textarea, .gsc-comment-box-textarea-extras) {
+  background: var(--color-canvas-inset);
+}
+
+#__next main .gsc-comment-box-buttons .btn {
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+main :is(.gsc-comments-count, .gsc-reactions-count) {
+  color: var(--color-fg-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+main :is(.gsc-reactions-button, .gsc-emoji-button) {
+  border-radius: 999px;
+}
+
+main :is(button, a, summary, textarea):focus-visible {
+  outline: 2px solid var(--color-accent-fg);
+  outline-offset: 2px;
+}
