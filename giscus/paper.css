@@ -1,0 +1,42 @@
+@import url("https://giscus.app/themes/noborder_light.css");
+
+/* Mirrors the app palette in src/app/globals.css (:root). */
+main {
+  color-scheme: light;
+  --color-canvas-default: transparent;
+  --color-canvas-overlay: #fff6e6;
+  --color-canvas-inset: #f6e8cf;
+  --color-canvas-subtle: #ecddc2;
+  --color-fg-default: #211a15;
+  --color-fg-muted: #605248;
+  --color-fg-subtle: #605248;
+  --color-border-default: #baa285;
+  --color-border-muted: #d9c4a6;
+  --color-neutral-muted: #d9c4a6;
+  --color-accent-fg: #76430e;
+  --color-accent-emphasis: #76430e;
+  --color-accent-muted: #76430e55;
+  --color-accent-subtle: #ecddc2;
+  --color-btn-bg: #ecddc2;
+  --color-btn-text: #211a15;
+  --color-btn-border: #baa285;
+  --color-btn-hover-bg: #e8cda4;
+  --color-btn-hover-border: #baa285;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-primary-text: #fff6e6;
+  --color-btn-primary-bg: #a62e1a;
+  --color-btn-primary-hover-bg: #8c2615;
+  --color-btn-primary-hover-border: #8c2615;
+  --color-btn-primary-border: #a62e1a;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-disabled-bg: #b98a7c;
+  --color-btn-primary-disabled-border: #b98a7c;
+  --color-segmented-control-bg: #ecddc2;
+  --color-segmented-control-button-bg: #fff6e6;
+  --color-segmented-control-button-selected-border: #baa285;
+  --color-social-reaction-bg-hover: #ecddc2;
+  --color-social-reaction-bg-reacted-hover: #e8cda4;
+  --color-danger-fg: #a62e1a;
+}

@@ -1,0 +1,509 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/21i02482r63op.js"
+5:"/_next/static/chunks/1xjv_hsdxgle_.js"
+6:"/_next/static/chunks/0xfpfh7787vp-.js"
+7:"/_next/static/chunks/23o3v6kdslfze.js"
+8:"/_next/static/chunks/0n24ty0io7z79.js"
+9:I[339756,["$4","$5","$6","$7","$8"],"default"]
+a:I[837457,["$4","$5","$6","$7","$8"],"default"]
+11:"/_next/static/chunks/2q8t0x_14eas2.js"
+12:"/_next/static/chunks/1i49s6l8eb1jw.js"
+13:"/_next/static/chunks/23wteuzqxp7a5.js"
+14:"/_next/static/chunks/2rp-dz44deyq_.js"
+15:"/_next/static/chunks/3sx695bu6vi9u.js"
+16:"/_next/static/chunks/1nhiln4xofc65.js"
+17:"/_next/static/chunks/2h1sggmthy10o.js"
+18:"/_next/static/chunks/1yl13dedut3h_.js"
+19:"/_next/static/chunks/0s27n45j539e4.js"
+1a:I[522016,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],""]
+1b:I[505014,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"default"]
+21:"ViewportBoundary"
+22:I[897367,["$4","$5","$6","$7","$8"],"$21"]
+23:"MetadataBoundary"
+24:I[897367,["$4","$5","$6","$7","$8"],"$23"]
+25:"$Sreact.suspense"
+26:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","main",null,{"id":"main-content","className":"mx-auto max-w-3xl py-12 sm:py-16","children":[[["$","meta",null,{"property":"og:title","content":"Pasquale Favella | Implementing Event Sourcing in Spring Boot: Aggregates, CQRS, and Projections"}],["$","meta",null,{"property":"og:description","content":"Event Sourcing is one of those architectural patterns that seems abstract until you've hit the exact problem it solves"}],["$","meta",null,{"property":"og:url","content":"https://pasquale-favella.github.io/"}],["$","meta",null,{"property":"og:type","content":"article"}],["$","meta",null,{"property":"og:image","content":"https://pasquale-favella.github.io/og-image.jpg"}],["$","meta",null,{"property":"og:locale","content":"en_US"}],["$","meta",null,{"property":"og:site_name","content":"Pasquale Favella blogfolio"}],[["$","meta","Java",{"property":"article:tag","content":"Java"}],["$","meta","Spring Boot",{"property":"article:tag","content":"Spring Boot"}]]],["$","$L1a",null,{"href":"/blog","children":[["$","$L1b",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"aria-hidden":"true"}]," All articles"],"data-slot":"button","data-variant":"link","data-size":"default","className":"group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 underline-offset-4 hover:underline h-8 gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 min-h-11 px-0 text-link hover:text-primary","ref":null}],["$","article",null,{"className":"mt-8","children":[["$","header",null,{"className":"pb-5 sm:pb-8","children":[["$","time",null,{"dateTime":"2026-05-08T13:59:12Z","className":"text-[0.69rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase","children":"8 May 2026"}],["$","h1",null,{"className":"mt-4 font-editorial text-[clamp(2.5rem,5.5vw,4.15rem)] leading-[1.02] tracking-[-0.055em] wrap-break-word","children":"Implementing Event Sourcing in Spring Boot: Aggregates, CQRS, and Projections"}],["$","ul",null,{"aria-label":"Article tags","className":"mt-5 flex flex-wrap gap-2","children":[["$","li","Java",{"children":["$","$L1a",null,{"href":{"pathname":"/blog","query":{"tag":"Java"}},"children":"Java","data-slot":"badge","data-variant":"outline","className":"group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3! border-border [a]:hover:bg-muted [a]:hover:text-muted-foreground h-auto min-h-8 text-sm text-link","ref":null}]}],["$","li","Spring Boot",{"children":["$","$L1a",null,{"href":{"pathname":"/blog","query":{"tag":"Spring Boot"}},"children":"Spring Boot","data-slot":"badge","data-variant":"outline","className":"group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3! border-border [a]:hover:bg-muted [a]:hover:text-muted-foreground h-auto min-h-8 text-sm text-link","ref":null}]}]]}]]}],"$L1c"]}],"$L1d"]}],["$L1e"],"$L1f"]}],"p":"$@20","v":null,"s":"$c"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"30","s":[]},"h":65632,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+2:[["children",{"s":"blog","h":131136,"d":{"r":["$","$3","c",{"children":[null,["$","div",null,{"className":"px-(--site-gutter)","children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"}]]
+1:[["children",{"s":"(site)","h":131072,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, interactive-widget=resizes-content"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$25",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pasquale Favella | Implementing Event Sourcing in Spring Boot: Aggregates, CQRS, and Projections"}],["$","meta","1",{"name":"description","content":"Event Sourcing is one of those architectural patterns that seems abstract until you've hit the exact problem it solves"}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","meta","3",{"name":"google-site-verification","content":"BF08ecEW9P2w_w4mwWTU2LxdORMDiIO3XUeZLW7UC4o"}],["$","link","4",{"rel":"icon","href":"/favicon.ico?favicon.19y9errgpdkrz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","5",{"rel":"icon","href":"/icon.png?icon.02c7hlp1z1h6_.png","sizes":"192x192","type":"image/png"}],["$","link","6",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1yf8-bfi5xai-.png","sizes":"180x180","type":"image/png"}],["$","$L26","7",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@27","v":null,"s":"$c"}},"a":"$@28","u":"$@29","b":"U_cyP0rhsgNek34fjlBWq"}
+2a:I[196357,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"CopyCodeButton"]
+5a:I[426625,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"BlogComments"]
+5b:I[897367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+1c:["$","div",null,{"className":"typeset typeset-editorial mt-8","children":[["$","p","p-0",{"children":["Event Sourcing is one of those architectural patterns that seems abstract until you've hit the exact problem it solves. Most backend applications assume a single ground truth: the database stores the current state. You have an ",["$","code","code-0",{"children":"orders"}]," table, and when an order is updated, you overwrite the row. Clean. Simple. And, in many real-world scenarios, not enough."]}],"\n",["$","p","p-1",{"children":["Event Sourcing flips this model. Instead of storing ",["$","em","em-0",{"children":"what something is"}],", you store ",["$","em","em-1",{"children":"what happened to it"}],". The current state becomes a derived value something you compute from history, not something you persist directly. This naturally pairs with ",["$","strong","strong-0",{"children":"CQRS"}]," (Command Query Responsibility Segregation): commands produce events on the write side, queries read projections on the read side."]}],"\n",["$","p","p-2",{"children":"This article walks through the core concepts and builds a concrete Event Sourcing implementation in Java with Spring Boot, from domain events to projections."}],"\n",["$","h2","h2-0",{"id":"section-why-crud-isnt-always-enough","children":["Why CRUD isn't always enough",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-why-crud-isnt-always-enough","children":"#"}]]}],"\n",["$","p","p-3",{"children":"Imagine an e-commerce order. In a traditional CRUD model, the lifecycle might look like this:"}],"\n",["$","div","pre-0",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"text"}],["$","$L2a",null,{"source":"INSERT order (status = PENDING)\nUPDATE order SET status = CONFIRMED\nUPDATE order SET status = SHIPPED\nUPDATE order SET status = DELIVERED"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"children":"INSERT order (status = PENDING)\nUPDATE order SET status = CONFIRMED\nUPDATE order SET status = SHIPPED\nUPDATE order SET status = DELIVERED\n"}]}]]}],"\n",["$","p","p-4",{"children":["At the end of this sequence, your database knows the order is ",["$","code","code-0",{"children":"DELIVERED"}],". What it doesn't know and can never tell you is ",["$","em","em-0",{"children":"when"}]," it was confirmed, ",["$","em","em-1",{"children":"who"}]," triggered the shipment, or ",["$","em","em-2",{"children":"why"}]," it was briefly put on hold between those two states."]}],"\n",["$","p","p-5",{"children":"You've lost the history. And history, in business-critical applications, is not optional."}],"\n",["$","p","p-6",{"children":"Event Sourcing solves this by treating every state change as a first-class fact:"}],"\n",["$","div","pre-1",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"text"}],["$","$L2a",null,{"source":"OrderPlaced      { orderId, items, total, timestamp }\nOrderConfirmed   { orderId, confirmedBy, timestamp }\nOrderShipped     { orderId, trackingCode, timestamp }\nOrderDelivered   { orderId, timestamp }"}]]}],"$L2b"]}],"\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","$L56","\n","$L57","\n","$L58","\n","$L59"]}]
+1d:["$","$L5a","30",{"title":"Implementing Event Sourcing in Spring Boot: Aggregates, CQRS, and Projections"}]
+1e:["$","script","script-0",{"src":"/_next/static/chunks/0s27n45j539e4.js","async":true}]
+1f:["$","$L5b",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@5c"}]}]
+29:true
+c:300
+2b:["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"children":"OrderPlaced      { orderId, items, total, timestamp }\nOrderConfirmed   { orderId, confirmedBy, timestamp }\nOrderShipped     { orderId, trackingCode, timestamp }\nOrderDelivered   { orderId, timestamp }\n"}]}]
+2c:["$","p","p-7",{"children":["These events are ",["$","strong","strong-0",{"children":"immutable"}]," and ",["$","strong","strong-1",{"children":"append-only"}],". Nothing is ever updated or deleted. The current state of an order is the result of replaying all its events in sequence."]}]
+2d:["$","h2","h2-1",{"id":"section-core-concepts","children":["Core concepts",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-core-concepts","children":"#"}]]}]
+2e:["$","p","p-8",{"children":"Before writing a single line of code, it's worth being precise about the vocabulary."}]
+2f:["$","p","p-9",{"children":[["$","strong","strong-0",{"children":"Event Store"}],": the append-only log where events are persisted. This is your source of truth, not a traditional entity table."]}]
+30:["$","p","p-10",{"children":[["$","strong","strong-0",{"children":"Aggregate"}],": a domain object that produces and consumes events. It encapsulates business logic and ensures invariants are respected. In our example, ",["$","code","code-0",{"children":"Order"}]," is an aggregate."]}]
+31:["$","p","p-11",{"children":[["$","strong","strong-0",{"children":"Projection"}],": a read model built by consuming events. It's optimized for queries, not for writes. You can have multiple projections of the same event stream: one for the order status page, one for the analytics dashboard, one for the warehouse system."]}]
+32:["$","p","p-12",{"children":[["$","strong","strong-0",{"children":"Eventual Consistency"}],": projections are rebuilt asynchronously. For a brief moment after an event is stored, a projection may lag behind. This is a trade-off you accept in exchange for scalability and flexibility."]}]
+33:["$","h2","h2-2",{"id":"section-the-project-structure","children":["The project structure",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-the-project-structure","children":"#"}]]}]
+34:["$","p","p-13",{"children":["We'll build a simplified order management system following the classic ",["$","strong","strong-0",{"children":"CQRS"}]," split: the write side handles commands and produces events, the read side builds projections from those events."]}]
+35:["$","div","pre-2",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"text"}],["$","$L2a",null,{"source":"src/\n├── domain/\n│   ├── event/          # Immutable event classes\n│   ├── aggregate/      # Order aggregate\n│   └── command/        # Command classes\n├── infrastructure/\n│   ├── eventstore/     # Event persistence\n│   └── projection/     # Read model builders\n└── api/\n    └── OrderController.java"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"children":"src/\n├── domain/\n│   ├── event/          # Immutable event classes\n│   ├── aggregate/      # Order aggregate\n│   └── command/        # Command classes\n├── infrastructure/\n│   ├── eventstore/     # Event persistence\n│   └── projection/     # Read model builders\n└── api/\n    └── OrderController.java\n"}]}]]}]
+36:["$","h2","h2-3",{"id":"section-step-1-define-the-events","children":["Step 1: Define the events",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-step-1-define-the-events","children":"#"}]]}]
+37:["$","p","p-14",{"children":"Events are plain, immutable Java records. They carry everything that happened no more, no less."}]
+38:["$","div","pre-3",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"java"}],["$","$L2a",null,{"source":"public sealed interface OrderEvent permits\n    OrderPlaced, OrderConfirmed, OrderShipped, OrderDelivered {\n\n    String orderId();\n    Instant occurredOn();\n}\n\npublic record OrderPlaced(\n    String orderId,\n    List<OrderItem> items,\n    BigDecimal total,\n    Instant occurredOn\n) implements OrderEvent {}\n\npublic record OrderConfirmed(\n    String orderId,\n    String confirmedBy,\n    Instant occurredOn\n) implements OrderEvent {}\n\npublic record OrderShipped(\n    String orderId,\n    String trackingCode,\n    Instant occurredOn\n) implements OrderEvent {}\n\npublic record OrderDelivered(\n    String orderId,\n    Instant occurredOn\n) implements OrderEvent {}"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-java","children":[["$","span","span-0",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-1",{"className":"hljs-keyword","children":"sealed"}]," ",["$","span","span-2",{"className":"hljs-keyword","children":"interface"}]," ",["$","span","span-3",{"className":"hljs-title class_","children":"OrderEvent"}]," ",["$","span","span-4",{"className":"hljs-keyword","children":"permits"}],"\n    OrderPlaced, OrderConfirmed, OrderShipped, OrderDelivered {\n\n    String ",["$","span","span-5",{"className":"hljs-title function_","children":"orderId"}],["$","span","span-6",{"className":"hljs-params","children":"()"}],";\n    Instant ",["$","span","span-7",{"className":"hljs-title function_","children":"occurredOn"}],["$","span","span-8",{"className":"hljs-params","children":"()"}],";\n}\n\n",["$","span","span-9",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-10",{"className":"hljs-keyword","children":"record"}]," ",["$","span","span-11",{"className":"hljs-title class_","children":"OrderPlaced"}],["$","span","span-12",{"className":"hljs-params","children":"(\n    String orderId,\n    List<OrderItem> items,\n    BigDecimal total,\n    Instant occurredOn\n)"}]," ",["$","span","span-13",{"className":"hljs-keyword","children":"implements"}]," ",["$","span","span-14",{"className":"hljs-title class_","children":"OrderEvent"}]," {}\n\n",["$","span","span-15",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-16",{"className":"hljs-keyword","children":"record"}]," ",["$","span","span-17",{"className":"hljs-title class_","children":"OrderConfirmed"}],["$","span","span-18",{"className":"hljs-params","children":"(\n    String orderId,\n    String confirmedBy,\n    Instant occurredOn\n)"}]," ",["$","span","span-19",{"className":"hljs-keyword","children":"implements"}]," ",["$","span","span-20",{"className":"hljs-title class_","children":"OrderEvent"}]," {}\n\n",["$","span","span-21",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-22",{"className":"hljs-keyword","children":"record"}]," ",["$","span","span-23",{"className":"hljs-title class_","children":"OrderShipped"}],["$","span","span-24",{"className":"hljs-params","children":"(\n    String orderId,\n    String trackingCode,\n    Instant occurredOn\n)"}]," ",["$","span","span-25",{"className":"hljs-keyword","children":"implements"}]," ",["$","span","span-26",{"className":"hljs-title class_","children":"OrderEvent"}]," {}\n\n",["$","span","span-27",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-28",{"className":"hljs-keyword","children":"record"}]," ",["$","span","span-29",{"className":"hljs-title class_","children":"OrderDelivered"}],["$","span","span-30",{"className":"hljs-params","children":"(\n    String orderId,\n    Instant occurredOn\n)"}]," ","$L5d"," ","$L5e"," {}\n"]}]}]]}]
+39:["$","p","p-15",{"children":["Using a ",["$","code","code-0",{"children":"sealed interface"}]," is deliberate: the compiler enforces exhaustive pattern matching when you process these events. No forgotten cases."]}]
+3a:["$","h2","h2-4",{"id":"section-step-2-build-the-aggregate","children":["Step 2: Build the aggregate",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-step-2-build-the-aggregate","children":"#"}]]}]
+3b:["$","p","p-16",{"children":["The ",["$","code","code-0",{"children":"Order"}]," aggregate has two responsibilities: validating commands and applying events to build state."]}]
+3c:["$","p","p-17",{"children":["The important distinction here is between ",["$","code","code-0",{"children":"handle()"}]," which contains business logic and produces events and ",["$","code","code-1",{"children":"apply()"}]," which is a pure state transition with no logic."]}]
+5f:T8b6,public class Order {
+
+    private String id;
+    private OrderStatus status;
+    private List<OrderItem> items;
+    private BigDecimal total;
+
+    private final List<OrderEvent> uncommittedEvents = new ArrayList<>();
+
+    // ---- Command handlers ----
+
+    public static Order place(String orderId, List<OrderItem> items, BigDecimal total) {
+        var order = new Order();
+        var event = new OrderPlaced(orderId, items, total, Instant.now());
+        order.apply(event);
+        order.uncommittedEvents.add(event);
+        return order;
+    }
+
+    public void confirm(String confirmedBy) {
+        if (this.status != OrderStatus.PENDING) {
+            throw new IllegalStateException("Only PENDING orders can be confirmed");
+        }
+        var event = new OrderConfirmed(this.id, confirmedBy, Instant.now());
+        apply(event);
+        uncommittedEvents.add(event);
+    }
+
+    public void ship(String trackingCode) {
+        if (this.status != OrderStatus.CONFIRMED) {
+            throw new IllegalStateException("Only CONFIRMED orders can be shipped");
+        }
+        var event = new OrderShipped(this.id, trackingCode, Instant.now());
+        apply(event);
+        uncommittedEvents.add(event);
+    }
+
+    // ---- Event applicators (pure state transitions) ----
+
+    private void apply(OrderEvent event) {
+        switch (event) {
+            case OrderPlaced e -> {
+                this.id = e.orderId();
+                this.items = e.items();
+                this.total = e.total();
+                this.status = OrderStatus.PENDING;
+            }
+            case OrderConfirmed e -> this.status = OrderStatus.CONFIRMED;
+            case OrderShipped e   -> this.status = OrderStatus.SHIPPED;
+            case OrderDelivered e -> this.status = OrderStatus.DELIVERED;
+        }
+    }
+
+    // ---- Rehydration from event history ----
+
+    public static Order reconstitute(List<OrderEvent> history) {
+        var order = new Order();
+        history.forEach(order::apply);
+        return order;
+    }
+
+    public List<OrderEvent> getUncommittedEvents() {
+        return Collections.unmodifiableList(uncommittedEvents);
+    }
+
+    public void clearUncommittedEvents() {
+        uncommittedEvents.clear();
+    }
+}3d:["$","div","pre-4",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"java"}],["$","$L2a",null,{"source":"$5f"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-java","children":[["$","span","span-0",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-1",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-2",{"className":"hljs-title class_","children":"Order"}]," {\n\n    ",["$","span","span-3",{"className":"hljs-keyword","children":"private"}]," String id;\n    ",["$","span","span-4",{"className":"hljs-keyword","children":"private"}]," OrderStatus status;\n    ",["$","span","span-5",{"className":"hljs-keyword","children":"private"}]," List<OrderItem> items;\n    ",["$","span","span-6",{"className":"hljs-keyword","children":"private"}]," BigDecimal total;\n\n    ",["$","span","span-7",{"className":"hljs-keyword","children":"private"}]," ","$L60"," List<OrderEvent> uncommittedEvents = ","$L61"," ","$L62","<>();\n\n    ","$L63","\n\n    ","$L64"," ","$L65"," Order ","$L66","$L67"," {\n        ","$L68"," ","$L69"," ","$L6a"," ","$L6b"," ","$L6c","();\n        ","$L6d"," ","$L6e"," ","$L6f"," ","$L70"," ","$L71","(orderId, items, total, Instant.now());\n        order.apply(event);\n        order.uncommittedEvents.add(event);\n        ","$L72"," order;\n    }\n\n    ","$L73"," ","$L74"," ","$L75","$L76"," {\n        ","$L77"," (","$L78",".status != OrderStatus.PENDING) {\n            ","$L79"," ","$L7a"," ","$L7b","(","$L7c",");\n        }\n        ","$L7d"," ","$L7e"," ","$L7f"," ","$L80"," ","$L81","(","$L82",".id, confirmedBy, Instant.now());\n        apply(event);\n        uncommittedEvents.add(event);\n    }\n\n    ","$L83"," ","$L84"," ","$L85","$L86"," {\n        ","$L87"," (","$L88",".status != OrderStatus.CONFIRMED) {\n            ","$L89"," ","$L8a"," ","$L8b","(","$L8c",");\n        }\n        ","$L8d"," ","$L8e"," ","$L8f"," ","$L90"," ","$L91","(","$L92",".id, trackingCode, Instant.now());\n        apply(event);\n        uncommittedEvents.add(event);\n    }\n\n    ","$L93","\n\n    ","$L94"," ","$L95"," ","$L96","$L97"," {\n        ","$L98"," (event) {\n            ","$L99"," OrderPlaced e -> {\n                ","$L9a",".id = e.orderId();\n                ","$L9b",".items = e.items();\n                ","$L9c",".total = e.total();\n                ","$L9d",".status = OrderStatus.PENDING;\n            }\n            ","$L9e"," OrderConfirmed e -> ","$L9f",".status = OrderStatus.CONFIRMED;\n            ","$La0"," OrderShipped e   -> ","$La1",".status = OrderStatus.SHIPPED;\n            ","$La2"," OrderDelivered e -> ","$La3",".status = OrderStatus.DELIVERED;\n        }\n    }\n\n    ","$La4","\n\n    ","$La5"," ","$La6"," Order ","$La7","$La8"," {\n        ","$La9"," ","$Laa"," ","$Lab"," ","$Lac"," ","$Lad","();\n        history.forEach(order::apply);\n        ","$Lae"," order;\n    }\n\n    ","$Laf"," List<OrderEvent> ","$Lb0","$Lb1"," {\n        ","$Lb2"," Collections.unmodifiableList(uncommittedEvents);\n    }\n\n    ","$Lb3"," ","$Lb4"," ","$Lb5","$Lb6"," {\n        uncommittedEvents.clear();\n    }\n}\n"]}]}]]}]
+3e:["$","p","p-18",{"children":["Notice ",["$","code","code-0",{"children":"reconstitute()"}],": to load an order, you don't run a ",["$","code","code-1",{"children":"SELECT"}]," on an entity table. You load its event history and replay it. The aggregate is always in a consistent state, almost by definition."]}]
+3f:["$","h2","h2-5",{"id":"section-step-3-persist-events","children":["Step 3: Persist events",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-step-3-persist-events","children":"#"}]]}]
+40:["$","p","p-19",{"children":"The Event Store is the heart of this architecture. Here's a simple implementation backed by PostgreSQL."}]
+41:["$","p","p-20",{"children":"First, the schema:"}]
+42:["$","div","pre-5",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"sql"}],["$","$L2a",null,{"source":"CREATE TABLE order_events (\n    id          BIGSERIAL PRIMARY KEY,\n    order_id    VARCHAR(255) NOT NULL,\n    event_type  VARCHAR(255) NOT NULL,\n    payload     JSONB        NOT NULL,\n    occurred_on TIMESTAMPTZ  NOT NULL\n);\n\nCREATE INDEX idx_order_events_order_id ON order_events(order_id);"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-sql","children":[["$","span","span-0",{"className":"hljs-keyword","children":"CREATE TABLE"}]," order_events (\n    id          BIGSERIAL ",["$","span","span-1",{"className":"hljs-keyword","children":"PRIMARY KEY"}],",\n    order_id    ",["$","span","span-2",{"className":"hljs-type","children":"VARCHAR"}],"(",["$","span","span-3",{"className":"hljs-number","children":"255"}],") ",["$","span","span-4",{"className":"hljs-keyword","children":"NOT NULL"}],",\n    event_type  ",["$","span","span-5",{"className":"hljs-type","children":"VARCHAR"}],"(",["$","span","span-6",{"className":"hljs-number","children":"255"}],") ",["$","span","span-7",{"className":"hljs-keyword","children":"NOT NULL"}],",\n    payload     JSONB        ",["$","span","span-8",{"className":"hljs-keyword","children":"NOT NULL"}],",\n    occurred_on TIMESTAMPTZ  ",["$","span","span-9",{"className":"hljs-keyword","children":"NOT NULL"}],"\n);\n\n",["$","span","span-10",{"className":"hljs-keyword","children":"CREATE"}]," INDEX idx_order_events_order_id ",["$","span","span-11",{"className":"hljs-keyword","children":"ON"}]," order_events(order_id);\n"]}]}]]}]
+43:["$","p","p-21",{"children":"Then, the repository:"}]
+b7:T7d7,@Repository
+public class EventStoreRepository {
+
+    private final JdbcTemplate jdbc;
+    private final ObjectMapper objectMapper;
+
+    public EventStoreRepository(JdbcTemplate jdbc, ObjectMapper objectMapper) {
+        this.jdbc = jdbc;
+        this.objectMapper = objectMapper;
+    }
+
+    public void append(List<OrderEvent> events) {
+        for (var event : events) {
+            try {
+                var payload = objectMapper.writeValueAsString(event);
+                jdbc.update(
+                    "INSERT INTO order_events (order_id, event_type, payload, occurred_on) VALUES (?, ?, ?::jsonb, ?)",
+                    event.orderId(),
+                    event.getClass().getSimpleName(),
+                    payload,
+                    event.occurredOn()
+                );
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException("Failed to serialize event", e);
+            }
+        }
+    }
+
+    public List<OrderEvent> loadFor(String orderId) {
+        return jdbc.query(
+            "SELECT event_type, payload FROM order_events WHERE order_id = ? ORDER BY id ASC",
+            (rs, rowNum) -> deserialize(rs.getString("event_type"), rs.getString("payload")),
+            orderId
+        );
+    }
+
+    private OrderEvent deserialize(String eventType, String payload) {
+        try {
+            return switch (eventType) {
+                case "OrderPlaced"    -> objectMapper.readValue(payload, OrderPlaced.class);
+                case "OrderConfirmed" -> objectMapper.readValue(payload, OrderConfirmed.class);
+                case "OrderShipped"   -> objectMapper.readValue(payload, OrderShipped.class);
+                case "OrderDelivered" -> objectMapper.readValue(payload, OrderDelivered.class);
+                default -> throw new IllegalArgumentException("Unknown event type: " + eventType);
+            };
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Failed to deserialize event", e);
+        }
+    }
+}44:["$","div","pre-6",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"java"}],["$","$L2a",null,{"source":"$b7"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-java","children":[["$","span","span-0",{"className":"hljs-meta","children":"@Repository"}],"\n",["$","span","span-1",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-2",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-3",{"className":"hljs-title class_","children":"EventStoreRepository"}]," {\n\n    ",["$","span","span-4",{"className":"hljs-keyword","children":"private"}]," ",["$","span","span-5",{"className":"hljs-keyword","children":"final"}]," JdbcTemplate jdbc;\n    ",["$","span","span-6",{"className":"hljs-keyword","children":"private"}]," ",["$","span","span-7",{"className":"hljs-keyword","children":"final"}]," ObjectMapper objectMapper;\n\n    ",["$","span","span-8",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-9",{"className":"hljs-title function_","children":"EventStoreRepository"}],["$","span","span-10",{"className":"hljs-params","children":"(JdbcTemplate jdbc, ObjectMapper objectMapper)"}]," {\n        ","$Lb8",".jdbc = jdbc;\n        ","$Lb9",".objectMapper = objectMapper;\n    }\n\n    ","$Lba"," ","$Lbb"," ","$Lbc","$Lbd"," {\n        ","$Lbe"," (","$Lbf"," event : events) {\n            ","$Lc0"," {\n                ","$Lc1"," ","$Lc2"," ","$Lc3"," objectMapper.writeValueAsString(event);\n                jdbc.update(\n                    ","$Lc4",",\n                    event.orderId(),\n                    event.getClass().getSimpleName(),\n                    payload,\n                    event.occurredOn()\n                );\n            } ","$Lc5"," (JsonProcessingException e) {\n                ","$Lc6"," ","$Lc7"," ","$Lc8","(","$Lc9",", e);\n            }\n        }\n    }\n\n    ","$Lca"," List<OrderEvent> ","$Lcb","$Lcc"," {\n        ","$Lcd"," jdbc.query(\n            ","$Lce",",\n            (rs, rowNum) -> deserialize(rs.getString(","$Lcf","), rs.getString(","$Ld0",")),\n            orderId\n        );\n    }\n\n    ","$Ld1"," OrderEvent ","$Ld2","$Ld3"," {\n        ","$Ld4"," {\n            ","$Ld5"," ","$Ld6"," (eventType) {\n                ","$Ld7"," ","$Ld8","    -> objectMapper.readValue(payload, OrderPlaced.class);\n                ","$Ld9"," ","$Lda"," -> objectMapper.readValue(payload, OrderConfirmed.class);\n                ","$Ldb"," ","$Ldc","   -> objectMapper.readValue(payload, OrderShipped.class);\n                ","$Ldd"," ","$Lde"," -> objectMapper.readValue(payload, OrderDelivered.class);\n                ","$Ldf"," -> ","$Le0"," ","$Le1"," ","$Le2","(","$Le3"," + eventType);\n            };\n        } ","$Le4"," (JsonProcessingException e) {\n            ","$Le5"," ","$Le6"," ","$Le7","(","$Le8",", e);\n        }\n    }\n}\n"]}]}]]}]
+45:["$","h2","h2-6",{"id":"section-step-4-build-a-projection","children":["Step 4: Build a projection",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-step-4-build-a-projection","children":"#"}]]}]
+46:["$","p","p-22",{"children":["A projection is a denormalized read model, built by consuming events. Here's an ",["$","code","code-0",{"children":"OrderSummaryProjection"}]," that keeps track of the current status of every order."]}]
+e9:T4aa,@Entity
+@Table(name = "order_summary")
+public class OrderSummaryView {
+
+    @Id
+    private String orderId;
+    private OrderStatus status;
+    private BigDecimal total;
+    private Instant lastUpdated;
+
+    // getters, setters, constructors
+}
+
+@Service
+@Transactional
+public class OrderSummaryProjection {
+
+    private final OrderSummaryViewRepository repository;
+
+    public OrderSummaryProjection(OrderSummaryViewRepository repository) {
+        this.repository = repository;
+    }
+
+    public void on(OrderPlaced event) {
+        var view = new OrderSummaryView(
+            event.orderId(),
+            OrderStatus.PENDING,
+            event.total(),
+            event.occurredOn()
+        );
+        repository.save(view);
+    }
+
+    public void on(OrderConfirmed event) {
+        repository.findById(event.orderId()).ifPresent(view -> {
+            view.setStatus(OrderStatus.CONFIRMED);
+            view.setLastUpdated(event.occurredOn());
+        });
+    }
+
+    public void on(OrderShipped event) {
+        repository.findById(event.orderId()).ifPresent(view -> {
+            view.setStatus(OrderStatus.SHIPPED);
+            view.setLastUpdated(event.occurredOn());
+        });
+    }
+}47:["$","div","pre-7",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"java"}],["$","$L2a",null,{"source":"$e9"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-java","children":[["$","span","span-0",{"className":"hljs-meta","children":"@Entity"}],"\n",["$","span","span-1",{"className":"hljs-meta","children":"@Table(name = \"order_summary\")"}],"\n",["$","span","span-2",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-3",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-4",{"className":"hljs-title class_","children":"OrderSummaryView"}]," {\n\n    ",["$","span","span-5",{"className":"hljs-meta","children":"@Id"}],"\n    ",["$","span","span-6",{"className":"hljs-keyword","children":"private"}]," String orderId;\n    ",["$","span","span-7",{"className":"hljs-keyword","children":"private"}]," OrderStatus status;\n    ",["$","span","span-8",{"className":"hljs-keyword","children":"private"}]," BigDecimal total;\n    ",["$","span","span-9",{"className":"hljs-keyword","children":"private"}]," Instant lastUpdated;\n\n    ",["$","span","span-10",{"className":"hljs-comment","children":"// getters, setters, constructors"}],"\n}\n\n",["$","span","span-11",{"className":"hljs-meta","children":"@Service"}],"\n",["$","span","span-12",{"className":"hljs-meta","children":"@Transactional"}],"\n",["$","span","span-13",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-14",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-15",{"className":"hljs-title class_","children":"OrderSummaryProjection"}]," {\n\n    ",["$","span","span-16",{"className":"hljs-keyword","children":"private"}]," ",["$","span","span-17",{"className":"hljs-keyword","children":"final"}]," OrderSummaryViewRepository repository;\n\n    ",["$","span","span-18",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-19",{"className":"hljs-title function_","children":"OrderSummaryProjection"}],["$","span","span-20",{"className":"hljs-params","children":"(OrderSummaryViewRepository repository)"}]," {\n        ",["$","span","span-21",{"className":"hljs-built_in","children":"this"}],".repository = repository;\n    }\n\n    ",["$","span","span-22",{"className":"hljs-keyword","children":"public"}]," ","$Lea"," ","$Leb","$Lec"," {\n        ","$Led"," ","$Lee"," ","$Lef"," ","$Lf0"," ","$Lf1","(\n            event.orderId(),\n            OrderStatus.PENDING,\n            event.total(),\n            event.occurredOn()\n        );\n        repository.save(view);\n    }\n\n    ","$Lf2"," ","$Lf3"," ","$Lf4","$Lf5"," {\n        repository.findById(event.orderId()).ifPresent(view -> {\n            view.setStatus(OrderStatus.CONFIRMED);\n            view.setLastUpdated(event.occurredOn());\n        });\n    }\n\n    ","$Lf6"," ","$Lf7"," ","$Lf8","$Lf9"," {\n        repository.findById(event.orderId()).ifPresent(view -> {\n            view.setStatus(OrderStatus.SHIPPED);\n            view.setLastUpdated(event.occurredOn());\n        });\n    }\n}\n"]}]}]]}]
+48:["$","p","p-23",{"children":["This matters: the ",["$","code","code-0",{"children":"OrderSummaryView"}]," table is completely disposable. If you add a new field or fix a bug in the projection logic, you drop the table and rebuild it by replaying all events from the beginning. This is called ",["$","strong","strong-0",{"children":"projection rebuild"}]," and it's one of the most powerful features of Event Sourcing."]}]
+49:["$","h2","h2-7",{"id":"section-step-5-wire-it-together-in-the-service-layer","children":["Step 5: Wire it together in the service layer",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-step-5-wire-it-together-in-the-service-layer","children":"#"}]]}]
+fa:T680,@Service
+@Transactional
+public class OrderService {
+
+    private final EventStoreRepository eventStore;
+    private final OrderSummaryProjection summaryProjection;
+
+    public OrderService(EventStoreRepository eventStore, OrderSummaryProjection summaryProjection) {
+        this.eventStore = eventStore;
+        this.summaryProjection = summaryProjection;
+    }
+
+    public String placeOrder(List<OrderItem> items, BigDecimal total) {
+        var orderId = UUID.randomUUID().toString();
+        var order = Order.place(orderId, items, total);
+
+        dispatchEvents(order);
+        return orderId;
+    }
+
+    public void confirmOrder(String orderId, String confirmedBy) {
+        var history = eventStore.loadFor(orderId);
+        var order = Order.reconstitute(history);
+        order.confirm(confirmedBy);
+        dispatchEvents(order);
+    }
+
+    public void shipOrder(String orderId, String trackingCode) {
+        var history = eventStore.loadFor(orderId);
+        var order = Order.reconstitute(history);
+        order.ship(trackingCode);
+        dispatchEvents(order);
+    }
+
+    private void dispatchEvents(Order order) {
+        var events = order.getUncommittedEvents();
+        eventStore.append(events);
+        events.forEach(this::routeToProjections);
+        order.clearUncommittedEvents();
+    }
+
+    private void routeToProjections(OrderEvent event) {
+        switch (event) {
+            case OrderPlaced e    -> summaryProjection.on(e);
+            case OrderConfirmed e -> summaryProjection.on(e);
+            case OrderShipped e   -> summaryProjection.on(e);
+            default -> { /* no projection for this event yet */ }
+        }
+    }
+}4a:["$","div","pre-8",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"java"}],["$","$L2a",null,{"source":"$fa"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-java","children":[["$","span","span-0",{"className":"hljs-meta","children":"@Service"}],"\n",["$","span","span-1",{"className":"hljs-meta","children":"@Transactional"}],"\n",["$","span","span-2",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-3",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-4",{"className":"hljs-title class_","children":"OrderService"}]," {\n\n    ",["$","span","span-5",{"className":"hljs-keyword","children":"private"}]," ",["$","span","span-6",{"className":"hljs-keyword","children":"final"}]," EventStoreRepository eventStore;\n    ",["$","span","span-7",{"className":"hljs-keyword","children":"private"}]," ",["$","span","span-8",{"className":"hljs-keyword","children":"final"}]," OrderSummaryProjection summaryProjection;\n\n    ",["$","span","span-9",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-10",{"className":"hljs-title function_","children":"OrderService"}],["$","span","span-11",{"className":"hljs-params","children":"(EventStoreRepository eventStore, OrderSummaryProjection summaryProjection)"}]," {\n        ",["$","span","span-12",{"className":"hljs-built_in","children":"this"}],".eventStore = eventStore;\n        ",["$","span","span-13",{"className":"hljs-built_in","children":"this"}],".summaryProjection = summaryProjection;\n    }\n\n    ",["$","span","span-14",{"className":"hljs-keyword","children":"public"}]," String ","$Lfb","$Lfc"," {\n        ","$Lfd"," ","$Lfe"," ","$Lff"," UUID.randomUUID().toString();\n        ","$L100"," ","$L101"," ","$L102"," Order.place(orderId, items, total);\n\n        dispatchEvents(order);\n        ","$L103"," orderId;\n    }\n\n    ","$L104"," ","$L105"," ","$L106","$L107"," {\n        ","$L108"," ","$L109"," ","$L10a"," eventStore.loadFor(orderId);\n        ","$L10b"," ","$L10c"," ","$L10d"," Order.reconstitute(history);\n        order.confirm(confirmedBy);\n        dispatchEvents(order);\n    }\n\n    ","$L10e"," ","$L10f"," ","$L110","$L111"," {\n        ","$L112"," ","$L113"," ","$L114"," eventStore.loadFor(orderId);\n        ","$L115"," ","$L116"," ","$L117"," Order.reconstitute(history);\n        order.ship(trackingCode);\n        dispatchEvents(order);\n    }\n\n    ","$L118"," ","$L119"," ","$L11a","$L11b"," {\n        ","$L11c"," ","$L11d"," ","$L11e"," order.getUncommittedEvents();\n        eventStore.append(events);\n        events.forEach(","$L11f","::routeToProjections);\n        order.clearUncommittedEvents();\n    }\n\n    ","$L120"," ","$L121"," ","$L122","$L123"," {\n        ","$L124"," (event) {\n            ","$L125"," OrderPlaced e    -> summaryProjection.on(e);\n            ","$L126"," OrderConfirmed e -> summaryProjection.on(e);\n            ","$L127"," OrderShipped e   -> summaryProjection.on(e);\n            ","$L128"," -> { ","$L129"," }\n        }\n    }\n}\n"]}]}]]}]
+4b:["$","h2","h2-8",{"id":"section-event-sourcing-trade-offs-what-you-gain-and-what-you-give-up","children":["Event Sourcing trade-offs: what you gain and what you give up",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-event-sourcing-trade-offs-what-you-gain-and-what-you-give-up","children":"#"}]]}]
+4c:["$","p","p-24",{"children":"Event Sourcing is not a silver bullet. Here's what this architecture actually buys you, and what it costs."}]
+4d:["$","p","p-25",{"children":["$","strong","strong-0",{"children":"You gain:"}]}]
+4e:["$","ul","ul-0",{"children":["\n",["$","li","li-0",{"children":[["$","strong","strong-0",{"children":"Complete audit log"}],": every state change is recorded with who did what and when. This comes for free, as a natural consequence of the model."]}],"\n",["$","li","li-1",{"children":[["$","strong","strong-0",{"children":"Temporal queries"}],": you can reconstruct the state of any aggregate at any point in time. Just replay events up to a given timestamp."]}],"\n",["$","li","li-2",{"children":[["$","strong","strong-0",{"children":"Projection flexibility"}],": you can create new read models at any time, by replaying existing events. Adding a new reporting view doesn't require a data migration."]}],"\n",["$","li","li-3",{"children":[["$","strong","strong-0",{"children":"Debugging clarity"}],": when something goes wrong, you have the exact sequence of events that led to the current state. No guessing."]}],"\n"]}]
+4f:["$","p","p-26",{"children":["$","strong","strong-0",{"children":"You give up:"}]}]
+50:["$","ul","ul-1",{"children":["\n",["$","li","li-0",{"children":[["$","strong","strong-0",{"children":"Simplicity"}],": the cognitive overhead is real. This architecture requires discipline across the whole team."]}],"\n",["$","li","li-1",{"children":[["$","strong","strong-0",{"children":"Immediate consistency"}],": projections are eventually consistent. If your use case requires synchronous, strongly consistent reads immediately after a write, you'll need to design around this carefully."]}],"\n",["$","li","li-2",{"children":[["$","strong","strong-0",{"children":"Query simplicity"}],": you can't run arbitrary queries on the event store. You need to design your projections upfront for the queries you know you'll need."]}],"\n"]}]
+51:["$","p","p-27",{"children":"Event Sourcing is not the right default. It shines when auditability is a hard requirement, when your domain is complex enough to benefit from the separation of write and read models, or when the history of state changes carries business value in itself."}]
+52:["$","p","p-28",{"children":"If you're building a simple CRUD API for internal tooling, this is overkill. If you're building a financial transaction system, an inventory management platform, or anything where \"what happened\" matters as much as \"what is\" this architecture pays for itself."}]
+53:["$","h2","h2-9",{"id":"section-going-further","children":["Going further",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-going-further","children":"#"}]]}]
+54:["$","p","p-29",{"children":"This implementation is intentionally minimal. In a production setup, you'd want to consider:"}]
+55:["$","ul","ul-2",{"children":["\n",["$","li","li-0",{"children":[["$","strong","strong-0",{"children":"Snapshots"}],": for aggregates with thousands of events, replaying the full history on every load becomes slow. Snapshots capture the state at a given point so you only replay events after that snapshot."]}],"\n",["$","li","li-1",{"children":[["$","strong","strong-0",{"children":"Outbox pattern"}],": to reliably publish events to external consumers (Kafka, RabbitMQ) without risking inconsistency between your event store and the message broker."]}],"\n",["$","li","li-2",{"children":[["$","strong","strong-0",{"children":"Optimistic concurrency"}],": add a ",["$","code","code-0",{"children":"version"}]," column to ",["$","code","code-1",{"children":"order_events"}]," and check it on append to prevent concurrent writes from creating conflicting event sequences."]}],"\n",["$","li","li-3",{"children":[["$","strong","strong-0",{"children":"Axon Framework"}],": if you want a mature, opinionated Event Sourcing framework for the JVM, Axon handles aggregates, event stores, projections, and sagas out of the box."]}],"\n"]}]
+56:["$","p","p-30",{"children":"The code in this article is the foundation. The interesting decisions start when you hit production."}]
+57:["$","h3","h3-0",{"id":"section-additional-resources","children":["Additional Resources",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-additional-resources","children":"#"}]]}]
+58:["$","ul","ul-3",{"children":["\n",["$","li","li-0",{"children":[["$","a","a-0",{"href":"https://martinfowler.com/eaaDev/EventSourcing.html","children":"Event Sourcing"}]," — Martin Fowler's foundational write-up on the pattern"]}],"\n",["$","li","li-1",{"children":[["$","a","a-0",{"href":"https://martinfowler.com/bliki/CQRS.html","children":"CQRS"}]," — Martin Fowler on Command Query Responsibility Segregation, the natural companion to Event Sourcing"]}],"\n",["$","li","li-2",{"children":[["$","a","a-0",{"href":"https://microservices.io/patterns/data/transactional-outbox.html","children":"Transactional Outbox Pattern"}]," — microservices.io reference for reliable event publishing"]}],"\n",["$","li","li-3",{"children":[["$","a","a-0",{"href":"https://www.axoniq.io/products/axon-framework","children":"Axon Framework"}]," — mature JVM framework for Event Sourcing and CQRS"]}],"\n",["$","li","li-4",{"children":[["$","a","a-0",{"href":"https://spring.io/projects/spring-data-jdbc","children":"Spring Data JDBC"}]," — official docs for the persistence layer used in this article"]}],"\n"]}]
+59:["$","p","p-31",{"children":["$","em","em-0",{"children":"Happy Coding!"}]}]
+5c:null
+c:C
+5d:["$","span","span-31",{"className":"hljs-keyword","children":"implements"}]
+5e:["$","span","span-32",{"className":"hljs-title class_","children":"OrderEvent"}]
+60:["$","span","span-8",{"className":"hljs-keyword","children":"final"}]
+61:["$","span","span-9",{"className":"hljs-keyword","children":"new"}]
+62:["$","span","span-10",{"className":"hljs-title class_","children":"ArrayList"}]
+63:["$","span","span-11",{"className":"hljs-comment","children":"// ---- Command handlers ----"}]
+64:["$","span","span-12",{"className":"hljs-keyword","children":"public"}]
+65:["$","span","span-13",{"className":"hljs-keyword","children":"static"}]
+66:["$","span","span-14",{"className":"hljs-title function_","children":"place"}]
+67:["$","span","span-15",{"className":"hljs-params","children":"(String orderId, List<OrderItem> items, BigDecimal total)"}]
+68:["$","span","span-16",{"className":"hljs-type","children":"var"}]
+69:["$","span","span-17",{"className":"hljs-variable","children":"order"}]
+6a:["$","span","span-18",{"className":"hljs-operator","children":"="}]
+6b:["$","span","span-19",{"className":"hljs-keyword","children":"new"}]
+6c:["$","span","span-20",{"className":"hljs-title class_","children":"Order"}]
+6d:["$","span","span-21",{"className":"hljs-type","children":"var"}]
+6e:["$","span","span-22",{"className":"hljs-variable","children":"event"}]
+6f:["$","span","span-23",{"className":"hljs-operator","children":"="}]
+70:["$","span","span-24",{"className":"hljs-keyword","children":"new"}]
+71:["$","span","span-25",{"className":"hljs-title class_","children":"OrderPlaced"}]
+72:["$","span","span-26",{"className":"hljs-keyword","children":"return"}]
+73:["$","span","span-27",{"className":"hljs-keyword","children":"public"}]
+74:["$","span","span-28",{"className":"hljs-keyword","children":"void"}]
+75:["$","span","span-29",{"className":"hljs-title function_","children":"confirm"}]
+76:["$","span","span-30",{"className":"hljs-params","children":"(String confirmedBy)"}]
+77:["$","span","span-31",{"className":"hljs-keyword","children":"if"}]
+78:["$","span","span-32",{"className":"hljs-built_in","children":"this"}]
+79:["$","span","span-33",{"className":"hljs-keyword","children":"throw"}]
+7a:["$","span","span-34",{"className":"hljs-keyword","children":"new"}]
+7b:["$","span","span-35",{"className":"hljs-title class_","children":"IllegalStateException"}]
+7c:["$","span","span-36",{"className":"hljs-string","children":"\"Only PENDING orders can be confirmed\""}]
+7d:["$","span","span-37",{"className":"hljs-type","children":"var"}]
+7e:["$","span","span-38",{"className":"hljs-variable","children":"event"}]
+7f:["$","span","span-39",{"className":"hljs-operator","children":"="}]
+80:["$","span","span-40",{"className":"hljs-keyword","children":"new"}]
+81:["$","span","span-41",{"className":"hljs-title class_","children":"OrderConfirmed"}]
+82:["$","span","span-42",{"className":"hljs-built_in","children":"this"}]
+83:["$","span","span-43",{"className":"hljs-keyword","children":"public"}]
+84:["$","span","span-44",{"className":"hljs-keyword","children":"void"}]
+85:["$","span","span-45",{"className":"hljs-title function_","children":"ship"}]
+86:["$","span","span-46",{"className":"hljs-params","children":"(String trackingCode)"}]
+87:["$","span","span-47",{"className":"hljs-keyword","children":"if"}]
+88:["$","span","span-48",{"className":"hljs-built_in","children":"this"}]
+89:["$","span","span-49",{"className":"hljs-keyword","children":"throw"}]
+8a:["$","span","span-50",{"className":"hljs-keyword","children":"new"}]
+8b:["$","span","span-51",{"className":"hljs-title class_","children":"IllegalStateException"}]
+8c:["$","span","span-52",{"className":"hljs-string","children":"\"Only CONFIRMED orders can be shipped\""}]
+8d:["$","span","span-53",{"className":"hljs-type","children":"var"}]
+8e:["$","span","span-54",{"className":"hljs-variable","children":"event"}]
+8f:["$","span","span-55",{"className":"hljs-operator","children":"="}]
+90:["$","span","span-56",{"className":"hljs-keyword","children":"new"}]
+91:["$","span","span-57",{"className":"hljs-title class_","children":"OrderShipped"}]
+92:["$","span","span-58",{"className":"hljs-built_in","children":"this"}]
+93:["$","span","span-59",{"className":"hljs-comment","children":"// ---- Event applicators (pure state transitions) ----"}]
+94:["$","span","span-60",{"className":"hljs-keyword","children":"private"}]
+95:["$","span","span-61",{"className":"hljs-keyword","children":"void"}]
+96:["$","span","span-62",{"className":"hljs-title function_","children":"apply"}]
+97:["$","span","span-63",{"className":"hljs-params","children":"(OrderEvent event)"}]
+98:["$","span","span-64",{"className":"hljs-keyword","children":"switch"}]
+99:["$","span","span-65",{"className":"hljs-keyword","children":"case"}]
+9a:["$","span","span-66",{"className":"hljs-built_in","children":"this"}]
+9b:["$","span","span-67",{"className":"hljs-built_in","children":"this"}]
+9c:["$","span","span-68",{"className":"hljs-built_in","children":"this"}]
+9d:["$","span","span-69",{"className":"hljs-built_in","children":"this"}]
+9e:["$","span","span-70",{"className":"hljs-keyword","children":"case"}]
+9f:["$","span","span-71",{"className":"hljs-built_in","children":"this"}]
+a0:["$","span","span-72",{"className":"hljs-keyword","children":"case"}]
+a1:["$","span","span-73",{"className":"hljs-built_in","children":"this"}]
+a2:["$","span","span-74",{"className":"hljs-keyword","children":"case"}]
+a3:["$","span","span-75",{"className":"hljs-built_in","children":"this"}]
+a4:["$","span","span-76",{"className":"hljs-comment","children":"// ---- Rehydration from event history ----"}]
+a5:["$","span","span-77",{"className":"hljs-keyword","children":"public"}]
+a6:["$","span","span-78",{"className":"hljs-keyword","children":"static"}]
+a7:["$","span","span-79",{"className":"hljs-title function_","children":"reconstitute"}]
+a8:["$","span","span-80",{"className":"hljs-params","children":"(List<OrderEvent> history)"}]
+a9:["$","span","span-81",{"className":"hljs-type","children":"var"}]
+aa:["$","span","span-82",{"className":"hljs-variable","children":"order"}]
+ab:["$","span","span-83",{"className":"hljs-operator","children":"="}]
+ac:["$","span","span-84",{"className":"hljs-keyword","children":"new"}]
+ad:["$","span","span-85",{"className":"hljs-title class_","children":"Order"}]
+ae:["$","span","span-86",{"className":"hljs-keyword","children":"return"}]
+af:["$","span","span-87",{"className":"hljs-keyword","children":"public"}]
+b0:["$","span","span-88",{"className":"hljs-title function_","children":"getUncommittedEvents"}]
+b1:["$","span","span-89",{"className":"hljs-params","children":"()"}]
+b2:["$","span","span-90",{"className":"hljs-keyword","children":"return"}]
+b3:["$","span","span-91",{"className":"hljs-keyword","children":"public"}]
+b4:["$","span","span-92",{"className":"hljs-keyword","children":"void"}]
+b5:["$","span","span-93",{"className":"hljs-title function_","children":"clearUncommittedEvents"}]
+b6:["$","span","span-94",{"className":"hljs-params","children":"()"}]
+b8:["$","span","span-11",{"className":"hljs-built_in","children":"this"}]
+b9:["$","span","span-12",{"className":"hljs-built_in","children":"this"}]
+ba:["$","span","span-13",{"className":"hljs-keyword","children":"public"}]
+bb:["$","span","span-14",{"className":"hljs-keyword","children":"void"}]
+bc:["$","span","span-15",{"className":"hljs-title function_","children":"append"}]
+bd:["$","span","span-16",{"className":"hljs-params","children":"(List<OrderEvent> events)"}]
+be:["$","span","span-17",{"className":"hljs-keyword","children":"for"}]
+bf:["$","span","span-18",{"className":"hljs-keyword","children":"var"}]
+c0:["$","span","span-19",{"className":"hljs-keyword","children":"try"}]
+c1:["$","span","span-20",{"className":"hljs-type","children":"var"}]
+c2:["$","span","span-21",{"className":"hljs-variable","children":"payload"}]
+c3:["$","span","span-22",{"className":"hljs-operator","children":"="}]
+c4:["$","span","span-23",{"className":"hljs-string","children":"\"INSERT INTO order_events (order_id, event_type, payload, occurred_on) VALUES (?, ?, ?::jsonb, ?)\""}]
+c5:["$","span","span-24",{"className":"hljs-keyword","children":"catch"}]
+c6:["$","span","span-25",{"className":"hljs-keyword","children":"throw"}]
+c7:["$","span","span-26",{"className":"hljs-keyword","children":"new"}]
+c8:["$","span","span-27",{"className":"hljs-title class_","children":"RuntimeException"}]
+c9:["$","span","span-28",{"className":"hljs-string","children":"\"Failed to serialize event\""}]
+ca:["$","span","span-29",{"className":"hljs-keyword","children":"public"}]
+cb:["$","span","span-30",{"className":"hljs-title function_","children":"loadFor"}]
+cc:["$","span","span-31",{"className":"hljs-params","children":"(String orderId)"}]
+cd:["$","span","span-32",{"className":"hljs-keyword","children":"return"}]
+ce:["$","span","span-33",{"className":"hljs-string","children":"\"SELECT event_type, payload FROM order_events WHERE order_id = ? ORDER BY id ASC\""}]
+cf:["$","span","span-34",{"className":"hljs-string","children":"\"event_type\""}]
+d0:["$","span","span-35",{"className":"hljs-string","children":"\"payload\""}]
+d1:["$","span","span-36",{"className":"hljs-keyword","children":"private"}]
+d2:["$","span","span-37",{"className":"hljs-title function_","children":"deserialize"}]
+d3:["$","span","span-38",{"className":"hljs-params","children":"(String eventType, String payload)"}]
+d4:["$","span","span-39",{"className":"hljs-keyword","children":"try"}]
+d5:["$","span","span-40",{"className":"hljs-keyword","children":"return"}]
+d6:["$","span","span-41",{"className":"hljs-keyword","children":"switch"}]
+d7:["$","span","span-42",{"className":"hljs-keyword","children":"case"}]
+d8:["$","span","span-43",{"className":"hljs-string","children":"\"OrderPlaced\""}]
+d9:["$","span","span-44",{"className":"hljs-keyword","children":"case"}]
+da:["$","span","span-45",{"className":"hljs-string","children":"\"OrderConfirmed\""}]
+db:["$","span","span-46",{"className":"hljs-keyword","children":"case"}]
+dc:["$","span","span-47",{"className":"hljs-string","children":"\"OrderShipped\""}]
+dd:["$","span","span-48",{"className":"hljs-keyword","children":"case"}]
+de:["$","span","span-49",{"className":"hljs-string","children":"\"OrderDelivered\""}]
+df:["$","span","span-50",{"className":"hljs-keyword","children":"default"}]
+e0:["$","span","span-51",{"className":"hljs-keyword","children":"throw"}]
+e1:["$","span","span-52",{"className":"hljs-keyword","children":"new"}]
+e2:["$","span","span-53",{"className":"hljs-title class_","children":"IllegalArgumentException"}]
+e3:["$","span","span-54",{"className":"hljs-string","children":"\"Unknown event type: \""}]
+e4:["$","span","span-55",{"className":"hljs-keyword","children":"catch"}]
+e5:["$","span","span-56",{"className":"hljs-keyword","children":"throw"}]
+e6:["$","span","span-57",{"className":"hljs-keyword","children":"new"}]
+e7:["$","span","span-58",{"className":"hljs-title class_","children":"RuntimeException"}]
+e8:["$","span","span-59",{"className":"hljs-string","children":"\"Failed to deserialize event\""}]
+ea:["$","span","span-23",{"className":"hljs-keyword","children":"void"}]
+eb:["$","span","span-24",{"className":"hljs-title function_","children":"on"}]
+ec:["$","span","span-25",{"className":"hljs-params","children":"(OrderPlaced event)"}]
+ed:["$","span","span-26",{"className":"hljs-type","children":"var"}]
+ee:["$","span","span-27",{"className":"hljs-variable","children":"view"}]
+ef:["$","span","span-28",{"className":"hljs-operator","children":"="}]
+f0:["$","span","span-29",{"className":"hljs-keyword","children":"new"}]
+f1:["$","span","span-30",{"className":"hljs-title class_","children":"OrderSummaryView"}]
+f2:["$","span","span-31",{"className":"hljs-keyword","children":"public"}]
+f3:["$","span","span-32",{"className":"hljs-keyword","children":"void"}]
+f4:["$","span","span-33",{"className":"hljs-title function_","children":"on"}]
+f5:["$","span","span-34",{"className":"hljs-params","children":"(OrderConfirmed event)"}]
+f6:["$","span","span-35",{"className":"hljs-keyword","children":"public"}]
+f7:["$","span","span-36",{"className":"hljs-keyword","children":"void"}]
+f8:["$","span","span-37",{"className":"hljs-title function_","children":"on"}]
+f9:["$","span","span-38",{"className":"hljs-params","children":"(OrderShipped event)"}]
+fb:["$","span","span-15",{"className":"hljs-title function_","children":"placeOrder"}]
+fc:["$","span","span-16",{"className":"hljs-params","children":"(List<OrderItem> items, BigDecimal total)"}]
+fd:["$","span","span-17",{"className":"hljs-type","children":"var"}]
+fe:["$","span","span-18",{"className":"hljs-variable","children":"orderId"}]
+ff:["$","span","span-19",{"className":"hljs-operator","children":"="}]
+100:["$","span","span-20",{"className":"hljs-type","children":"var"}]
+101:["$","span","span-21",{"className":"hljs-variable","children":"order"}]
+102:["$","span","span-22",{"className":"hljs-operator","children":"="}]
+103:["$","span","span-23",{"className":"hljs-keyword","children":"return"}]
+104:["$","span","span-24",{"className":"hljs-keyword","children":"public"}]
+105:["$","span","span-25",{"className":"hljs-keyword","children":"void"}]
+106:["$","span","span-26",{"className":"hljs-title function_","children":"confirmOrder"}]
+107:["$","span","span-27",{"className":"hljs-params","children":"(String orderId, String confirmedBy)"}]
+108:["$","span","span-28",{"className":"hljs-type","children":"var"}]
+109:["$","span","span-29",{"className":"hljs-variable","children":"history"}]
+10a:["$","span","span-30",{"className":"hljs-operator","children":"="}]
+10b:["$","span","span-31",{"className":"hljs-type","children":"var"}]
+10c:["$","span","span-32",{"className":"hljs-variable","children":"order"}]
+10d:["$","span","span-33",{"className":"hljs-operator","children":"="}]
+10e:["$","span","span-34",{"className":"hljs-keyword","children":"public"}]
+10f:["$","span","span-35",{"className":"hljs-keyword","children":"void"}]
+110:["$","span","span-36",{"className":"hljs-title function_","children":"shipOrder"}]
+111:["$","span","span-37",{"className":"hljs-params","children":"(String orderId, String trackingCode)"}]
+112:["$","span","span-38",{"className":"hljs-type","children":"var"}]
+113:["$","span","span-39",{"className":"hljs-variable","children":"history"}]
+114:["$","span","span-40",{"className":"hljs-operator","children":"="}]
+115:["$","span","span-41",{"className":"hljs-type","children":"var"}]
+116:["$","span","span-42",{"className":"hljs-variable","children":"order"}]
+117:["$","span","span-43",{"className":"hljs-operator","children":"="}]
+118:["$","span","span-44",{"className":"hljs-keyword","children":"private"}]
+119:["$","span","span-45",{"className":"hljs-keyword","children":"void"}]
+11a:["$","span","span-46",{"className":"hljs-title function_","children":"dispatchEvents"}]
+11b:["$","span","span-47",{"className":"hljs-params","children":"(Order order)"}]
+11c:["$","span","span-48",{"className":"hljs-type","children":"var"}]
+11d:["$","span","span-49",{"className":"hljs-variable","children":"events"}]
+11e:["$","span","span-50",{"className":"hljs-operator","children":"="}]
+11f:["$","span","span-51",{"className":"hljs-built_in","children":"this"}]
+120:["$","span","span-52",{"className":"hljs-keyword","children":"private"}]
+121:["$","span","span-53",{"className":"hljs-keyword","children":"void"}]
+122:["$","span","span-54",{"className":"hljs-title function_","children":"routeToProjections"}]
+123:["$","span","span-55",{"className":"hljs-params","children":"(OrderEvent event)"}]
+124:["$","span","span-56",{"className":"hljs-keyword","children":"switch"}]
+125:["$","span","span-57",{"className":"hljs-keyword","children":"case"}]
+126:["$","span","span-58",{"className":"hljs-keyword","children":"case"}]
+127:["$","span","span-59",{"className":"hljs-keyword","children":"case"}]
+128:["$","span","span-60",{"className":"hljs-keyword","children":"default"}]
+129:["$","span","span-61",{"className":"hljs-comment","children":"/* no projection for this event yet */"}]
+28:0
+e:"$undefined"
+b:"$undefined"
+27:"$undefined"
+20:"$undefined"

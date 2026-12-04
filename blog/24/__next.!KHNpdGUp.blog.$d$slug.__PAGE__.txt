@@ -1,0 +1,375 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/21i02482r63op.js"
+5:"/_next/static/chunks/1xjv_hsdxgle_.js"
+6:"/_next/static/chunks/0xfpfh7787vp-.js"
+7:"/_next/static/chunks/23o3v6kdslfze.js"
+8:"/_next/static/chunks/0n24ty0io7z79.js"
+9:I[339756,["$4","$5","$6","$7","$8"],"default"]
+a:I[837457,["$4","$5","$6","$7","$8"],"default"]
+11:"/_next/static/chunks/2q8t0x_14eas2.js"
+12:"/_next/static/chunks/1i49s6l8eb1jw.js"
+13:"/_next/static/chunks/23wteuzqxp7a5.js"
+14:"/_next/static/chunks/2rp-dz44deyq_.js"
+15:"/_next/static/chunks/3sx695bu6vi9u.js"
+16:"/_next/static/chunks/1nhiln4xofc65.js"
+17:"/_next/static/chunks/2h1sggmthy10o.js"
+18:"/_next/static/chunks/1yl13dedut3h_.js"
+19:"/_next/static/chunks/0s27n45j539e4.js"
+1a:I[522016,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],""]
+1b:I[505014,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"default"]
+21:"ViewportBoundary"
+22:I[897367,["$4","$5","$6","$7","$8"],"$21"]
+23:"MetadataBoundary"
+24:I[897367,["$4","$5","$6","$7","$8"],"$23"]
+25:"$Sreact.suspense"
+26:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","main",null,{"id":"main-content","className":"mx-auto max-w-3xl py-12 sm:py-16","children":[[["$","meta",null,{"property":"og:title","content":"Pasquale Favella | Angular  NgRx Component Store: A Comprehensive Guide"}],["$","meta",null,{"property":"og:description","content":"In the ever-evolving world of Angular development, efficient state management is crucial for building robust and scalable applications"}],["$","meta",null,{"property":"og:url","content":"https://pasquale-favella.github.io/"}],["$","meta",null,{"property":"og:type","content":"article"}],["$","meta",null,{"property":"og:image","content":"https://pasquale-favella.github.io/og-image.jpg"}],["$","meta",null,{"property":"og:locale","content":"en_US"}],["$","meta",null,{"property":"og:site_name","content":"Pasquale Favella blogfolio"}],[["$","meta","Angular",{"property":"article:tag","content":"Angular"}],["$","meta","Rxjs",{"property":"article:tag","content":"Rxjs"}]]],["$","$L1a",null,{"href":"/blog","children":[["$","$L1b",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"aria-hidden":"true"}]," All articles"],"data-slot":"button","data-variant":"link","data-size":"default","className":"group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 underline-offset-4 hover:underline h-8 gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 min-h-11 px-0 text-link hover:text-primary","ref":null}],["$","article",null,{"className":"mt-8","children":[["$","header",null,{"className":"pb-5 sm:pb-8","children":[["$","time",null,{"dateTime":"2024-10-12T23:34:12Z","className":"text-[0.69rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase","children":"12 October 2024"}],["$","h1",null,{"className":"mt-4 font-editorial text-[clamp(2.5rem,5.5vw,4.15rem)] leading-[1.02] tracking-[-0.055em] wrap-break-word","children":"Angular  NgRx Component Store: A Comprehensive Guide"}],["$","ul",null,{"aria-label":"Article tags","className":"mt-5 flex flex-wrap gap-2","children":[["$","li","Angular",{"children":["$","$L1a",null,{"href":{"pathname":"/blog","query":{"tag":"Angular"}},"children":"Angular","data-slot":"badge","data-variant":"outline","className":"group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3! border-border [a]:hover:bg-muted [a]:hover:text-muted-foreground h-auto min-h-8 text-sm text-link","ref":null}]}],["$","li","Rxjs",{"children":["$","$L1a",null,{"href":{"pathname":"/blog","query":{"tag":"Rxjs"}},"children":"Rxjs","data-slot":"badge","data-variant":"outline","className":"group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3! border-border [a]:hover:bg-muted [a]:hover:text-muted-foreground h-auto min-h-8 text-sm text-link","ref":null}]}]]}]]}],"$L1c"]}],"$L1d"]}],["$L1e"],"$L1f"]}],"p":"$@20","v":null,"s":"$c"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"24","s":[]},"h":65632,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+2:[["children",{"s":"blog","h":131136,"d":{"r":["$","$3","c",{"children":[null,["$","div",null,{"className":"px-(--site-gutter)","children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"}]]
+1:[["children",{"s":"(site)","h":131072,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, interactive-widget=resizes-content"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$25",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pasquale Favella | Angular  NgRx Component Store: A Comprehensive Guide"}],["$","meta","1",{"name":"description","content":"In the ever-evolving world of Angular development, efficient state management is crucial for building robust and scalable applications"}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","meta","3",{"name":"google-site-verification","content":"BF08ecEW9P2w_w4mwWTU2LxdORMDiIO3XUeZLW7UC4o"}],["$","link","4",{"rel":"icon","href":"/favicon.ico?favicon.19y9errgpdkrz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","5",{"rel":"icon","href":"/icon.png?icon.02c7hlp1z1h6_.png","sizes":"192x192","type":"image/png"}],["$","link","6",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1yf8-bfi5xai-.png","sizes":"180x180","type":"image/png"}],["$","$L26","7",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@27","v":null,"s":"$c"}},"a":"$@28","u":"$@29","b":"U_cyP0rhsgNek34fjlBWq"}
+2a:I[196357,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"CopyCodeButton"]
+7f:I[426625,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"BlogComments"]
+80:I[897367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+1c:["$","div",null,{"className":"typeset typeset-editorial mt-8","children":[["$","p","p-0",{"children":"In the ever-evolving world of Angular development, efficient state management is crucial for building robust and scalable applications. NgRx Component Store, a powerful library in the NgRx ecosystem, offers a streamlined approach to managing local state in Angular apps. This comprehensive guide will walk you through implementing NgRx Component Store in a real-world scenario: an e-commerce product catalog system."}],"\n",["$","h2","h2-0",{"id":"section-getting-started-with-ngrx-component-store","children":["Getting Started with NgRx Component Store",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-getting-started-with-ngrx-component-store","children":"#"}]]}],"\n",["$","p","p-1",{"children":"Before diving into our e-commerce example, let's set up NgRx Component Store in your Angular project:"}],"\n",["$","div","pre-0",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"bash"}],["$","$L2a",null,{"source":"ng add @ngrx/component-store"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-bash","children":"ng add @ngrx/component-store\n"}]}]]}],"\n",["$","p","p-2",{"children":"This command adds the necessary dependencies to your project, setting the stage for efficient state management."}],"\n",["$","h2","h2-1",{"id":"section-building-a-product-catalog-store","children":["Building a Product Catalog Store",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-building-a-product-catalog-store","children":"#"}]]}],"\n",["$","p","p-3",{"children":"Let's create a component store for our product catalog:"}],"\n",["$","div","pre-1",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L2a",null,{"source":"import { Injectable } from '@angular/core';\nimport { ComponentStore } from '@ngrx/component-store';\n\ninterface Product {\n  id: number;\n  name: string;\n  description: string;\n  price: number;\n  category: string;\n  inStock: boolean;\n}\n\ninterface ProductCatalogState {\n  products: Product[];\n  loading: boolean;\n  error: string | null;\n  selectedProductId: number | null;\n  searchTerm: string;\n  categoryFilter: string | null;\n}\n\n@Injectable()\nexport class ProductCatalogStore extends ComponentStore<ProductCatalogState> {\n  constructor() {\n    super({\n      products: [],\n      loading: false,\n      error: null,\n      selectedProductId: null,\n      searchTerm: '',\n      categoryFilter: null\n    });\n  }\n}"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-keyword","children":"import"}]," { ",["$","span","span-1",{"className":"hljs-title class_","children":"Injectable"}]," } ",["$","span","span-2",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-3",{"className":"hljs-string","children":"'@angular/core'"}],";\n","$L2b"," { ","$L2c"," } ","$L2d"," ","$L2e",";\n\n","$L2f"," ","$L30"," {\n  ","$L31",": ","$L32",";\n  ","$L33",": ","$L34",";\n  ","$L35",": ","$L36",";\n  ","$L37",": ","$L38",";\n  ","$L39",": ","$L3a",";\n  ","$L3b",": ","$L3c",";\n}\n\n","$L3d"," ","$L3e"," {\n  ","$L3f",": ","$L40","[];\n  ","$L41",": ","$L42",";\n  ","$L43",": ","$L44"," | ","$L45",";\n  ","$L46",": ","$L47"," | ","$L48",";\n  ","$L49",": ","$L4a",";\n  ","$L4b",": ","$L4c"," | ","$L4d",";\n}\n\n","$L4e","()\n","$L4f"," ","$L50"," ","$L51"," ","$L52"," ","$L53","<","$L54","> {\n  ","$L55","(","$L56",") {\n    ","$L57","({\n      ","$L58",": [],\n      ","$L59",": ","$L5a",",\n      ","$L5b",": ","$L5c",",\n      ","$L5d",": ","$L5e",",\n      ","$L5f",": ","$L60",",\n      ","$L61",": ","$L62","\n    });\n  }\n}\n"]}]}]]}],"\n","$L63","\n","$L64","\n","$L65","\n","$L66","\n","$L67","\n","$L68","\n","$L69","\n","$L6a","\n","$L6b","\n","$L6c","\n","$L6d","\n","$L6e","\n","$L6f","\n","$L70","\n","$L71","\n","$L72","\n","$L73","\n","$L74","\n","$L75","\n","$L76","\n","$L77","\n","$L78","\n","$L79","\n","$L7a","\n","$L7b","\n","$L7c","\n","$L7d","\n","$L7e"]}]
+1d:["$","$L7f","24",{"title":"Angular  NgRx Component Store: A Comprehensive Guide"}]
+1e:["$","script","script-0",{"src":"/_next/static/chunks/0s27n45j539e4.js","async":true}]
+1f:["$","$L80",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@81"}]}]
+29:true
+c:300
+2b:["$","span","span-4",{"className":"hljs-keyword","children":"import"}]
+2c:["$","span","span-5",{"className":"hljs-title class_","children":"ComponentStore"}]
+2d:["$","span","span-6",{"className":"hljs-keyword","children":"from"}]
+2e:["$","span","span-7",{"className":"hljs-string","children":"'@ngrx/component-store'"}]
+2f:["$","span","span-8",{"className":"hljs-keyword","children":"interface"}]
+30:["$","span","span-9",{"className":"hljs-title class_","children":"Product"}]
+31:["$","span","span-10",{"className":"hljs-attr","children":"id"}]
+32:["$","span","span-11",{"className":"hljs-built_in","children":"number"}]
+33:["$","span","span-12",{"className":"hljs-attr","children":"name"}]
+34:["$","span","span-13",{"className":"hljs-built_in","children":"string"}]
+35:["$","span","span-14",{"className":"hljs-attr","children":"description"}]
+36:["$","span","span-15",{"className":"hljs-built_in","children":"string"}]
+37:["$","span","span-16",{"className":"hljs-attr","children":"price"}]
+38:["$","span","span-17",{"className":"hljs-built_in","children":"number"}]
+39:["$","span","span-18",{"className":"hljs-attr","children":"category"}]
+3a:["$","span","span-19",{"className":"hljs-built_in","children":"string"}]
+3b:["$","span","span-20",{"className":"hljs-attr","children":"inStock"}]
+3c:["$","span","span-21",{"className":"hljs-built_in","children":"boolean"}]
+3d:["$","span","span-22",{"className":"hljs-keyword","children":"interface"}]
+3e:["$","span","span-23",{"className":"hljs-title class_","children":"ProductCatalogState"}]
+3f:["$","span","span-24",{"className":"hljs-attr","children":"products"}]
+40:["$","span","span-25",{"className":"hljs-title class_","children":"Product"}]
+41:["$","span","span-26",{"className":"hljs-attr","children":"loading"}]
+42:["$","span","span-27",{"className":"hljs-built_in","children":"boolean"}]
+43:["$","span","span-28",{"className":"hljs-attr","children":"error"}]
+44:["$","span","span-29",{"className":"hljs-built_in","children":"string"}]
+45:["$","span","span-30",{"className":"hljs-literal","children":"null"}]
+46:["$","span","span-31",{"className":"hljs-attr","children":"selectedProductId"}]
+47:["$","span","span-32",{"className":"hljs-built_in","children":"number"}]
+48:["$","span","span-33",{"className":"hljs-literal","children":"null"}]
+49:["$","span","span-34",{"className":"hljs-attr","children":"searchTerm"}]
+4a:["$","span","span-35",{"className":"hljs-built_in","children":"string"}]
+4b:["$","span","span-36",{"className":"hljs-attr","children":"categoryFilter"}]
+4c:["$","span","span-37",{"className":"hljs-built_in","children":"string"}]
+4d:["$","span","span-38",{"className":"hljs-literal","children":"null"}]
+4e:["$","span","span-39",{"className":"hljs-meta","children":"@Injectable"}]
+4f:["$","span","span-40",{"className":"hljs-keyword","children":"export"}]
+50:["$","span","span-41",{"className":"hljs-keyword","children":"class"}]
+51:["$","span","span-42",{"className":"hljs-title class_","children":"ProductCatalogStore"}]
+52:["$","span","span-43",{"className":"hljs-keyword","children":"extends"}]
+53:["$","span","span-44",{"className":"hljs-title class_ inherited__","children":"ComponentStore"}]
+54:["$","span","span-45",{"className":"hljs-title class_","children":"ProductCatalogState"}]
+55:["$","span","span-46",{"className":"hljs-title function_","children":"constructor"}]
+56:["$","span","span-47",{"className":"hljs-params"}]
+57:["$","span","span-48",{"className":"hljs-variable language_","children":"super"}]
+58:["$","span","span-49",{"className":"hljs-attr","children":"products"}]
+59:["$","span","span-50",{"className":"hljs-attr","children":"loading"}]
+5a:["$","span","span-51",{"className":"hljs-literal","children":"false"}]
+5b:["$","span","span-52",{"className":"hljs-attr","children":"error"}]
+5c:["$","span","span-53",{"className":"hljs-literal","children":"null"}]
+5d:["$","span","span-54",{"className":"hljs-attr","children":"selectedProductId"}]
+5e:["$","span","span-55",{"className":"hljs-literal","children":"null"}]
+5f:["$","span","span-56",{"className":"hljs-attr","children":"searchTerm"}]
+60:["$","span","span-57",{"className":"hljs-string","children":"''"}]
+61:["$","span","span-58",{"className":"hljs-attr","children":"categoryFilter"}]
+62:["$","span","span-59",{"className":"hljs-literal","children":"null"}]
+63:["$","p","p-4",{"children":"This structure forms the foundation of our product catalog state management."}]
+64:["$","h2","h2-2",{"id":"section-effective-state-management-techniques","children":["Effective State Management Techniques",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-effective-state-management-techniques","children":"#"}]]}]
+65:["$","p","p-5",{"children":"Efficient state management is key to a performant Angular application. Let's add selectors to our store:"}]
+66:["$","div","pre-2",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L2a",null,{"source":"import { Observable } from 'rxjs';\n\n@Injectable()\nexport class ProductCatalogStore extends ComponentStore<ProductCatalogState> {\n  // ... previous code\n\n  // Selectors\n  readonly products$: Observable<Product[]> = this.select(state => state.products);\n  readonly loading$: Observable<boolean> = this.select(state => state.loading);\n  readonly error$: Observable<string | null> = this.select(state => state.error);\n  readonly selectedProduct$: Observable<Product | undefined> = this.select(\n    state => state.products.find(product => product.id === state.selectedProductId)\n  );\n  readonly filteredProducts$: Observable<Product[]> = this.select(\n    this.products$,\n    state => state.searchTerm,\n    state => state.categoryFilter,\n    (products, searchTerm, categoryFilter) => {\n      return products\n        .filter(product => product.name.toLowerCase().includes(searchTerm.toLowerCase()))\n        .filter(product => !categoryFilter || product.category === categoryFilter);\n    }\n  );\n}"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-keyword","children":"import"}]," { ",["$","span","span-1",{"className":"hljs-title class_","children":"Observable"}]," } ",["$","span","span-2",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-3",{"className":"hljs-string","children":"'rxjs'"}],";\n\n",["$","span","span-4",{"className":"hljs-meta","children":"@Injectable"}],"()\n",["$","span","span-5",{"className":"hljs-keyword","children":"export"}]," ",["$","span","span-6",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-7",{"className":"hljs-title class_","children":"ProductCatalogStore"}]," ",["$","span","span-8",{"className":"hljs-keyword","children":"extends"}]," ",["$","span","span-9",{"className":"hljs-title class_ inherited__","children":"ComponentStore"}],"<",["$","span","span-10",{"className":"hljs-title class_","children":"ProductCatalogState"}],"> {\n  ",["$","span","span-11",{"className":"hljs-comment","children":"// ... previous code"}],"\n\n  ",["$","span","span-12",{"className":"hljs-comment","children":"// Selectors"}],"\n  ",["$","span","span-13",{"className":"hljs-keyword","children":"readonly"}]," ",["$","span","span-14",{"className":"hljs-attr","children":"products$"}],": ",["$","span","span-15",{"className":"hljs-title class_","children":"Observable"}],"<",["$","span","span-16",{"className":"hljs-title class_","children":"Product"}],"[]> = ",["$","span","span-17",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-18",{"className":"hljs-title function_","children":"select"}],"(",["$","span","span-19",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"state"}]," =>"]}]," state.",["$","span","span-20",{"className":"hljs-property","children":"products"}],");\n  ",["$","span","span-21",{"className":"hljs-keyword","children":"readonly"}]," ",["$","span","span-22",{"className":"hljs-attr","children":"loading$"}],": ",["$","span","span-23",{"className":"hljs-title class_","children":"Observable"}],"<",["$","span","span-24",{"className":"hljs-built_in","children":"boolean"}],"> = ",["$","span","span-25",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-26",{"className":"hljs-title function_","children":"select"}],"(",["$","span","span-27",{"className":"hljs-function","children":["$L82"," =>"]}]," state.","$L83",");\n  ","$L84"," ","$L85",": ","$L86","<","$L87"," | ","$L88","> = ","$L89",".","$L8a","(","$L8b"," state.","$L8c",");\n  ","$L8d"," ","$L8e",": ","$L8f","<","$L90"," | ","$L91","> = ","$L92",".","$L93","(\n    ","$L94"," state.","$L95",".","$L96","(","$L97"," product.","$L98"," === state.","$L99",")\n  );\n  ","$L9a"," ","$L9b",": ","$L9c","<","$L9d","[]> = ","$L9e",".","$L9f","(\n    ","$La0",".","$La1",",\n    ","$La2"," state.","$La3",",\n    ","$La4"," state.","$La5",",\n    ","$La6"," {\n      ","$La7"," products\n        .","$La8","(","$La9"," product.","$Laa",".","$Lab","().","$Lac","(searchTerm.","$Lad","()))\n        .","$Lae","(","$Laf"," !categoryFilter || product.","$Lb0"," === categoryFilter);\n    }\n  );\n}\n"]}]}]]}]
+67:["$","p","p-6",{"children":"These selectors provide a clean way to access and derive state in your components."}]
+68:["$","h2","h2-3",{"id":"section-implementing-crud-operations","children":["Implementing CRUD Operations",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-implementing-crud-operations","children":"#"}]]}]
+69:["$","p","p-7",{"children":"CRUD (Create, Read, Update, Delete) operations are essential for any e-commerce platform. Let's implement these using updaters:"}]
+6a:["$","div","pre-3",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L2a",null,{"source":"@Injectable()\nexport class ProductCatalogStore extends ComponentStore<ProductCatalogState> {\n  // ... previous code\n\n  // Updaters\n  readonly setProducts = this.updater((state, products: Product[]) => ({\n    ...state,\n    products\n  }));\n\n  readonly addProduct = this.updater((state, product: Product) => ({\n    ...state,\n    products: [...state.products, product]\n  }));\n\n  readonly updateProduct = this.updater((state, updatedProduct: Product) => ({\n    ...state,\n    products: state.products.map(product =>\n      product.id === updatedProduct.id ? updatedProduct : product\n    )\n  }));\n\n  readonly removeProduct = this.updater((state, productId: number) => ({\n    ...state,\n    products: state.products.filter(product => product.id !== productId)\n  }));\n}"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-meta","children":"@Injectable"}],"()\n",["$","span","span-1",{"className":"hljs-keyword","children":"export"}]," ",["$","span","span-2",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-3",{"className":"hljs-title class_","children":"ProductCatalogStore"}]," ",["$","span","span-4",{"className":"hljs-keyword","children":"extends"}]," ",["$","span","span-5",{"className":"hljs-title class_ inherited__","children":"ComponentStore"}],"<",["$","span","span-6",{"className":"hljs-title class_","children":"ProductCatalogState"}],"> {\n  ",["$","span","span-7",{"className":"hljs-comment","children":"// ... previous code"}],"\n\n  ",["$","span","span-8",{"className":"hljs-comment","children":"// Updaters"}],"\n  ",["$","span","span-9",{"className":"hljs-keyword","children":"readonly"}]," setProducts = ",["$","span","span-10",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-11",{"className":"hljs-title function_","children":"updater"}],"(",["$","span","span-12",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":["state, ",["$","span","span-0",{"className":"hljs-attr","children":"products"}],": ",["$","span","span-1",{"className":"hljs-title class_","children":"Product"}],"[]"]}],") =>"]}]," ({\n    ...state,\n    products\n  }));\n\n  ",["$","span","span-13",{"className":"hljs-keyword","children":"readonly"}]," addProduct = ",["$","span","span-14",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-15",{"className":"hljs-title function_","children":"updater"}],"(",["$","span","span-16",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":["state, ",["$","span","span-0",{"className":"hljs-attr","children":"product"}],": ",["$","span","span-1",{"className":"hljs-title class_","children":"Product"}]]}],") =>"]}]," ({\n    ...state,\n    ",["$","span","span-17",{"className":"hljs-attr","children":"products"}],": [...state.",["$","span","span-18",{"className":"hljs-property","children":"products"}],", product]\n  }));\n\n  ",["$","span","span-19",{"className":"hljs-keyword","children":"readonly"}]," updateProduct = ",["$","span","span-20",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-21",{"className":"hljs-title function_","children":"updater"}],"(",["$","span","span-22",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":["state, ",["$","span","span-0",{"className":"hljs-attr","children":"updatedProduct"}],": ","$Lb1"]}],") =>"]}]," ({\n    ...state,\n    ","$Lb2",": state.","$Lb3",".","$Lb4","(","$Lb5","\n      product.","$Lb6"," === updatedProduct.","$Lb7"," ? updatedProduct : product\n    )\n  }));\n\n  ","$Lb8"," removeProduct = ","$Lb9",".","$Lba","(","$Lbb"," ({\n    ...state,\n    ","$Lbc",": state.","$Lbd",".","$Lbe","(","$Lbf"," product.","$Lc0"," !== productId)\n  }));\n}\n"]}]}]]}]
+6b:["$","p","p-8",{"children":"These updaters provide a predictable way to modify the state of our product catalog."}]
+6c:["$","h2","h2-4",{"id":"section-optimizing-performance-with-selectors","children":["Optimizing Performance with Selectors",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-optimizing-performance-with-selectors","children":"#"}]]}]
+6d:["$","p","p-9",{"children":"Selectors play a crucial role in optimizing the performance of your Angular application. They help in deriving complex state and preventing unnecessary re-renders:"}]
+6e:["$","div","pre-4",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L2a",null,{"source":"import { map } from 'rxjs/operators';\n\n@Injectable()\nexport class ProductCatalogStore extends ComponentStore<ProductCatalogState> {\n  // ... previous code\n\n  readonly productsByCategory$ = this.select(\n    this.products$,\n    (products) => {\n      const categorizedProducts: { [key: string]: Product[] } = {};\n      products.forEach(product => {\n        if (!categorizedProducts[product.category]) {\n          categorizedProducts[product.category] = [];\n        }\n        categorizedProducts[product.category].push(product);\n      });\n      return categorizedProducts;\n    }\n  );\n\n  readonly totalValue$ = this.select(\n    this.products$,\n    (products) => products.reduce((total, product) => total + product.price, 0)\n  );\n}"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-keyword","children":"import"}]," { map } ",["$","span","span-1",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-2",{"className":"hljs-string","children":"'rxjs/operators'"}],";\n\n",["$","span","span-3",{"className":"hljs-meta","children":"@Injectable"}],"()\n",["$","span","span-4",{"className":"hljs-keyword","children":"export"}]," ",["$","span","span-5",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-6",{"className":"hljs-title class_","children":"ProductCatalogStore"}]," ",["$","span","span-7",{"className":"hljs-keyword","children":"extends"}]," ",["$","span","span-8",{"className":"hljs-title class_ inherited__","children":"ComponentStore"}],"<",["$","span","span-9",{"className":"hljs-title class_","children":"ProductCatalogState"}],"> {\n  ",["$","span","span-10",{"className":"hljs-comment","children":"// ... previous code"}],"\n\n  ",["$","span","span-11",{"className":"hljs-keyword","children":"readonly"}]," productsByCategory$ = ",["$","span","span-12",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-13",{"className":"hljs-title function_","children":"select"}],"(\n    ",["$","span","span-14",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-15",{"className":"hljs-property","children":"products$"}],",\n    ",["$","span","span-16",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"products"}],") =>"]}]," {\n      ",["$","span","span-17",{"className":"hljs-keyword","children":"const"}]," ",["$","span","span-18",{"className":"hljs-attr","children":"categorizedProducts"}],": { [",["$","span","span-19",{"className":"hljs-attr","children":"key"}],": ",["$","span","span-20",{"className":"hljs-built_in","children":"string"}],"]: ",["$","span","span-21",{"className":"hljs-title class_","children":"Product"}],"[] } = {};\n      products.",["$","span","span-22",{"className":"hljs-title function_","children":"forEach"}],"(",["$","span","span-23",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"product"}]," =>"]}]," {\n        ",["$","span","span-24",{"className":"hljs-keyword","children":"if"}]," (!categorizedProducts[product.",["$","span","span-25",{"className":"hljs-property","children":"category"}],"]) {\n          categorizedProducts[product.",["$","span","span-26",{"className":"hljs-property","children":"category"}],"] = [];\n        }\n        categorizedProducts[product.",["$","span","span-27",{"className":"hljs-property","children":"category"}],"].",["$","span","span-28",{"className":"hljs-title function_","children":"push"}],"(product);\n      });\n      ","$Lc1"," categorizedProducts;\n    }\n  );\n\n  ","$Lc2"," totalValue$ = ","$Lc3",".","$Lc4","(\n    ","$Lc5",".","$Lc6",",\n    ","$Lc7"," products.","$Lc8","(","$Lc9"," total + product.","$Lca",", ","$Lcb",")\n  );\n}\n"]}]}]]}]
+6f:["$","p","p-10",{"children":"These advanced selectors demonstrate how to derive complex state efficiently."}]
+70:["$","h2","h2-5",{"id":"section-handling-asynchronous-operations","children":["Handling Asynchronous Operations",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-handling-asynchronous-operations","children":"#"}]]}]
+71:["$","p","p-11",{"children":"In real-world applications, asynchronous operations like API calls are common. Let's implement effects to handle these:"}]
+cc:T48f,import { Injectable } from '@angular/core';
+import { ComponentStore } from '@ngrx/component-store';
+import { HttpClient } from '@angular/common/http';
+import { Observable, catchError, switchMap, tap } from 'rxjs';
+
+@Injectable()
+export class ProductCatalogStore extends ComponentStore<ProductCatalogState> {
+  constructor(private http: HttpClient) {
+    super({
+      products: [],
+      loading: false,
+      error: null,
+      selectedProductId: null,
+      searchTerm: '',
+      categoryFilter: null
+    });
+  }
+
+  // ... previous code
+
+  // Effects
+  readonly loadProducts = this.effect((trigger$: Observable<void>) => {
+    return trigger$.pipe(
+      tap(() => this.setLoading(true)),
+      switchMap(() => this.http.get<Product[]>('https://api.example.com/products').pipe(
+        tap({
+          next: (products) => {
+            this.setProducts(products);
+            this.setLoading(false);
+          },
+          error: (error) => {
+            this.setError('Failed to load products. Please try again later.');
+            this.setLoading(false);
+          }
+        }),
+        catchError(() => []) // Return empty array on error
+      ))
+    );
+  });
+}72:["$","div","pre-5",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L2a",null,{"source":"$cc"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-keyword","children":"import"}]," { ",["$","span","span-1",{"className":"hljs-title class_","children":"Injectable"}]," } ",["$","span","span-2",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-3",{"className":"hljs-string","children":"'@angular/core'"}],";\n",["$","span","span-4",{"className":"hljs-keyword","children":"import"}]," { ",["$","span","span-5",{"className":"hljs-title class_","children":"ComponentStore"}]," } ",["$","span","span-6",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-7",{"className":"hljs-string","children":"'@ngrx/component-store'"}],";\n",["$","span","span-8",{"className":"hljs-keyword","children":"import"}]," { ",["$","span","span-9",{"className":"hljs-title class_","children":"HttpClient"}]," } ",["$","span","span-10",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-11",{"className":"hljs-string","children":"'@angular/common/http'"}],";\n",["$","span","span-12",{"className":"hljs-keyword","children":"import"}]," { ",["$","span","span-13",{"className":"hljs-title class_","children":"Observable"}],", catchError, switchMap, tap } ",["$","span","span-14",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-15",{"className":"hljs-string","children":"'rxjs'"}],";\n\n",["$","span","span-16",{"className":"hljs-meta","children":"@Injectable"}],"()\n",["$","span","span-17",{"className":"hljs-keyword","children":"export"}]," ",["$","span","span-18",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-19",{"className":"hljs-title class_","children":"ProductCatalogStore"}]," ",["$","span","span-20",{"className":"hljs-keyword","children":"extends"}]," ",["$","span","span-21",{"className":"hljs-title class_ inherited__","children":"ComponentStore"}],"<",["$","span","span-22",{"className":"hljs-title class_","children":"ProductCatalogState"}],"> {\n  ",["$","span","span-23",{"className":"hljs-title function_","children":"constructor"}],"(",["$","span","span-24",{"className":"hljs-params","children":[["$","span","span-0",{"className":"hljs-keyword","children":"private"}]," ","$Lcd",": ","$Lce"]}],") {\n    ","$Lcf","({\n      ","$Ld0",": [],\n      ","$Ld1",": ","$Ld2",",\n      ","$Ld3",": ","$Ld4",",\n      ","$Ld5",": ","$Ld6",",\n      ","$Ld7",": ","$Ld8",",\n      ","$Ld9",": ","$Lda","\n    });\n  }\n\n  ","$Ldb","\n\n  ","$Ldc","\n  ","$Ldd"," loadProducts = ","$Lde",".","$Ldf","(","$Le0"," {\n    ","$Le1"," trigger$.","$Le2","(\n      ","$Le3","(","$Le4"," ","$Le5",".","$Le6","(","$Le7",")),\n      ","$Le8","(","$Le9"," ","$Lea",".","$Leb",".","$Lec","<","$Led","[]>(","$Lee",").","$Lef","(\n        ","$Lf0","({\n          ","$Lf1",": ","$Lf2"," {\n            ","$Lf3",".","$Lf4","(products);\n            ","$Lf5",".","$Lf6","(","$Lf7",");\n          },\n          ","$Lf8",": ","$Lf9"," {\n            ","$Lfa",".","$Lfb","(","$Lfc",");\n            ","$Lfd",".","$Lfe","(","$Lff",");\n          }\n        }),\n        ","$L100","(","$L101"," []) ","$L102","\n      ))\n    );\n  });\n}\n"]}]}]]}]
+73:["$","p","p-12",{"children":"This effect demonstrates how to handle API calls and manage loading states effectively."}]
+74:["$","h2","h2-6",{"id":"section-advanced-features-search-and-filtering","children":["Advanced Features: Search and Filtering",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-advanced-features-search-and-filtering","children":"#"}]]}]
+75:["$","p","p-13",{"children":"Implementing search and filtering enhances user experience in an e-commerce application:"}]
+103:T47d,@Injectable()
+export class ProductCatalogStore extends ComponentStore<ProductCatalogState> {
+  // ... previous code
+
+  readonly search = this.effect((searchTerm$: Observable<string>) => {
+    return searchTerm$.pipe(
+      tap((searchTerm) => this.setSearchTerm(searchTerm)),
+      switchMap((searchTerm) =>
+        this.http.get<Product[]>(`https://api.example.com/products?search=${searchTerm}`).pipe(
+          tap({
+            next: (products) => this.setProducts(products),
+            error: (error) => this.setError('Failed to search products. Please try again.')
+          })
+        )
+      )
+    );
+  });
+
+  readonly filterByCategory = this.effect((category$: Observable<string | null>) => {
+    return category$.pipe(
+      tap((category) => this.setCategoryFilter(category)),
+      switchMap((category) =>
+        this.http.get<Product[]>(`https://api.example.com/products${category ? `?category=${category}` : ''}`).pipe(
+          tap({
+            next: (products) => this.setProducts(products),
+            error: (error) => this.setError('Failed to filter products. Please try again.')
+          })
+        )
+      )
+    );
+  });
+}76:["$","div","pre-6",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L2a",null,{"source":"$103"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-meta","children":"@Injectable"}],"()\n",["$","span","span-1",{"className":"hljs-keyword","children":"export"}]," ",["$","span","span-2",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-3",{"className":"hljs-title class_","children":"ProductCatalogStore"}]," ",["$","span","span-4",{"className":"hljs-keyword","children":"extends"}]," ",["$","span","span-5",{"className":"hljs-title class_ inherited__","children":"ComponentStore"}],"<",["$","span","span-6",{"className":"hljs-title class_","children":"ProductCatalogState"}],"> {\n  ",["$","span","span-7",{"className":"hljs-comment","children":"// ... previous code"}],"\n\n  ",["$","span","span-8",{"className":"hljs-keyword","children":"readonly"}]," search = ",["$","span","span-9",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-10",{"className":"hljs-title function_","children":"effect"}],"(",["$","span","span-11",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":[["$","span","span-0",{"className":"hljs-attr","children":"searchTerm$"}],": ",["$","span","span-1",{"className":"hljs-title class_","children":"Observable"}],"<",["$","span","span-2",{"className":"hljs-built_in","children":"string"}],">"]}],") =>"]}]," {\n    ",["$","span","span-12",{"className":"hljs-keyword","children":"return"}]," searchTerm$.",["$","span","span-13",{"className":"hljs-title function_","children":"pipe"}],"(\n      ",["$","span","span-14",{"className":"hljs-title function_","children":"tap"}],"(",["$","span","span-15",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"searchTerm"}],") =>"]}]," ",["$","span","span-16",{"className":"hljs-variable language_","children":"this"}],".",["$","span","span-17",{"className":"hljs-title function_","children":"setSearchTerm"}],"(searchTerm)),\n      ",["$","span","span-18",{"className":"hljs-title function_","children":"switchMap"}],"(",["$","span","span-19",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"searchTerm"}],") =>"]}],"\n        ","$L104",".","$L105",".","$L106","<","$L107","[]>(","$L108",").","$L109","(\n          ","$L10a","({\n            ","$L10b",": ","$L10c"," ","$L10d",".","$L10e","(products),\n            ","$L10f",": ","$L110"," ","$L111",".","$L112","(","$L113",")\n          })\n        )\n      )\n    );\n  });\n\n  ","$L114"," filterByCategory = ","$L115",".","$L116","(","$L117"," {\n    ","$L118"," category$.","$L119","(\n      ","$L11a","(","$L11b"," ","$L11c",".","$L11d","(category)),\n      ","$L11e","(","$L11f","\n        ","$L120",".","$L121",".","$L122","<","$L123","[]>(","$L124",").","$L125","(\n          ","$L126","({\n            ","$L127",": ","$L128"," ","$L129",".","$L12a","(products),\n            ","$L12b",": ","$L12c"," ","$L12d",".","$L12e","(","$L12f",")\n          })\n        )\n      )\n    );\n  });\n}\n"]}]}]]}]
+77:["$","p","p-14",{"children":"These effects demonstrate how to implement search and filtering functionality using NgRx Component Store."}]
+78:["$","h2","h2-7",{"id":"section-best-practices-for-ngrx-component-store","children":["Best Practices for NgRx Component Store",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-best-practices-for-ngrx-component-store","children":"#"}]]}]
+79:["$","p","p-15",{"children":"To get the most out of NgRx Component Store, follow these best practices:"}]
+7a:["$","ol","ol-0",{"children":["\n",["$","li","li-0",{"children":[["$","strong","strong-0",{"children":"Minimize State"}],": Keep your state as lean as possible. Derive complex state using selectors."]}],"\n",["$","li","li-1",{"children":[["$","strong","strong-0",{"children":"Use Updaters for Synchronous Operations"}],": Prefer updaters for simple, synchronous state changes."]}],"\n",["$","li","li-2",{"children":[["$","strong","strong-0",{"children":"Leverage Effects for Asynchronous Operations"}],": Use effects to handle side effects and asynchronous operations like API calls."]}],"\n",["$","li","li-3",{"children":[["$","strong","strong-0",{"children":"Optimize Selectors"}],": Use the ",["$","code","code-0",{"children":"distinctUntilChanged"}]," operator on your selectors to prevent unnecessary re-renders."]}],"\n",["$","li","li-4",{"children":[["$","strong","strong-0",{"children":"Handle Errors Gracefully"}],": Always include error handling in your effects and provide meaningful error messages to users."]}],"\n",["$","li","li-5",{"children":[["$","strong","strong-0",{"children":"Test Your Store"}],": Write unit tests for your selectors, updaters, and effects to ensure they work as expected."]}],"\n"]}]
+7b:["$","h2","h2-8",{"id":"section-conclusion","children":["Conclusion",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-conclusion","children":"#"}]]}]
+7c:["$","p","p-16",{"children":"NgRx Component Store offers a powerful and flexible approach to state management in Angular applications. By following the techniques and best practices outlined in this guide, you can build efficient, scalable, and maintainable e-commerce applications. Remember to keep your state focused, leverage RxJS operators for complex operations, and always prioritize performance and user experience."}]
+7d:["$","p","p-17",{"children":"As you continue to explore NgRx Component Store, you'll discover even more ways to optimize your Angular applications."}]
+7e:["$","p","p-18",{"children":"Happy coding"}]
+81:null
+c:C
+82:["$","span","span-0",{"className":"hljs-params","children":"state"}]
+83:["$","span","span-28",{"className":"hljs-property","children":"loading"}]
+84:["$","span","span-29",{"className":"hljs-keyword","children":"readonly"}]
+85:["$","span","span-30",{"className":"hljs-attr","children":"error$"}]
+86:["$","span","span-31",{"className":"hljs-title class_","children":"Observable"}]
+87:["$","span","span-32",{"className":"hljs-built_in","children":"string"}]
+88:["$","span","span-33",{"className":"hljs-literal","children":"null"}]
+89:["$","span","span-34",{"className":"hljs-variable language_","children":"this"}]
+8a:["$","span","span-35",{"className":"hljs-title function_","children":"select"}]
+8b:["$","span","span-36",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"state"}]," =>"]}]
+8c:["$","span","span-37",{"className":"hljs-property","children":"error"}]
+8d:["$","span","span-38",{"className":"hljs-keyword","children":"readonly"}]
+8e:["$","span","span-39",{"className":"hljs-attr","children":"selectedProduct$"}]
+8f:["$","span","span-40",{"className":"hljs-title class_","children":"Observable"}]
+90:["$","span","span-41",{"className":"hljs-title class_","children":"Product"}]
+91:["$","span","span-42",{"className":"hljs-literal","children":"undefined"}]
+92:["$","span","span-43",{"className":"hljs-variable language_","children":"this"}]
+93:["$","span","span-44",{"className":"hljs-title function_","children":"select"}]
+94:["$","span","span-45",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"state"}]," =>"]}]
+95:["$","span","span-46",{"className":"hljs-property","children":"products"}]
+96:["$","span","span-47",{"className":"hljs-title function_","children":"find"}]
+97:["$","span","span-48",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"product"}]," =>"]}]
+98:["$","span","span-49",{"className":"hljs-property","children":"id"}]
+99:["$","span","span-50",{"className":"hljs-property","children":"selectedProductId"}]
+9a:["$","span","span-51",{"className":"hljs-keyword","children":"readonly"}]
+9b:["$","span","span-52",{"className":"hljs-attr","children":"filteredProducts$"}]
+9c:["$","span","span-53",{"className":"hljs-title class_","children":"Observable"}]
+9d:["$","span","span-54",{"className":"hljs-title class_","children":"Product"}]
+9e:["$","span","span-55",{"className":"hljs-variable language_","children":"this"}]
+9f:["$","span","span-56",{"className":"hljs-title function_","children":"select"}]
+a0:["$","span","span-57",{"className":"hljs-variable language_","children":"this"}]
+a1:["$","span","span-58",{"className":"hljs-property","children":"products$"}]
+a2:["$","span","span-59",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"state"}]," =>"]}]
+a3:["$","span","span-60",{"className":"hljs-property","children":"searchTerm"}]
+a4:["$","span","span-61",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"state"}]," =>"]}]
+a5:["$","span","span-62",{"className":"hljs-property","children":"categoryFilter"}]
+a6:["$","span","span-63",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"products, searchTerm, categoryFilter"}],") =>"]}]
+a7:["$","span","span-64",{"className":"hljs-keyword","children":"return"}]
+a8:["$","span","span-65",{"className":"hljs-title function_","children":"filter"}]
+a9:["$","span","span-66",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"product"}]," =>"]}]
+aa:["$","span","span-67",{"className":"hljs-property","children":"name"}]
+ab:["$","span","span-68",{"className":"hljs-title function_","children":"toLowerCase"}]
+ac:["$","span","span-69",{"className":"hljs-title function_","children":"includes"}]
+ad:["$","span","span-70",{"className":"hljs-title function_","children":"toLowerCase"}]
+ae:["$","span","span-71",{"className":"hljs-title function_","children":"filter"}]
+af:["$","span","span-72",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"product"}]," =>"]}]
+b0:["$","span","span-73",{"className":"hljs-property","children":"category"}]
+b1:["$","span","span-1",{"className":"hljs-title class_","children":"Product"}]
+b2:["$","span","span-23",{"className":"hljs-attr","children":"products"}]
+b3:["$","span","span-24",{"className":"hljs-property","children":"products"}]
+b4:["$","span","span-25",{"className":"hljs-title function_","children":"map"}]
+b5:["$","span","span-26",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"product"}]," =>"]}]
+b6:["$","span","span-27",{"className":"hljs-property","children":"id"}]
+b7:["$","span","span-28",{"className":"hljs-property","children":"id"}]
+b8:["$","span","span-29",{"className":"hljs-keyword","children":"readonly"}]
+b9:["$","span","span-30",{"className":"hljs-variable language_","children":"this"}]
+ba:["$","span","span-31",{"className":"hljs-title function_","children":"updater"}]
+bb:["$","span","span-32",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":["state, ",["$","span","span-0",{"className":"hljs-attr","children":"productId"}],": ",["$","span","span-1",{"className":"hljs-built_in","children":"number"}]]}],") =>"]}]
+bc:["$","span","span-33",{"className":"hljs-attr","children":"products"}]
+bd:["$","span","span-34",{"className":"hljs-property","children":"products"}]
+be:["$","span","span-35",{"className":"hljs-title function_","children":"filter"}]
+bf:["$","span","span-36",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"product"}]," =>"]}]
+c0:["$","span","span-37",{"className":"hljs-property","children":"id"}]
+c1:["$","span","span-29",{"className":"hljs-keyword","children":"return"}]
+c2:["$","span","span-30",{"className":"hljs-keyword","children":"readonly"}]
+c3:["$","span","span-31",{"className":"hljs-variable language_","children":"this"}]
+c4:["$","span","span-32",{"className":"hljs-title function_","children":"select"}]
+c5:["$","span","span-33",{"className":"hljs-variable language_","children":"this"}]
+c6:["$","span","span-34",{"className":"hljs-property","children":"products$"}]
+c7:["$","span","span-35",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"products"}],") =>"]}]
+c8:["$","span","span-36",{"className":"hljs-title function_","children":"reduce"}]
+c9:["$","span","span-37",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"total, product"}],") =>"]}]
+ca:["$","span","span-38",{"className":"hljs-property","children":"price"}]
+cb:["$","span","span-39",{"className":"hljs-number","children":"0"}]
+cd:["$","span","span-1",{"className":"hljs-attr","children":"http"}]
+ce:["$","span","span-2",{"className":"hljs-title class_","children":"HttpClient"}]
+cf:["$","span","span-25",{"className":"hljs-variable language_","children":"super"}]
+d0:["$","span","span-26",{"className":"hljs-attr","children":"products"}]
+d1:["$","span","span-27",{"className":"hljs-attr","children":"loading"}]
+d2:["$","span","span-28",{"className":"hljs-literal","children":"false"}]
+d3:["$","span","span-29",{"className":"hljs-attr","children":"error"}]
+d4:["$","span","span-30",{"className":"hljs-literal","children":"null"}]
+d5:["$","span","span-31",{"className":"hljs-attr","children":"selectedProductId"}]
+d6:["$","span","span-32",{"className":"hljs-literal","children":"null"}]
+d7:["$","span","span-33",{"className":"hljs-attr","children":"searchTerm"}]
+d8:["$","span","span-34",{"className":"hljs-string","children":"''"}]
+d9:["$","span","span-35",{"className":"hljs-attr","children":"categoryFilter"}]
+da:["$","span","span-36",{"className":"hljs-literal","children":"null"}]
+db:["$","span","span-37",{"className":"hljs-comment","children":"// ... previous code"}]
+dc:["$","span","span-38",{"className":"hljs-comment","children":"// Effects"}]
+dd:["$","span","span-39",{"className":"hljs-keyword","children":"readonly"}]
+de:["$","span","span-40",{"className":"hljs-variable language_","children":"this"}]
+df:["$","span","span-41",{"className":"hljs-title function_","children":"effect"}]
+e0:["$","span","span-42",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":[["$","span","span-0",{"className":"hljs-attr","children":"trigger$"}],": ",["$","span","span-1",{"className":"hljs-title class_","children":"Observable"}],"<",["$","span","span-2",{"className":"hljs-built_in","children":"void"}],">"]}],") =>"]}]
+e1:["$","span","span-43",{"className":"hljs-keyword","children":"return"}]
+e2:["$","span","span-44",{"className":"hljs-title function_","children":"pipe"}]
+e3:["$","span","span-45",{"className":"hljs-title function_","children":"tap"}]
+e4:["$","span","span-46",{"className":"hljs-function","children":"() =>"}]
+e5:["$","span","span-47",{"className":"hljs-variable language_","children":"this"}]
+e6:["$","span","span-48",{"className":"hljs-title function_","children":"setLoading"}]
+e7:["$","span","span-49",{"className":"hljs-literal","children":"true"}]
+e8:["$","span","span-50",{"className":"hljs-title function_","children":"switchMap"}]
+e9:["$","span","span-51",{"className":"hljs-function","children":"() =>"}]
+ea:["$","span","span-52",{"className":"hljs-variable language_","children":"this"}]
+eb:["$","span","span-53",{"className":"hljs-property","children":"http"}]
+ec:["$","span","span-54",{"className":"hljs-property","children":"get"}]
+ed:["$","span","span-55",{"className":"hljs-title class_","children":"Product"}]
+ee:["$","span","span-56",{"className":"hljs-string","children":"'https://api.example.com/products'"}]
+ef:["$","span","span-57",{"className":"hljs-title function_","children":"pipe"}]
+f0:["$","span","span-58",{"className":"hljs-title function_","children":"tap"}]
+f1:["$","span","span-59",{"className":"hljs-attr","children":"next"}]
+f2:["$","span","span-60",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"products"}],") =>"]}]
+f3:["$","span","span-61",{"className":"hljs-variable language_","children":"this"}]
+f4:["$","span","span-62",{"className":"hljs-title function_","children":"setProducts"}]
+f5:["$","span","span-63",{"className":"hljs-variable language_","children":"this"}]
+f6:["$","span","span-64",{"className":"hljs-title function_","children":"setLoading"}]
+f7:["$","span","span-65",{"className":"hljs-literal","children":"false"}]
+f8:["$","span","span-66",{"className":"hljs-attr","children":"error"}]
+f9:["$","span","span-67",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"error"}],") =>"]}]
+fa:["$","span","span-68",{"className":"hljs-variable language_","children":"this"}]
+fb:["$","span","span-69",{"className":"hljs-title function_","children":"setError"}]
+fc:["$","span","span-70",{"className":"hljs-string","children":"'Failed to load products. Please try again later.'"}]
+fd:["$","span","span-71",{"className":"hljs-variable language_","children":"this"}]
+fe:["$","span","span-72",{"className":"hljs-title function_","children":"setLoading"}]
+ff:["$","span","span-73",{"className":"hljs-literal","children":"false"}]
+100:["$","span","span-74",{"className":"hljs-title function_","children":"catchError"}]
+101:["$","span","span-75",{"className":"hljs-function","children":"() =>"}]
+102:["$","span","span-76",{"className":"hljs-comment","children":"// Return empty array on error"}]
+104:["$","span","span-20",{"className":"hljs-variable language_","children":"this"}]
+105:["$","span","span-21",{"className":"hljs-property","children":"http"}]
+106:["$","span","span-22",{"className":"hljs-property","children":"get"}]
+107:["$","span","span-23",{"className":"hljs-title class_","children":"Product"}]
+108:["$","span","span-24",{"className":"hljs-string","children":["`https://api.example.com/products?search=",["$","span","span-0",{"className":"hljs-subst","children":"$${searchTerm}"}],"`"]}]
+109:["$","span","span-25",{"className":"hljs-title function_","children":"pipe"}]
+10a:["$","span","span-26",{"className":"hljs-title function_","children":"tap"}]
+10b:["$","span","span-27",{"className":"hljs-attr","children":"next"}]
+10c:["$","span","span-28",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"products"}],") =>"]}]
+10d:["$","span","span-29",{"className":"hljs-variable language_","children":"this"}]
+10e:["$","span","span-30",{"className":"hljs-title function_","children":"setProducts"}]
+10f:["$","span","span-31",{"className":"hljs-attr","children":"error"}]
+110:["$","span","span-32",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"error"}],") =>"]}]
+111:["$","span","span-33",{"className":"hljs-variable language_","children":"this"}]
+112:["$","span","span-34",{"className":"hljs-title function_","children":"setError"}]
+113:["$","span","span-35",{"className":"hljs-string","children":"'Failed to search products. Please try again.'"}]
+114:["$","span","span-36",{"className":"hljs-keyword","children":"readonly"}]
+115:["$","span","span-37",{"className":"hljs-variable language_","children":"this"}]
+116:["$","span","span-38",{"className":"hljs-title function_","children":"effect"}]
+117:["$","span","span-39",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":[["$","span","span-0",{"className":"hljs-attr","children":"category$"}],": ",["$","span","span-1",{"className":"hljs-title class_","children":"Observable"}],"<",["$","span","span-2",{"className":"hljs-built_in","children":"string"}]," | ",["$","span","span-3",{"className":"hljs-literal","children":"null"}],">"]}],") =>"]}]
+118:["$","span","span-40",{"className":"hljs-keyword","children":"return"}]
+119:["$","span","span-41",{"className":"hljs-title function_","children":"pipe"}]
+11a:["$","span","span-42",{"className":"hljs-title function_","children":"tap"}]
+11b:["$","span","span-43",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"category"}],") =>"]}]
+11c:["$","span","span-44",{"className":"hljs-variable language_","children":"this"}]
+11d:["$","span","span-45",{"className":"hljs-title function_","children":"setCategoryFilter"}]
+11e:["$","span","span-46",{"className":"hljs-title function_","children":"switchMap"}]
+11f:["$","span","span-47",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"category"}],") =>"]}]
+120:["$","span","span-48",{"className":"hljs-variable language_","children":"this"}]
+121:["$","span","span-49",{"className":"hljs-property","children":"http"}]
+122:["$","span","span-50",{"className":"hljs-property","children":"get"}]
+123:["$","span","span-51",{"className":"hljs-title class_","children":"Product"}]
+124:["$","span","span-52",{"className":"hljs-string","children":["`https://api.example.com/products",["$","span","span-0",{"className":"hljs-subst","children":["$${category ? ",["$","span","span-0",{"className":"hljs-string","children":["`?category=",["$","span","span-0",{"className":"hljs-subst","children":"$${category}"}],"`"]}]," : ",["$","span","span-1",{"className":"hljs-string","children":"''"}],"}"]}],"`"]}]
+125:["$","span","span-53",{"className":"hljs-title function_","children":"pipe"}]
+126:["$","span","span-54",{"className":"hljs-title function_","children":"tap"}]
+127:["$","span","span-55",{"className":"hljs-attr","children":"next"}]
+128:["$","span","span-56",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"products"}],") =>"]}]
+129:["$","span","span-57",{"className":"hljs-variable language_","children":"this"}]
+12a:["$","span","span-58",{"className":"hljs-title function_","children":"setProducts"}]
+12b:["$","span","span-59",{"className":"hljs-attr","children":"error"}]
+12c:["$","span","span-60",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"error"}],") =>"]}]
+12d:["$","span","span-61",{"className":"hljs-variable language_","children":"this"}]
+12e:["$","span","span-62",{"className":"hljs-title function_","children":"setError"}]
+12f:["$","span","span-63",{"className":"hljs-string","children":"'Failed to filter products. Please try again.'"}]
+28:0
+e:"$undefined"
+b:"$undefined"
+27:"$undefined"
+20:"$undefined"

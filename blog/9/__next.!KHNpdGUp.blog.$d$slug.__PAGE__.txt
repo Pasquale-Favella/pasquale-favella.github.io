@@ -1,0 +1,218 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/21i02482r63op.js"
+5:"/_next/static/chunks/1xjv_hsdxgle_.js"
+6:"/_next/static/chunks/0xfpfh7787vp-.js"
+7:"/_next/static/chunks/23o3v6kdslfze.js"
+8:"/_next/static/chunks/0n24ty0io7z79.js"
+9:I[339756,["$4","$5","$6","$7","$8"],"default"]
+a:I[837457,["$4","$5","$6","$7","$8"],"default"]
+11:"/_next/static/chunks/2q8t0x_14eas2.js"
+12:"/_next/static/chunks/1i49s6l8eb1jw.js"
+13:"/_next/static/chunks/23wteuzqxp7a5.js"
+14:"/_next/static/chunks/2rp-dz44deyq_.js"
+15:"/_next/static/chunks/3sx695bu6vi9u.js"
+16:"/_next/static/chunks/1nhiln4xofc65.js"
+17:"/_next/static/chunks/2h1sggmthy10o.js"
+18:"/_next/static/chunks/1yl13dedut3h_.js"
+19:"/_next/static/chunks/0s27n45j539e4.js"
+1a:I[522016,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],""]
+1b:I[505014,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"default"]
+21:"ViewportBoundary"
+22:I[897367,["$4","$5","$6","$7","$8"],"$21"]
+23:"MetadataBoundary"
+24:I[897367,["$4","$5","$6","$7","$8"],"$23"]
+25:"$Sreact.suspense"
+26:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","main",null,{"id":"main-content","className":"mx-auto max-w-3xl py-12 sm:py-16","children":[[["$","meta",null,{"property":"og:title","content":"Pasquale Favella | Spring Mongo JPA - the basics"}],["$","meta",null,{"property":"og:description","content":"Mongo JPA, or the Java Persistence API, is a powerful tool that allows developers to interact with MongoDB databases using the standard JPA interface"}],["$","meta",null,{"property":"og:url","content":"https://pasquale-favella.github.io/"}],["$","meta",null,{"property":"og:type","content":"article"}],["$","meta",null,{"property":"og:image","content":"https://pasquale-favella.github.io/og-image.jpg"}],["$","meta",null,{"property":"og:locale","content":"en_US"}],["$","meta",null,{"property":"og:site_name","content":"Pasquale Favella blogfolio"}],[["$","meta","Java",{"property":"article:tag","content":"Java"}],["$","meta","Spring Boot",{"property":"article:tag","content":"Spring Boot"}]]],["$","$L1a",null,{"href":"/blog","children":[["$","$L1b",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"aria-hidden":"true"}]," All articles"],"data-slot":"button","data-variant":"link","data-size":"default","className":"group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 underline-offset-4 hover:underline h-8 gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 min-h-11 px-0 text-link hover:text-primary","ref":null}],["$","article",null,{"className":"mt-8","children":[["$","header",null,{"className":"pb-5 sm:pb-8","children":[["$","time",null,{"dateTime":"2023-02-20T14:33:56Z","className":"text-[0.69rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase","children":"20 February 2023"}],["$","h1",null,{"className":"mt-4 font-editorial text-[clamp(2.5rem,5.5vw,4.15rem)] leading-[1.02] tracking-[-0.055em] wrap-break-word","children":"Spring Mongo JPA - the basics"}],["$","ul",null,{"aria-label":"Article tags","className":"mt-5 flex flex-wrap gap-2","children":[["$","li","Java",{"children":["$","$L1a",null,{"href":{"pathname":"/blog","query":{"tag":"Java"}},"children":"Java","data-slot":"badge","data-variant":"outline","className":"group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3! border-border [a]:hover:bg-muted [a]:hover:text-muted-foreground h-auto min-h-8 text-sm text-link","ref":null}]}],["$","li","Spring Boot",{"children":["$","$L1a",null,{"href":{"pathname":"/blog","query":{"tag":"Spring Boot"}},"children":"Spring Boot","data-slot":"badge","data-variant":"outline","className":"group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3! border-border [a]:hover:bg-muted [a]:hover:text-muted-foreground h-auto min-h-8 text-sm text-link","ref":null}]}]]}]]}],"$L1c"]}],"$L1d"]}],["$L1e"],"$L1f"]}],"p":"$@20","v":null,"s":"$c"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"9","s":[]},"h":65632,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+2:[["children",{"s":"blog","h":131136,"d":{"r":["$","$3","c",{"children":[null,["$","div",null,{"className":"px-(--site-gutter)","children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"}]]
+1:[["children",{"s":"(site)","h":131072,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, interactive-widget=resizes-content"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$25",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pasquale Favella | Spring Mongo JPA - the basics"}],["$","meta","1",{"name":"description","content":"Mongo JPA, or the Java Persistence API, is a powerful tool that allows developers to interact with MongoDB databases using the standard JPA interface"}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","meta","3",{"name":"google-site-verification","content":"BF08ecEW9P2w_w4mwWTU2LxdORMDiIO3XUeZLW7UC4o"}],["$","link","4",{"rel":"icon","href":"/favicon.ico?favicon.19y9errgpdkrz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","5",{"rel":"icon","href":"/icon.png?icon.02c7hlp1z1h6_.png","sizes":"192x192","type":"image/png"}],["$","link","6",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1yf8-bfi5xai-.png","sizes":"180x180","type":"image/png"}],["$","$L26","7",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@27","v":null,"s":"$c"}},"a":"$@28","u":"$@29","b":"U_cyP0rhsgNek34fjlBWq"}
+2a:I[196357,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"CopyCodeButton"]
+32:I[426625,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"BlogComments"]
+33:I[897367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+2b:T823,@Entity
+public class User {
+    
+    @Id
+    private String id;
+    
+    @Column(name = "username")
+    private String username;
+    
+    @Column(name = "password")
+    private String password;
+    
+    @Embedded
+    private Address address;
+    
+    // Getters and setters
+    
+    public String getId() {
+        return id;
+    }
+    
+    public void setId(String id) {
+        this.id = id;
+    }
+    
+    public String getUsername() {
+        return username;
+    }
+    
+    public void setUsername(String username) {
+        this.username = username;
+    }
+    
+    public String getPassword() {
+        return password;
+    }
+    
+    public void setPassword(String password) {
+        this.password = password;
+    }
+    
+    public Address getAddress() {
+        return address;
+    }
+    
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+    
+    // Embedded class
+    
+    @Embeddable
+    public static class Address {
+        
+        @Column(name = "street")
+        private String street;
+        
+        @Column(name = "city")
+        private String city;
+        
+        @Column(name = "state")
+        private String state;
+        
+        @Column(name = "zip")
+        private String zip;
+        
+        // Getters and setters
+        
+        public String getStreet() {
+            return street;
+        }
+        
+        public void setStreet(String street) {
+            this.street = street;
+        }
+        
+        public String getCity() {
+            return city;
+        }
+        
+        public void setCity(String city) {
+            this.city = city;
+        }
+        
+        public String getState() {
+            return state;
+        }
+        
+        public void setState(String state) {
+            this.state = state;
+        }
+        
+        public String getZip() {
+            return zip;
+        }
+        
+        public void setZip(String zip) {
+            this.zip = zip;
+        }
+    }
+}1c:["$","div",null,{"className":"typeset typeset-editorial mt-8","children":[["$","p","p-0",{"children":"Mongo JPA, or the Java Persistence API, is a powerful tool that allows developers to interact with MongoDB databases using the standard JPA interface. JPA is a specification for object-relational mapping in Java, which means that it allows developers to map Java classes to database tables and perform CRUD (Create, Read, Update, Delete) operations on those tables using standard Java methods."}],"\n",["$","p","p-1",{"children":"MongoDB is a popular NoSQL database that is widely used in modern web applications due to its flexibility and scalability. With the rise of microservices architecture, many developers are turning to MongoDB as a preferred database solution. However, working with MongoDB can be challenging for developers who are not familiar with NoSQL concepts and query languages."}],"\n",["$","p","p-2",{"children":"That's where Mongo JPA comes in. It provides a simple and intuitive way to work with MongoDB databases, allowing developers to focus on their business logic rather than database implementation details. By using Mongo JPA, developers can take advantage of the powerful features of MongoDB, such as schemaless data modeling, dynamic queries, and horizontal scaling."}],"\n",["$","p","p-3",{"children":"One of the key benefits of using Mongo JPA is that it provides a consistent API for working with different types of databases, including relational databases and NoSQL databases. This means that developers can use the same Java code to interact with MongoDB and other databases, which can simplify their codebase and reduce the learning curve for new developers."}],"\n",["$","p","p-4",{"children":"Another advantage of using Mongo JPA is that it supports the JPA Criteria API, which allows developers to create type-safe queries using Java code. This can help prevent errors and make code easier to maintain, especially for larger projects. Additionally, Mongo JPA supports advanced query features such as aggregation, sorting, and pagination, which can be challenging to implement using raw MongoDB queries."}],"\n",["$","p","p-5",{"children":["To use Mongo JPA, developers can add the necessary dependencies to their project and create entity classes that map to MongoDB collections. They can then use standard JPA methods to interact with the database, such as ",["$","code","code-0",{"children":"find"}]," , ",["$","code","code-1",{"children":"persist"}]," , ",["$","code","code-2",{"children":"merge"}]," , and ",["$","code","code-3",{"children":"remove"}],". Mongo JPA also provides annotations that can be used to define indexes, map embedded objects, and specify other database-related details.\r\nHere an example"]}],"\n",["$","div","pre-0",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"java"}],["$","$L2a",null,{"source":"$2b"}]]}],"$L2c"]}],"\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31"]}]
+1d:["$","$L32","9",{"title":"Spring Mongo JPA - the basics"}]
+1e:["$","script","script-0",{"src":"/_next/static/chunks/0s27n45j539e4.js","async":true}]
+1f:["$","$L33",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@34"}]}]
+29:true
+c:300
+2c:["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-java","children":[["$","span","span-0",{"className":"hljs-meta","children":"@Entity"}],"\r\n",["$","span","span-1",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-2",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-3",{"className":"hljs-title class_","children":"User"}]," {\r\n    \r\n    ",["$","span","span-4",{"className":"hljs-meta","children":"@Id"}],"\r\n    ",["$","span","span-5",{"className":"hljs-keyword","children":"private"}]," String id;\r\n    \r\n    ",["$","span","span-6",{"className":"hljs-meta","children":"@Column(name = \"username\")"}],"\r\n    ",["$","span","span-7",{"className":"hljs-keyword","children":"private"}]," String username;\r\n    \r\n    ",["$","span","span-8",{"className":"hljs-meta","children":"@Column(name = \"password\")"}],"\r\n    ",["$","span","span-9",{"className":"hljs-keyword","children":"private"}]," String password;\r\n    \r\n    ",["$","span","span-10",{"className":"hljs-meta","children":"@Embedded"}],"\r\n    ",["$","span","span-11",{"className":"hljs-keyword","children":"private"}]," Address address;\r\n    \r\n    ",["$","span","span-12",{"className":"hljs-comment","children":"// Getters and setters"}],"\r\n    \r\n    ",["$","span","span-13",{"className":"hljs-keyword","children":"public"}]," String ",["$","span","span-14",{"className":"hljs-title function_","children":"getId"}],["$","span","span-15",{"className":"hljs-params","children":"()"}]," {\r\n        ",["$","span","span-16",{"className":"hljs-keyword","children":"return"}]," id;\r\n    }\r\n    \r\n    ",["$","span","span-17",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-18",{"className":"hljs-keyword","children":"void"}]," ",["$","span","span-19",{"className":"hljs-title function_","children":"setId"}],["$","span","span-20",{"className":"hljs-params","children":"(String id)"}]," {\r\n        ",["$","span","span-21",{"className":"hljs-built_in","children":"this"}],".id = id;\r\n    }\r\n    \r\n    ",["$","span","span-22",{"className":"hljs-keyword","children":"public"}]," String ",["$","span","span-23",{"className":"hljs-title function_","children":"getUsername"}],["$","span","span-24",{"className":"hljs-params","children":"()"}]," {\r\n        ",["$","span","span-25",{"className":"hljs-keyword","children":"return"}]," username;\r\n    }\r\n    \r\n    ",["$","span","span-26",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-27",{"className":"hljs-keyword","children":"void"}]," ",["$","span","span-28",{"className":"hljs-title function_","children":"setUsername"}],["$","span","span-29",{"className":"hljs-params","children":"(String username)"}]," {\r\n        ",["$","span","span-30",{"className":"hljs-built_in","children":"this"}],".username = username;\r\n    }\r\n    \r\n    ",["$","span","span-31",{"className":"hljs-keyword","children":"public"}]," String ",["$","span","span-32",{"className":"hljs-title function_","children":"getPassword"}],["$","span","span-33",{"className":"hljs-params","children":"()"}]," {\r\n        ",["$","span","span-34",{"className":"hljs-keyword","children":"return"}]," password;\r\n    }\r\n    \r\n    ",["$","span","span-35",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-36",{"className":"hljs-keyword","children":"void"}]," ",["$","span","span-37",{"className":"hljs-title function_","children":"setPassword"}],["$","span","span-38",{"className":"hljs-params","children":"(String password)"}]," {\r\n        ",["$","span","span-39",{"className":"hljs-built_in","children":"this"}],".password = password;\r\n    }\r\n    \r\n    ",["$","span","span-40",{"className":"hljs-keyword","children":"public"}]," Address ",["$","span","span-41",{"className":"hljs-title function_","children":"getAddress"}],["$","span","span-42",{"className":"hljs-params","children":"()"}]," {\r\n        ",["$","span","span-43",{"className":"hljs-keyword","children":"return"}]," address;\r\n    }\r\n    \r\n    ",["$","span","span-44",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-45",{"className":"hljs-keyword","children":"void"}]," ","$L35","$L36"," {\r\n        ","$L37",".address = address;\r\n    }\r\n    \r\n    ","$L38","\r\n    \r\n    ","$L39","\r\n    ","$L3a"," ","$L3b"," ","$L3c"," ","$L3d"," {\r\n        \r\n        ","$L3e","\r\n        ","$L3f"," String street;\r\n        \r\n        ","$L40","\r\n        ","$L41"," String city;\r\n        \r\n        ","$L42","\r\n        ","$L43"," String state;\r\n        \r\n        ","$L44","\r\n        ","$L45"," String zip;\r\n        \r\n        ","$L46","\r\n        \r\n        ","$L47"," String ","$L48","$L49"," {\r\n            ","$L4a"," street;\r\n        }\r\n        \r\n        ","$L4b"," ","$L4c"," ","$L4d","$L4e"," {\r\n            ","$L4f",".street = street;\r\n        }\r\n        \r\n        ","$L50"," String ","$L51","$L52"," {\r\n            ","$L53"," city;\r\n        }\r\n        \r\n        ","$L54"," ","$L55"," ","$L56","$L57"," {\r\n            ","$L58",".city = city;\r\n        }\r\n        \r\n        ","$L59"," String ","$L5a","$L5b"," {\r\n            ","$L5c"," state;\r\n        }\r\n        \r\n        ","$L5d"," ","$L5e"," ","$L5f","$L60"," {\r\n            ","$L61",".state = state;\r\n        }\r\n        \r\n        ","$L62"," String ","$L63","$L64"," {\r\n            ","$L65"," zip;\r\n        }\r\n        \r\n        ","$L66"," ","$L67"," ","$L68","$L69"," {\r\n            ","$L6a",".zip = zip;\r\n        }\r\n    }\r\n}\n"]}]}]
+2d:["$","p","p-6",{"children":["In this example, the ",["$","code","code-0",{"children":"User"}]," class is annotated with ",["$","code","code-1",{"children":"@Entity"}],", which tells Mongo JPA that it should be mapped to a MongoDB collection. The ",["$","code","code-2",{"children":"@Id"}]," annotation is used to indicate that the ",["$","code","code-3",{"children":"id"}]," field is the primary key for the collection. The ",["$","code","code-4",{"children":"@Column"}]," annotation is used to specify the names of the fields in the collection.\r\nThe ",["$","code","code-5",{"children":"Address"}]," class is embedded in the ",["$","code","code-6",{"children":"User"}]," class using the ",["$","code","code-7",{"children":"@Embedded"}]," annotation. It is also annotated with ",["$","code","code-8",{"children":"@Embeddable"}],", which indicates that it should be stored as part of the ",["$","code","code-9",{"children":"User"}]," document in the MongoDB collection."]}]
+2e:["$","p","p-7",{"children":["The class above can be used to build a ",["$","code","code-0",{"children":"MongoRepository"}]]}]
+2f:["$","div","pre-1",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"java"}],["$","$L2a",null,{"source":"@Repository\r\npublic interface UserRepository extends MongoRepository<User, String> {\r\n    \r\n    User findByUsername(String username);\r\n    \r\n    List<User> findByAddressCity(String city);\r\n    \r\n    @Query(\"{ 'address.state' : ?0 }\")\r\n    List<User> findByAddressState(String state);\r\n    \r\n    List<User> findByAddressStateAndAddressCity(String state, String city);\r\n    \r\n    default List<User> findUsersByCriteria(String state, String city) {\r\n        Criteria criteria = new Criteria();\r\n        \r\n        if (state != null && !state.isEmpty()) {\r\n            criteria = criteria.and(\"address.state\").is(state);\r\n        }\r\n        \r\n        if (city != null && !city.isEmpty()) {\r\n            criteria = criteria.and(\"address.city\").is(city);\r\n        }\r\n        \r\n        Query query = new Query(criteria);\r\n        return mongoTemplate.find(query, User.class);\r\n    }\r\n}"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-java","children":[["$","span","span-0",{"className":"hljs-meta","children":"@Repository"}],"\r\n",["$","span","span-1",{"className":"hljs-keyword","children":"public"}]," ",["$","span","span-2",{"className":"hljs-keyword","children":"interface"}]," ",["$","span","span-3",{"className":"hljs-title class_","children":"UserRepository"}]," ",["$","span","span-4",{"className":"hljs-keyword","children":"extends"}]," ",["$","span","span-5",{"className":"hljs-title class_","children":"MongoRepository"}],"<User, String> {\r\n    \r\n    User ",["$","span","span-6",{"className":"hljs-title function_","children":"findByUsername"}],["$","span","span-7",{"className":"hljs-params","children":"(String username)"}],";\r\n    \r\n    List<User> ",["$","span","span-8",{"className":"hljs-title function_","children":"findByAddressCity"}],["$","span","span-9",{"className":"hljs-params","children":"(String city)"}],";\r\n    \r\n    ",["$","span","span-10",{"className":"hljs-meta","children":"@Query(\"{ 'address.state' : ?0 }\")"}],"\r\n    List<User> ",["$","span","span-11",{"className":"hljs-title function_","children":"findByAddressState"}],["$","span","span-12",{"className":"hljs-params","children":"(String state)"}],";\r\n    \r\n    List<User> ",["$","span","span-13",{"className":"hljs-title function_","children":"findByAddressStateAndAddressCity"}],["$","span","span-14",{"className":"hljs-params","children":"(String state, String city)"}],";\r\n    \r\n    ",["$","span","span-15",{"className":"hljs-keyword","children":"default"}]," List<User> ",["$","span","span-16",{"className":"hljs-title function_","children":"findUsersByCriteria"}],["$","span","span-17",{"className":"hljs-params","children":"(String state, String city)"}]," {\r\n        ",["$","span","span-18",{"className":"hljs-type","children":"Criteria"}]," ",["$","span","span-19",{"className":"hljs-variable","children":"criteria"}]," ",["$","span","span-20",{"className":"hljs-operator","children":"="}]," ",["$","span","span-21",{"className":"hljs-keyword","children":"new"}]," ",["$","span","span-22",{"className":"hljs-title class_","children":"Criteria"}],"();\r\n        \r\n        ",["$","span","span-23",{"className":"hljs-keyword","children":"if"}]," (state != ",["$","span","span-24",{"className":"hljs-literal","children":"null"}]," && !state.isEmpty()) {\r\n            criteria = criteria.and(",["$","span","span-25",{"className":"hljs-string","children":"\"address.state\""}],").is(state);\r\n        }\r\n        \r\n        ","$L6b"," (city != ","$L6c"," && !city.isEmpty()) {\r\n            criteria = criteria.and(","$L6d",").is(city);\r\n        }\r\n        \r\n        ","$L6e"," ","$L6f"," ","$L70"," ","$L71"," ","$L72","(criteria);\r\n        ","$L73"," mongoTemplate.find(query, User.class);\r\n    }\r\n}\n"]}]}]]}]
+30:["$","p","p-8",{"children":["In this example, the ",["$","code","code-0",{"children":"findUsersByCriteria"}]," method is a custom query that uses ",["$","code","code-1",{"children":"Criteria"}]," to build a dynamic query. ",["$","code","code-2",{"children":"Criteria"}]," is a flexible way to build complex queries with conditions that can change at runtime.\r\nThe method takes two parameters, ",["$","code","code-3",{"children":"state"}]," and ",["$","code","code-4",{"children":"city"}],", which are used to build the ",["$","code","code-5",{"children":"Criteria"}]," object. The method first creates a new ",["$","code","code-6",{"children":"Criteria"}]," object and then adds conditions based on the values of ",["$","code","code-7",{"children":"state"}]," and ",["$","code","code-8",{"children":"city"}],". If the ",["$","code","code-9",{"children":"state"}]," parameter is not null and not empty, it adds a condition to match the ",["$","code","code-10",{"children":"state"}]," field in the ",["$","code","code-11",{"children":"address"}]," object. If the ",["$","code","code-12",{"children":"city"}]," parameter is not null and not empty, it adds a condition to match the ",["$","code","code-13",{"children":"city"}]," field in the ",["$","code","code-14",{"children":"address"}]," object.\r\nFinally, the method creates a new ",["$","code","code-15",{"children":"Query"}]," object with the ",["$","code","code-16",{"children":"Criteria"}]," object and uses ",["$","code","code-17",{"children":"MongoTemplate"}]," to execute the query and return a list of ",["$","code","code-18",{"children":"User"}]," objects."]}]
+31:["$","p","p-9",{"children":"In conclusion, Mongo JPA is a valuable tool for developers who want to work with MongoDB databases using standard Java methods. It provides a consistent and intuitive API that can simplify code and reduce the learning curve for new developers. By leveraging the powerful features of MongoDB, developers can build scalable and flexible applications that can meet the demands of modern web development."}]
+34:null
+c:C
+35:["$","span","span-46",{"className":"hljs-title function_","children":"setAddress"}]
+36:["$","span","span-47",{"className":"hljs-params","children":"(Address address)"}]
+37:["$","span","span-48",{"className":"hljs-built_in","children":"this"}]
+38:["$","span","span-49",{"className":"hljs-comment","children":"// Embedded class"}]
+39:["$","span","span-50",{"className":"hljs-meta","children":"@Embeddable"}]
+3a:["$","span","span-51",{"className":"hljs-keyword","children":"public"}]
+3b:["$","span","span-52",{"className":"hljs-keyword","children":"static"}]
+3c:["$","span","span-53",{"className":"hljs-keyword","children":"class"}]
+3d:["$","span","span-54",{"className":"hljs-title class_","children":"Address"}]
+3e:["$","span","span-55",{"className":"hljs-meta","children":"@Column(name = \"street\")"}]
+3f:["$","span","span-56",{"className":"hljs-keyword","children":"private"}]
+40:["$","span","span-57",{"className":"hljs-meta","children":"@Column(name = \"city\")"}]
+41:["$","span","span-58",{"className":"hljs-keyword","children":"private"}]
+42:["$","span","span-59",{"className":"hljs-meta","children":"@Column(name = \"state\")"}]
+43:["$","span","span-60",{"className":"hljs-keyword","children":"private"}]
+44:["$","span","span-61",{"className":"hljs-meta","children":"@Column(name = \"zip\")"}]
+45:["$","span","span-62",{"className":"hljs-keyword","children":"private"}]
+46:["$","span","span-63",{"className":"hljs-comment","children":"// Getters and setters"}]
+47:["$","span","span-64",{"className":"hljs-keyword","children":"public"}]
+48:["$","span","span-65",{"className":"hljs-title function_","children":"getStreet"}]
+49:["$","span","span-66",{"className":"hljs-params","children":"()"}]
+4a:["$","span","span-67",{"className":"hljs-keyword","children":"return"}]
+4b:["$","span","span-68",{"className":"hljs-keyword","children":"public"}]
+4c:["$","span","span-69",{"className":"hljs-keyword","children":"void"}]
+4d:["$","span","span-70",{"className":"hljs-title function_","children":"setStreet"}]
+4e:["$","span","span-71",{"className":"hljs-params","children":"(String street)"}]
+4f:["$","span","span-72",{"className":"hljs-built_in","children":"this"}]
+50:["$","span","span-73",{"className":"hljs-keyword","children":"public"}]
+51:["$","span","span-74",{"className":"hljs-title function_","children":"getCity"}]
+52:["$","span","span-75",{"className":"hljs-params","children":"()"}]
+53:["$","span","span-76",{"className":"hljs-keyword","children":"return"}]
+54:["$","span","span-77",{"className":"hljs-keyword","children":"public"}]
+55:["$","span","span-78",{"className":"hljs-keyword","children":"void"}]
+56:["$","span","span-79",{"className":"hljs-title function_","children":"setCity"}]
+57:["$","span","span-80",{"className":"hljs-params","children":"(String city)"}]
+58:["$","span","span-81",{"className":"hljs-built_in","children":"this"}]
+59:["$","span","span-82",{"className":"hljs-keyword","children":"public"}]
+5a:["$","span","span-83",{"className":"hljs-title function_","children":"getState"}]
+5b:["$","span","span-84",{"className":"hljs-params","children":"()"}]
+5c:["$","span","span-85",{"className":"hljs-keyword","children":"return"}]
+5d:["$","span","span-86",{"className":"hljs-keyword","children":"public"}]
+5e:["$","span","span-87",{"className":"hljs-keyword","children":"void"}]
+5f:["$","span","span-88",{"className":"hljs-title function_","children":"setState"}]
+60:["$","span","span-89",{"className":"hljs-params","children":"(String state)"}]
+61:["$","span","span-90",{"className":"hljs-built_in","children":"this"}]
+62:["$","span","span-91",{"className":"hljs-keyword","children":"public"}]
+63:["$","span","span-92",{"className":"hljs-title function_","children":"getZip"}]
+64:["$","span","span-93",{"className":"hljs-params","children":"()"}]
+65:["$","span","span-94",{"className":"hljs-keyword","children":"return"}]
+66:["$","span","span-95",{"className":"hljs-keyword","children":"public"}]
+67:["$","span","span-96",{"className":"hljs-keyword","children":"void"}]
+68:["$","span","span-97",{"className":"hljs-title function_","children":"setZip"}]
+69:["$","span","span-98",{"className":"hljs-params","children":"(String zip)"}]
+6a:["$","span","span-99",{"className":"hljs-built_in","children":"this"}]
+6b:["$","span","span-26",{"className":"hljs-keyword","children":"if"}]
+6c:["$","span","span-27",{"className":"hljs-literal","children":"null"}]
+6d:["$","span","span-28",{"className":"hljs-string","children":"\"address.city\""}]
+6e:["$","span","span-29",{"className":"hljs-type","children":"Query"}]
+6f:["$","span","span-30",{"className":"hljs-variable","children":"query"}]
+70:["$","span","span-31",{"className":"hljs-operator","children":"="}]
+71:["$","span","span-32",{"className":"hljs-keyword","children":"new"}]
+72:["$","span","span-33",{"className":"hljs-title class_","children":"Query"}]
+73:["$","span","span-34",{"className":"hljs-keyword","children":"return"}]
+28:0
+e:"$undefined"
+b:"$undefined"
+27:"$undefined"
+20:"$undefined"

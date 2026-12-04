@@ -1,0 +1,374 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/21i02482r63op.js"
+5:"/_next/static/chunks/1xjv_hsdxgle_.js"
+6:"/_next/static/chunks/0xfpfh7787vp-.js"
+7:"/_next/static/chunks/23o3v6kdslfze.js"
+8:"/_next/static/chunks/0n24ty0io7z79.js"
+9:I[339756,["$4","$5","$6","$7","$8"],"default"]
+a:I[837457,["$4","$5","$6","$7","$8"],"default"]
+11:"/_next/static/chunks/2q8t0x_14eas2.js"
+12:"/_next/static/chunks/1i49s6l8eb1jw.js"
+13:"/_next/static/chunks/23wteuzqxp7a5.js"
+14:"/_next/static/chunks/2rp-dz44deyq_.js"
+15:"/_next/static/chunks/3sx695bu6vi9u.js"
+16:"/_next/static/chunks/1nhiln4xofc65.js"
+17:"/_next/static/chunks/2h1sggmthy10o.js"
+18:"/_next/static/chunks/1yl13dedut3h_.js"
+19:"/_next/static/chunks/0s27n45j539e4.js"
+1a:I[522016,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],""]
+1b:I[505014,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"default"]
+21:"ViewportBoundary"
+22:I[897367,["$4","$5","$6","$7","$8"],"$21"]
+23:"MetadataBoundary"
+24:I[897367,["$4","$5","$6","$7","$8"],"$23"]
+25:"$Sreact.suspense"
+26:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","main",null,{"id":"main-content","className":"mx-auto max-w-3xl py-12 sm:py-16","children":[[["$","meta",null,{"property":"og:title","content":"Pasquale Favella | Angular NgRx Signal Store Resource: State Management Revolution"}],["$","meta",null,{"property":"og:description","content":"The Angular Resource API is an exciting new tool that simplifies state management in modern web applications"}],["$","meta",null,{"property":"og:url","content":"https://pasquale-favella.github.io/"}],["$","meta",null,{"property":"og:type","content":"article"}],["$","meta",null,{"property":"og:image","content":"https://pasquale-favella.github.io/og-image.jpg"}],["$","meta",null,{"property":"og:locale","content":"en_US"}],["$","meta",null,{"property":"og:site_name","content":"Pasquale Favella blogfolio"}],[["$","meta","Angular",{"property":"article:tag","content":"Angular"}],["$","meta","Rxjs",{"property":"article:tag","content":"Rxjs"}]]],["$","$L1a",null,{"href":"/blog","children":[["$","$L1b",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"aria-hidden":"true"}]," All articles"],"data-slot":"button","data-variant":"link","data-size":"default","className":"group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 underline-offset-4 hover:underline h-8 gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 min-h-11 px-0 text-link hover:text-primary","ref":null}],["$","article",null,{"className":"mt-8","children":[["$","header",null,{"className":"pb-5 sm:pb-8","children":[["$","time",null,{"dateTime":"2024-12-11T11:59:49Z","className":"text-[0.69rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase","children":"11 December 2024"}],["$","h1",null,{"className":"mt-4 font-editorial text-[clamp(2.5rem,5.5vw,4.15rem)] leading-[1.02] tracking-[-0.055em] wrap-break-word","children":"Angular NgRx Signal Store Resource: State Management Revolution"}],["$","ul",null,{"aria-label":"Article tags","className":"mt-5 flex flex-wrap gap-2","children":[["$","li","Angular",{"children":["$","$L1a",null,{"href":{"pathname":"/blog","query":{"tag":"Angular"}},"children":"Angular","data-slot":"badge","data-variant":"outline","className":"group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3! border-border [a]:hover:bg-muted [a]:hover:text-muted-foreground h-auto min-h-8 text-sm text-link","ref":null}]}],["$","li","Rxjs",{"children":["$","$L1a",null,{"href":{"pathname":"/blog","query":{"tag":"Rxjs"}},"children":"Rxjs","data-slot":"badge","data-variant":"outline","className":"group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3! border-border [a]:hover:bg-muted [a]:hover:text-muted-foreground h-auto min-h-8 text-sm text-link","ref":null}]}]]}]]}],"$L1c"]}],"$L1d"]}],["$L1e"],"$L1f"]}],"p":"$@20","v":null,"s":"$c"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"26","s":[]},"h":65632,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+2:[["children",{"s":"blog","h":131136,"d":{"r":["$","$3","c",{"children":[null,["$","div",null,{"className":"px-(--site-gutter)","children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"}]]
+1:[["children",{"s":"(site)","h":131072,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, interactive-widget=resizes-content"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$25",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pasquale Favella | Angular NgRx Signal Store Resource: State Management Revolution"}],["$","meta","1",{"name":"description","content":"The Angular Resource API is an exciting new tool that simplifies state management in modern web applications"}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","meta","3",{"name":"google-site-verification","content":"BF08ecEW9P2w_w4mwWTU2LxdORMDiIO3XUeZLW7UC4o"}],["$","link","4",{"rel":"icon","href":"/favicon.ico?favicon.19y9errgpdkrz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","5",{"rel":"icon","href":"/icon.png?icon.02c7hlp1z1h6_.png","sizes":"192x192","type":"image/png"}],["$","link","6",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1yf8-bfi5xai-.png","sizes":"180x180","type":"image/png"}],["$","$L26","7",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@27","v":null,"s":"$c"}},"a":"$@28","u":"$@29","b":"U_cyP0rhsgNek34fjlBWq"}
+38:I[426625,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"BlogComments"]
+39:I[897367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+1c:["$","div",null,{"className":"typeset typeset-editorial mt-8","children":[["$","p","p-0",{"children":"The Angular Resource API is an exciting new tool that simplifies state management in modern web applications. Paired with NgRx Signal Store, this powerful combination promises to revolutionize the way developers manage state, fetch data, and enhance performance in Angular applications. The integration of these tools provides businesses with a competitive advantage, streamlining workflows, reducing boilerplate code, and improving application performance."}],"\n",["$","p","p-1",{"children":["In this article, we’ll walk through how to leverage the ",["$","strong","strong-0",{"children":"Resource API"}]," along with NgRx Signal Store to build a state management solution that is both declarative and powerful, with minimal boilerplate and excellent developer ergonomics."]}],"\n",["$","h2","h2-0",{"id":"section-why-the-resource-api","children":["Why the Resource API?",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-why-the-resource-api","children":"#"}]]}],"\n",["$","p","p-2",{"children":["For developers who have been managing state in Angular, the challenges are clear. From dealing with complex services, observables, and multiple action types, to handling data-fetching with external APIs, Angular developers often juggle many complexities. The ",["$","strong","strong-0",{"children":"Resource API"}]," is a leap forward by making asynchronous requests and state management simpler and more intuitive."]}],"\n",["$","h3","h3-0",{"id":"section-what-makes-this-solution-powerful","children":["What Makes This Solution Powerful",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-what-makes-this-solution-powerful","children":"#"}]]}],"\n",["$","ul","ul-0",{"children":["\n",["$","li","li-0",{"children":[["$","strong","strong-0",{"children":"Declarative State Management"}],": Angular's new Resource API makes it easy to manage remote state and cache results with minimal configuration."]}],"\n",["$","li","li-1",{"children":[["$","strong","strong-0",{"children":"Minimal Boilerplate"}],": Less configuration means more productivity. The Resource API and NgRx Signal Store integration reduce the amount of code developers need to write, focusing more on business logic."]}],"\n",["$","li","li-2",{"children":[["$","strong","strong-0",{"children":"Type Safety"}],": Angular's modern tooling ensures that developers are working in a type-safe environment, reducing runtime errors."]}],"\n",["$","li","li-3",{"children":[["$","strong","strong-0",{"children":"Reactive by Design"}],": The combination of NgRx Signal Store and the Resource API offers a reactive paradigm, aligning perfectly with Angular’s change detection and reactivity model."]}],"\n"]}],"\n",["$","h2","h2-1",{"id":"section-implementation-deep-dive","children":["Implementation Deep Dive",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-implementation-deep-dive","children":"#"}]]}],"\n",["$","p","p-3",{"children":["Now that we understand the power behind the ",["$","strong","strong-0",{"children":"Resource API"}],", let’s see how we can combine it with ",["$","strong","strong-1",{"children":"NgRx Signal Store"}]," for an intuitive, scalable state management solution."]}],"\n",["$","h3","h3-1",{"id":"section-setting-up-the-signal-store-feature-with-resource-api","children":["Setting Up the Signal Store Feature with Resource API",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-setting-up-the-signal-store-feature-with-resource-api","children":"#"}]]}],"\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37"]}]
+1d:["$","$L38","26",{"title":"Angular NgRx Signal Store Resource: State Management Revolution"}]
+1e:["$","script","script-0",{"src":"/_next/static/chunks/0s27n45j539e4.js","async":true}]
+1f:["$","$L39",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@3a"}]}]
+29:true
+3b:I[196357,["$4","$5","$6","$7","$8","$11","$12","$13","$14","$15","$16","$17","$18","$19"],"CopyCodeButton"]
+c:300
+3c:T8c8,import {
+  signalStoreFeature,
+  withMethods,
+  type EmptyFeatureResult,
+  type SignalStoreFeature,
+  type SignalStoreFeatureResult,
+  type Prettify,
+  type StateSignals,
+  type WritableStateSource,
+} from '@ngrx/signals';
+import {
+  ResourceOptions,
+  ResourceRef,
+  resource,
+} from '@angular/core';
+
+const lowerFirstLetter = <T extends string>(value: T): Uncapitalize<T> => {
+  if (typeof value !== 'string') {
+    return value;
+  }
+
+  const trimmed = value.trim();
+  const first: string = trimmed.charAt(0).toLowerCase();
+  const rest: string = trimmed.slice(1);
+
+  return `${first}${rest}` as Uncapitalize<T>;
+};
+
+export type ResourceStore<Input extends SignalStoreFeatureResult> = Prettify<
+  StateSignals<Input['state']> & Input['computed'] & Input['methods'] & WritableStateSource<Prettify<Input['state']>>
+>;
+
+export type CreateResourceFn<
+  TDataFn = unknown,
+  Input extends SignalStoreFeatureResult = SignalStoreFeatureResult,
+> = (store: ResourceStore<Input>) => () => ResourceOptions<TDataFn, unknown>;
+
+export type ResourceProp<Name extends string> = `${Uncapitalize<Name>}Resource`;
+
+export type ResourceMethod<TData = unknown> = (() => ResourceRef<TData>) &
+  ResourceRef<TData>;
+
+export const withResourceFeature = <
+  Name extends string,
+  TDataFn = unknown,
+  TData = TDataFn,
+  Input extends SignalStoreFeatureResult = SignalStoreFeatureResult,
+>(
+  name: Name,
+  createResourceFn: CreateResourceFn<TData, NoInfer<Input>>,
+): SignalStoreFeature<
+  Input,
+  EmptyFeatureResult & { methods: Record<ResourceProp<NoInfer<Name>>, ResourceMethod<NoInfer<TData>>> }
+> => {
+
+  return signalStoreFeature(
+    withMethods((store) => {
+
+      const resourceOptions = createResourceFn(store as ResourceStore<NoInfer<Input>>)
+      const resourceTarget = resource(resourceOptions());
+
+      const prop: ResourceProp<NoInfer<Name>> = `${lowerFirstLetter(name)}Resource`;
+
+      return {
+        [prop]: new Proxy(() => resourceTarget, {
+          get: (_, prop) => Reflect.get(resourceTarget, prop),
+          has: (_, prop) => Reflect.has(resourceTarget, prop),
+        }),
+      } as Record<ResourceProp<NoInfer<Name>>, ResourceMethod<NoInfer<TData>>>;
+    }),
+  )
+};2a:["$","div","pre-0",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L3b",null,{"source":"$3c"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-keyword","children":"import"}]," {\r\n  signalStoreFeature,\r\n  withMethods,\r\n  ",["$","span","span-1",{"className":"hljs-keyword","children":"type"}]," ",["$","span","span-2",{"className":"hljs-title class_","children":"EmptyFeatureResult"}],",\r\n  ",["$","span","span-3",{"className":"hljs-keyword","children":"type"}]," ",["$","span","span-4",{"className":"hljs-title class_","children":"SignalStoreFeature"}],",\r\n  ",["$","span","span-5",{"className":"hljs-keyword","children":"type"}]," ",["$","span","span-6",{"className":"hljs-title class_","children":"SignalStoreFeatureResult"}],",\r\n  ","$L3d"," ","$L3e",",\r\n  ","$L3f"," ","$L40",",\r\n  ","$L41"," ","$L42",",\r\n} ","$L43"," ","$L44",";\r\n","$L45"," {\r\n  ","$L46",",\r\n  ","$L47",",\r\n  resource,\r\n} ","$L48"," ","$L49",";\r\n\r\n","$L4a"," lowerFirstLetter = <T ","$L4b"," ","$L4c",">(","$L4d",": T): ","$L4e","<T> => {\r\n  ","$L4f"," (","$L50"," value !== ","$L51",") {\r\n    ","$L52"," value;\r\n  }\r\n\r\n  ","$L53"," trimmed = value.","$L54","();\r\n  ","$L55"," ","$L56",": ","$L57"," = trimmed.","$L58","(","$L59",").","$L5a","();\r\n  ","$L5b"," ","$L5c",": ","$L5d"," = trimmed.","$L5e","(","$L5f",");\r\n\r\n  ","$L60"," ","$L61"," ","$L62"," ","$L63","<T>;\r\n};\r\n\r\n","$L64"," ","$L65"," ","$L66","<","$L67"," ","$L68"," ","$L69","> = ","$L6a","<\r\n  ","$L6b","<","$L6c","[","$L6d","]> & ","$L6e","[","$L6f","] & ","$L70","[","$L71","] & ","$L72","<","$L73","<","$L74","[","$L75","]>>\r\n>;\r\n\r\n","$L76"," ","$L77"," ","$L78","<\r\n  ","$L79"," = ","$L7a",",\r\n  ","$L7b"," ","$L7c"," ","$L7d"," = ","$L7e",",\r\n> = ","$L7f"," ","$L80"," ","$L81","<","$L82",", ","$L83",">;\r\n\r\n","$L84"," ","$L85"," ","$L86","<","$L87"," ","$L88"," ","$L89","> = ","$L8a",";\r\n\r\n","$L8b"," ","$L8c"," ","$L8d","<","$L8e"," = ","$L8f","> = (","$L90"," ","$L91","<","$L92",">) &\r\n  ","$L93","<","$L94",">;\r\n\r\n","$L95"," ","$L96"," withResourceFeature = <\r\n  ","$L97"," ","$L98"," ","$L99",",\r\n  ","$L9a"," = ","$L9b",",\r\n  ","$L9c"," = ","$L9d",",\r\n  ","$L9e"," ","$L9f"," ","$La0"," = ","$La1",",\r\n>(\r\n  ","$La2",": ","$La3",",\r\n  ","$La4",": ","$La5","<","$La6",", ","$La7","<","$La8",">>,\r\n): ","$La9","<\r\n  ","$Laa",",\r\n  ","$Lab"," & { ","$Lac",": ","$Lad","<","$Lae","<","$Laf","<","$Lb0",">>, ","$Lb1","<","$Lb2","<","$Lb3",">>> }\r\n> => {\r\n\r\n  ","$Lb4"," ","$Lb5","(\r\n    ","$Lb6","(","$Lb7"," {\r\n\r\n      ","$Lb8"," resourceOptions = ","$Lb9","(store ","$Lba"," ","$Lbb","<","$Lbc","<","$Lbd",">>)\r\n      ","$Lbe"," resourceTarget = ","$Lbf","(","$Lc0","());\r\n\r\n      ","$Lc1"," ","$Lc2",": ","$Lc3","<","$Lc4","<","$Lc5",">> = ","$Lc6",";\r\n\r\n      ","$Lc7"," {\r\n        [prop]: ","$Lc8"," ","$Lc9","(","$Lca"," resourceTarget, {\r\n          ","$Lcb",": ","$Lcc"," ","$Lcd",".","$Lce","(resourceTarget, prop),\r\n          ","$Lcf",": ","$Ld0"," ","$Ld1",".","$Ld2","(resourceTarget, prop),\r\n        }),\r\n      } ","$Ld3"," ","$Ld4","<","$Ld5","<","$Ld6","<","$Ld7",">>, ","$Ld8","<","$Ld9","<","$Lda",">>>;\r\n    }),\r\n  )\r\n};\n"]}]}]]}]
+2b:["$","h3","h3-2",{"id":"section-creating-the-store-with-resource-feature","children":["Creating the Store with Resource Feature",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-creating-the-store-with-resource-feature","children":"#"}]]}]
+2c:["$","p","p-4",{"children":["Next, let’s create a store with the ",["$","strong","strong-0",{"children":"Resource API"}]," to manage remote data:"]}]
+db:T482,import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
+import { withResourceFeature } from '../store/with-resource.feature';
+import { JsonPipe } from '@angular/common';
+
+const PostStore = signalStore(
+  withState({
+    postId: 1,
+  }),
+  withMethods(store => ({
+    nextPost : () => {
+      patchState(store, (state) => ({
+        postId: state.postId > 9 ? 1 : state.postId + 1
+      }));
+    }
+  })),
+  withResourceFeature('postId', (store) => {
+    return () => {
+      return {
+        request: () => store.postId(),
+        loader: async ({request: postId, abortSignal }) => {
+          const API_URL = 'https://jsonplaceholder.typicode.com'
+
+          const response = await fetch(`${API_URL}/posts/${postId}`, {
+            signal: abortSignal,
+          });
+
+          if(!response.ok) throw new Error(`Error fetching post id: ${postId}`);
+
+          const jsonResponse = await response.json();
+          return jsonResponse as {
+            userId: number;
+            id: number;
+            title: string;
+            body: string;
+          };
+        }
+      };
+    };
+  })
+);2d:["$","div","pre-1",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L3b",null,{"source":"$db"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-keyword","children":"import"}]," { patchState, signalStore, withMethods, withState } ",["$","span","span-1",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-2",{"className":"hljs-string","children":"'@ngrx/signals'"}],";\r\n",["$","span","span-3",{"className":"hljs-keyword","children":"import"}]," { withResourceFeature } ",["$","span","span-4",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-5",{"className":"hljs-string","children":"'../store/with-resource.feature'"}],";\r\n",["$","span","span-6",{"className":"hljs-keyword","children":"import"}]," { ",["$","span","span-7",{"className":"hljs-title class_","children":"JsonPipe"}]," } ",["$","span","span-8",{"className":"hljs-keyword","children":"from"}]," ",["$","span","span-9",{"className":"hljs-string","children":"'@angular/common'"}],";\r\n\r\n",["$","span","span-10",{"className":"hljs-keyword","children":"const"}]," ",["$","span","span-11",{"className":"hljs-title class_","children":"PostStore"}]," = ",["$","span","span-12",{"className":"hljs-title function_","children":"signalStore"}],"(\r\n  ",["$","span","span-13",{"className":"hljs-title function_","children":"withState"}],"({\r\n    ",["$","span","span-14",{"className":"hljs-attr","children":"postId"}],": ",["$","span","span-15",{"className":"hljs-number","children":"1"}],",\r\n  }),\r\n  ",["$","span","span-16",{"className":"hljs-title function_","children":"withMethods"}],"(",["$","span","span-17",{"className":"hljs-function","children":[["$","span","span-0",{"className":"hljs-params","children":"store"}]," =>"]}]," ({\r\n    nextPost : ",["$","span","span-18",{"className":"hljs-function","children":"() =>"}]," {\r\n      ",["$","span","span-19",{"className":"hljs-title function_","children":"patchState"}],"(store, ",["$","span","span-20",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"state"}],") =>"]}]," ({\r\n        ",["$","span","span-21",{"className":"hljs-attr","children":"postId"}],": state.",["$","span","span-22",{"className":"hljs-property","children":"postId"}]," > ","$Ldc"," ? ","$Ldd"," : state.","$Lde"," + ","$Ldf","\r\n      }));\r\n    }\r\n  })),\r\n  ","$Le0","(","$Le1",", ","$Le2"," {\r\n    ","$Le3"," ","$Le4"," {\r\n      ","$Le5"," {\r\n        ","$Le6",": ","$Le7"," store.","$Le8","(),\r\n        ","$Le9",": ","$Lea"," ({","$Leb",": postId, abortSignal }) => {\r\n          ","$Lec"," ","$Led"," = ","$Lee","\r\n\r\n          ","$Lef"," response = ","$Lf0"," ","$Lf1","(","$Lf2",", {\r\n            ","$Lf3",": abortSignal,\r\n          });\r\n\r\n          ","$Lf4","(!response.","$Lf5",") ","$Lf6"," ","$Lf7"," ","$Lf8","(","$Lf9",");\r\n\r\n          ","$Lfa"," jsonResponse = ","$Lfb"," response.","$Lfc","();\r\n          ","$Lfd"," jsonResponse ","$Lfe"," {\r\n            ","$Lff",": ","$L100",";\r\n            ","$L101",": ","$L102",";\r\n            ","$L103",": ","$L104",";\r\n            ","$L105",": ","$L106",";\r\n          };\r\n        }\r\n      };\r\n    };\r\n  })\r\n);\n"]}]}]]}]
+2e:["$","h3","h3-3",{"id":"section-component-integration","children":["Component Integration",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-component-integration","children":"#"}]]}]
+2f:["$","p","p-5",{"children":"Now, let’s wire everything up into a component where we display the fetched data:"}]
+30:["$","div","pre-2",{"className":"not-typeset my-8 min-w-0 overflow-hidden rounded-xl border border-border bg-card/70","children":[["$","div",null,{"className":"flex items-center justify-between gap-3 border-b border-border/70 px-4 py-1.5","children":[["$","span",null,{"className":"font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase","children":"typescript"}],["$","$L3b",null,{"source":"@Component({\r\n  selector: 'app-post-details',\r\n  standalone: true,\r\n  providers: [PostStore],\r\n  imports: [JsonPipe],\r\n  template: `\r\n    @let post = store.postIdResource();\r\n\r\n    @if(post.isLoading()) {\r\n      <div>Loading...</div>\r\n    }\r\n    @if(post.error()) {\r\n      <div>Error</div>\r\n    }\r\n    @if(post.value()) {\r\n      <pre>{{ post.value() | json }}</pre>\r\n    }\r\n\r\n    <button (click)=\"store.nextPost()\">Fetch Next Post</button>\r\n    <button (click)=\"post.reload()\">Refetch Post</button>\r\n  `,\r\n})\r\nexport class ProductDetailsComponent {\r\n  readonly store = inject(PostStore);\r\n}"}]]}],["$","pre",null,{"tabIndex":0,"className":"overflow-x-auto px-4 py-4 font-mono text-sm/relaxed sm:px-5","children":["$","code","code-0",{"className":"hljs language-typescript","children":[["$","span","span-0",{"className":"hljs-meta","children":"@Component"}],"({\r\n  ",["$","span","span-1",{"className":"hljs-attr","children":"selector"}],": ",["$","span","span-2",{"className":"hljs-string","children":"'app-post-details'"}],",\r\n  ",["$","span","span-3",{"className":"hljs-attr","children":"standalone"}],": ",["$","span","span-4",{"className":"hljs-literal","children":"true"}],",\r\n  ",["$","span","span-5",{"className":"hljs-attr","children":"providers"}],": [",["$","span","span-6",{"className":"hljs-title class_","children":"PostStore"}],"],\r\n  ",["$","span","span-7",{"className":"hljs-attr","children":"imports"}],": [",["$","span","span-8",{"className":"hljs-title class_","children":"JsonPipe"}],"],\r\n  ",["$","span","span-9",{"className":"hljs-attr","children":"template"}],": ",["$","span","span-10",{"className":"hljs-string","children":"`\r\n    @let post = store.postIdResource();\r\n\r\n    @if(post.isLoading()) {\r\n      <div>Loading...</div>\r\n    }\r\n    @if(post.error()) {\r\n      <div>Error</div>\r\n    }\r\n    @if(post.value()) {\r\n      <pre>{{ post.value() | json }}</pre>\r\n    }\r\n\r\n    <button (click)=\"store.nextPost()\">Fetch Next Post</button>\r\n    <button (click)=\"post.reload()\">Refetch Post</button>\r\n  `"}],",\r\n})\r\n",["$","span","span-11",{"className":"hljs-keyword","children":"export"}]," ",["$","span","span-12",{"className":"hljs-keyword","children":"class"}]," ",["$","span","span-13",{"className":"hljs-title class_","children":"ProductDetailsComponent"}]," {\r\n  ",["$","span","span-14",{"className":"hljs-keyword","children":"readonly"}]," store = ",["$","span","span-15",{"className":"hljs-title function_","children":"inject"}],"(",["$","span","span-16",{"className":"hljs-title class_","children":"PostStore"}],");\r\n}\n"]}]}]]}]
+31:["$","h2","h2-2",{"id":"section-real-world-benefits","children":["Real-World Benefits",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-real-world-benefits","children":"#"}]]}]
+32:["$","ol","ol-0",{"children":["\n",["$","li","li-0",{"children":[["$","strong","strong-0",{"children":"Simplified State Logic"}],": Less code, more functionality."]}],"\n",["$","li","li-1",{"children":[["$","strong","strong-0",{"children":"Optimized Performance"}],": Built-in caching and background updates."]}],"\n",["$","li","li-2",{"children":[["$","strong","strong-0",{"children":"Easier Debugging"}],": Clear, predictable state transitions."]}],"\n",["$","li","li-3",{"children":[["$","strong","strong-0",{"children":"Faster Development"}],": Focus on logic, not configuration."]}],"\n"]}]
+33:["$","h2","h2-3",{"id":"section-potential-pitfalls-to-watch","children":["Potential Pitfalls to Watch",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-potential-pitfalls-to-watch","children":"#"}]]}]
+34:["$","ul","ul-1",{"children":["\n",["$","li","li-0",{"children":["Always use ",["$","code","code-0",{"children":"inject()"}]," for service dependencies."]}],"\n",["$","li","li-1",{"children":["Leverage ",["$","code","code-0",{"children":"ChangeDetectionStrategy.OnPush"}]," religiously."]}],"\n",["$","li","li-2",{"children":"Handle error states gracefully."}],"\n"]}]
+35:["$","h2","h2-4",{"id":"section-wrapping-up","children":["Wrapping Up",["$","a","a-0",{"className":"article-permalink","aria-label":"Link to this section","href":"#section-wrapping-up","children":"#"}]]}]
+36:["$","p","p-6",{"children":["With the ",["$","strong","strong-0",{"children":"Resource API"}]," in Angular, we are not just looking at a new feature—it's a paradigm shift for how we manage state and fetch data. Combining it with ",["$","strong","strong-1",{"children":"NgRx Signal Store"}]," enables developers to build more reactive, efficient, and maintainable applications with minimal effort. As Angular continues to innovate, tools like this will help shape the future of web development."]}]
+37:["$","p","p-7",{"children":["$","strong","strong-0",{"children":"Happy Coding!"}]}]
+3a:null
+c:C
+3d:["$","span","span-7",{"className":"hljs-keyword","children":"type"}]
+3e:["$","span","span-8",{"className":"hljs-title class_","children":"Prettify"}]
+3f:["$","span","span-9",{"className":"hljs-keyword","children":"type"}]
+40:["$","span","span-10",{"className":"hljs-title class_","children":"StateSignals"}]
+41:["$","span","span-11",{"className":"hljs-keyword","children":"type"}]
+42:["$","span","span-12",{"className":"hljs-title class_","children":"WritableStateSource"}]
+43:["$","span","span-13",{"className":"hljs-keyword","children":"from"}]
+44:["$","span","span-14",{"className":"hljs-string","children":"'@ngrx/signals'"}]
+45:["$","span","span-15",{"className":"hljs-keyword","children":"import"}]
+46:["$","span","span-16",{"className":"hljs-title class_","children":"ResourceOptions"}]
+47:["$","span","span-17",{"className":"hljs-title class_","children":"ResourceRef"}]
+48:["$","span","span-18",{"className":"hljs-keyword","children":"from"}]
+49:["$","span","span-19",{"className":"hljs-string","children":"'@angular/core'"}]
+4a:["$","span","span-20",{"className":"hljs-keyword","children":"const"}]
+4b:["$","span","span-21",{"className":"hljs-keyword","children":"extends"}]
+4c:["$","span","span-22",{"className":"hljs-built_in","children":"string"}]
+4d:["$","span","span-23",{"className":"hljs-attr","children":"value"}]
+4e:["$","span","span-24",{"className":"hljs-title class_","children":"Uncapitalize"}]
+4f:["$","span","span-25",{"className":"hljs-keyword","children":"if"}]
+50:["$","span","span-26",{"className":"hljs-keyword","children":"typeof"}]
+51:["$","span","span-27",{"className":"hljs-string","children":"'string'"}]
+52:["$","span","span-28",{"className":"hljs-keyword","children":"return"}]
+53:["$","span","span-29",{"className":"hljs-keyword","children":"const"}]
+54:["$","span","span-30",{"className":"hljs-title function_","children":"trim"}]
+55:["$","span","span-31",{"className":"hljs-keyword","children":"const"}]
+56:["$","span","span-32",{"className":"hljs-attr","children":"first"}]
+57:["$","span","span-33",{"className":"hljs-built_in","children":"string"}]
+58:["$","span","span-34",{"className":"hljs-title function_","children":"charAt"}]
+59:["$","span","span-35",{"className":"hljs-number","children":"0"}]
+5a:["$","span","span-36",{"className":"hljs-title function_","children":"toLowerCase"}]
+5b:["$","span","span-37",{"className":"hljs-keyword","children":"const"}]
+5c:["$","span","span-38",{"className":"hljs-attr","children":"rest"}]
+5d:["$","span","span-39",{"className":"hljs-built_in","children":"string"}]
+5e:["$","span","span-40",{"className":"hljs-title function_","children":"slice"}]
+5f:["$","span","span-41",{"className":"hljs-number","children":"1"}]
+60:["$","span","span-42",{"className":"hljs-keyword","children":"return"}]
+61:["$","span","span-43",{"className":"hljs-string","children":["`",["$","span","span-0",{"className":"hljs-subst","children":"$${first}"}],["$","span","span-1",{"className":"hljs-subst","children":"$${rest}"}],"`"]}]
+62:["$","span","span-44",{"className":"hljs-keyword","children":"as"}]
+63:["$","span","span-45",{"className":"hljs-title class_","children":"Uncapitalize"}]
+64:["$","span","span-46",{"className":"hljs-keyword","children":"export"}]
+65:["$","span","span-47",{"className":"hljs-keyword","children":"type"}]
+66:["$","span","span-48",{"className":"hljs-title class_","children":"ResourceStore"}]
+67:["$","span","span-49",{"className":"hljs-title class_","children":"Input"}]
+68:["$","span","span-50",{"className":"hljs-keyword","children":"extends"}]
+69:["$","span","span-51",{"className":"hljs-title class_","children":"SignalStoreFeatureResult"}]
+6a:["$","span","span-52",{"className":"hljs-title class_","children":"Prettify"}]
+6b:["$","span","span-53",{"className":"hljs-title class_","children":"StateSignals"}]
+6c:["$","span","span-54",{"className":"hljs-title class_","children":"Input"}]
+6d:["$","span","span-55",{"className":"hljs-string","children":"'state'"}]
+6e:["$","span","span-56",{"className":"hljs-title class_","children":"Input"}]
+6f:["$","span","span-57",{"className":"hljs-string","children":"'computed'"}]
+70:["$","span","span-58",{"className":"hljs-title class_","children":"Input"}]
+71:["$","span","span-59",{"className":"hljs-string","children":"'methods'"}]
+72:["$","span","span-60",{"className":"hljs-title class_","children":"WritableStateSource"}]
+73:["$","span","span-61",{"className":"hljs-title class_","children":"Prettify"}]
+74:["$","span","span-62",{"className":"hljs-title class_","children":"Input"}]
+75:["$","span","span-63",{"className":"hljs-string","children":"'state'"}]
+76:["$","span","span-64",{"className":"hljs-keyword","children":"export"}]
+77:["$","span","span-65",{"className":"hljs-keyword","children":"type"}]
+78:["$","span","span-66",{"className":"hljs-title class_","children":"CreateResourceFn"}]
+79:["$","span","span-67",{"className":"hljs-title class_","children":"TDataFn"}]
+7a:["$","span","span-68",{"className":"hljs-built_in","children":"unknown"}]
+7b:["$","span","span-69",{"className":"hljs-title class_","children":"Input"}]
+7c:["$","span","span-70",{"className":"hljs-keyword","children":"extends"}]
+7d:["$","span","span-71",{"className":"hljs-title class_","children":"SignalStoreFeatureResult"}]
+7e:["$","span","span-72",{"className":"hljs-title class_","children":"SignalStoreFeatureResult"}]
+7f:["$","span","span-73",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":[["$","span","span-0",{"className":"hljs-attr","children":"store"}],": ",["$","span","span-1",{"className":"hljs-title class_","children":"ResourceStore"}],"<",["$","span","span-2",{"className":"hljs-title class_","children":"Input"}],">"]}],") =>"]}]
+80:["$","span","span-74",{"className":"hljs-function","children":"() =>"}]
+81:["$","span","span-75",{"className":"hljs-title class_","children":"ResourceOptions"}]
+82:["$","span","span-76",{"className":"hljs-title class_","children":"TDataFn"}]
+83:["$","span","span-77",{"className":"hljs-built_in","children":"unknown"}]
+84:["$","span","span-78",{"className":"hljs-keyword","children":"export"}]
+85:["$","span","span-79",{"className":"hljs-keyword","children":"type"}]
+86:["$","span","span-80",{"className":"hljs-title class_","children":"ResourceProp"}]
+87:["$","span","span-81",{"className":"hljs-title class_","children":"Name"}]
+88:["$","span","span-82",{"className":"hljs-keyword","children":"extends"}]
+89:["$","span","span-83",{"className":"hljs-built_in","children":"string"}]
+8a:["$","span","span-84",{"className":"hljs-string","children":["`",["$","span","span-0",{"className":"hljs-subst","children":"$${Uncapitalize<Name>}"}],"Resource`"]}]
+8b:["$","span","span-85",{"className":"hljs-keyword","children":"export"}]
+8c:["$","span","span-86",{"className":"hljs-keyword","children":"type"}]
+8d:["$","span","span-87",{"className":"hljs-title class_","children":"ResourceMethod"}]
+8e:["$","span","span-88",{"className":"hljs-title class_","children":"TData"}]
+8f:["$","span","span-89",{"className":"hljs-built_in","children":"unknown"}]
+90:["$","span","span-90",{"className":"hljs-function","children":"() =>"}]
+91:["$","span","span-91",{"className":"hljs-title class_","children":"ResourceRef"}]
+92:["$","span","span-92",{"className":"hljs-title class_","children":"TData"}]
+93:["$","span","span-93",{"className":"hljs-title class_","children":"ResourceRef"}]
+94:["$","span","span-94",{"className":"hljs-title class_","children":"TData"}]
+95:["$","span","span-95",{"className":"hljs-keyword","children":"export"}]
+96:["$","span","span-96",{"className":"hljs-keyword","children":"const"}]
+97:["$","span","span-97",{"className":"hljs-title class_","children":"Name"}]
+98:["$","span","span-98",{"className":"hljs-keyword","children":"extends"}]
+99:["$","span","span-99",{"className":"hljs-built_in","children":"string"}]
+9a:["$","span","span-100",{"className":"hljs-title class_","children":"TDataFn"}]
+9b:["$","span","span-101",{"className":"hljs-built_in","children":"unknown"}]
+9c:["$","span","span-102",{"className":"hljs-title class_","children":"TData"}]
+9d:["$","span","span-103",{"className":"hljs-title class_","children":"TDataFn"}]
+9e:["$","span","span-104",{"className":"hljs-title class_","children":"Input"}]
+9f:["$","span","span-105",{"className":"hljs-keyword","children":"extends"}]
+a0:["$","span","span-106",{"className":"hljs-title class_","children":"SignalStoreFeatureResult"}]
+a1:["$","span","span-107",{"className":"hljs-title class_","children":"SignalStoreFeatureResult"}]
+a2:["$","span","span-108",{"className":"hljs-attr","children":"name"}]
+a3:["$","span","span-109",{"className":"hljs-title class_","children":"Name"}]
+a4:["$","span","span-110",{"className":"hljs-attr","children":"createResourceFn"}]
+a5:["$","span","span-111",{"className":"hljs-title class_","children":"CreateResourceFn"}]
+a6:["$","span","span-112",{"className":"hljs-title class_","children":"TData"}]
+a7:["$","span","span-113",{"className":"hljs-title class_","children":"NoInfer"}]
+a8:["$","span","span-114",{"className":"hljs-title class_","children":"Input"}]
+a9:["$","span","span-115",{"className":"hljs-title class_","children":"SignalStoreFeature"}]
+aa:["$","span","span-116",{"className":"hljs-title class_","children":"Input"}]
+ab:["$","span","span-117",{"className":"hljs-title class_","children":"EmptyFeatureResult"}]
+ac:["$","span","span-118",{"className":"hljs-attr","children":"methods"}]
+ad:["$","span","span-119",{"className":"hljs-title class_","children":"Record"}]
+ae:["$","span","span-120",{"className":"hljs-title class_","children":"ResourceProp"}]
+af:["$","span","span-121",{"className":"hljs-title class_","children":"NoInfer"}]
+b0:["$","span","span-122",{"className":"hljs-title class_","children":"Name"}]
+b1:["$","span","span-123",{"className":"hljs-title class_","children":"ResourceMethod"}]
+b2:["$","span","span-124",{"className":"hljs-title class_","children":"NoInfer"}]
+b3:["$","span","span-125",{"className":"hljs-title class_","children":"TData"}]
+b4:["$","span","span-126",{"className":"hljs-keyword","children":"return"}]
+b5:["$","span","span-127",{"className":"hljs-title function_","children":"signalStoreFeature"}]
+b6:["$","span","span-128",{"className":"hljs-title function_","children":"withMethods"}]
+b7:["$","span","span-129",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"store"}],") =>"]}]
+b8:["$","span","span-130",{"className":"hljs-keyword","children":"const"}]
+b9:["$","span","span-131",{"className":"hljs-title function_","children":"createResourceFn"}]
+ba:["$","span","span-132",{"className":"hljs-keyword","children":"as"}]
+bb:["$","span","span-133",{"className":"hljs-title class_","children":"ResourceStore"}]
+bc:["$","span","span-134",{"className":"hljs-title class_","children":"NoInfer"}]
+bd:["$","span","span-135",{"className":"hljs-title class_","children":"Input"}]
+be:["$","span","span-136",{"className":"hljs-keyword","children":"const"}]
+bf:["$","span","span-137",{"className":"hljs-title function_","children":"resource"}]
+c0:["$","span","span-138",{"className":"hljs-title function_","children":"resourceOptions"}]
+c1:["$","span","span-139",{"className":"hljs-keyword","children":"const"}]
+c2:["$","span","span-140",{"className":"hljs-attr","children":"prop"}]
+c3:["$","span","span-141",{"className":"hljs-title class_","children":"ResourceProp"}]
+c4:["$","span","span-142",{"className":"hljs-title class_","children":"NoInfer"}]
+c5:["$","span","span-143",{"className":"hljs-title class_","children":"Name"}]
+c6:["$","span","span-144",{"className":"hljs-string","children":["`",["$","span","span-0",{"className":"hljs-subst","children":"$${lowerFirstLetter(name)}"}],"Resource`"]}]
+c7:["$","span","span-145",{"className":"hljs-keyword","children":"return"}]
+c8:["$","span","span-146",{"className":"hljs-keyword","children":"new"}]
+c9:["$","span","span-147",{"className":"hljs-title class_","children":"Proxy"}]
+ca:["$","span","span-148",{"className":"hljs-function","children":"() =>"}]
+cb:["$","span","span-149",{"className":"hljs-attr","children":"get"}]
+cc:["$","span","span-150",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"_, prop"}],") =>"]}]
+cd:["$","span","span-151",{"className":"hljs-title class_","children":"Reflect"}]
+ce:["$","span","span-152",{"className":"hljs-title function_","children":"get"}]
+cf:["$","span","span-153",{"className":"hljs-attr","children":"has"}]
+d0:["$","span","span-154",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"_, prop"}],") =>"]}]
+d1:["$","span","span-155",{"className":"hljs-title class_","children":"Reflect"}]
+d2:["$","span","span-156",{"className":"hljs-title function_","children":"has"}]
+d3:["$","span","span-157",{"className":"hljs-keyword","children":"as"}]
+d4:["$","span","span-158",{"className":"hljs-title class_","children":"Record"}]
+d5:["$","span","span-159",{"className":"hljs-title class_","children":"ResourceProp"}]
+d6:["$","span","span-160",{"className":"hljs-title class_","children":"NoInfer"}]
+d7:["$","span","span-161",{"className":"hljs-title class_","children":"Name"}]
+d8:["$","span","span-162",{"className":"hljs-title class_","children":"ResourceMethod"}]
+d9:["$","span","span-163",{"className":"hljs-title class_","children":"NoInfer"}]
+da:["$","span","span-164",{"className":"hljs-title class_","children":"TData"}]
+dc:["$","span","span-23",{"className":"hljs-number","children":"9"}]
+dd:["$","span","span-24",{"className":"hljs-number","children":"1"}]
+de:["$","span","span-25",{"className":"hljs-property","children":"postId"}]
+df:["$","span","span-26",{"className":"hljs-number","children":"1"}]
+e0:["$","span","span-27",{"className":"hljs-title function_","children":"withResourceFeature"}]
+e1:["$","span","span-28",{"className":"hljs-string","children":"'postId'"}]
+e2:["$","span","span-29",{"className":"hljs-function","children":["(",["$","span","span-0",{"className":"hljs-params","children":"store"}],") =>"]}]
+e3:["$","span","span-30",{"className":"hljs-keyword","children":"return"}]
+e4:["$","span","span-31",{"className":"hljs-function","children":"() =>"}]
+e5:["$","span","span-32",{"className":"hljs-keyword","children":"return"}]
+e6:["$","span","span-33",{"className":"hljs-attr","children":"request"}]
+e7:["$","span","span-34",{"className":"hljs-function","children":"() =>"}]
+e8:["$","span","span-35",{"className":"hljs-title function_","children":"postId"}]
+e9:["$","span","span-36",{"className":"hljs-attr","children":"loader"}]
+ea:["$","span","span-37",{"className":"hljs-title function_","children":"async"}]
+eb:["$","span","span-38",{"className":"hljs-attr","children":"request"}]
+ec:["$","span","span-39",{"className":"hljs-keyword","children":"const"}]
+ed:["$","span","span-40",{"className":"hljs-variable constant_","children":"API_URL"}]
+ee:["$","span","span-41",{"className":"hljs-string","children":"'https://jsonplaceholder.typicode.com'"}]
+ef:["$","span","span-42",{"className":"hljs-keyword","children":"const"}]
+f0:["$","span","span-43",{"className":"hljs-keyword","children":"await"}]
+f1:["$","span","span-44",{"className":"hljs-title function_","children":"fetch"}]
+f2:["$","span","span-45",{"className":"hljs-string","children":["`",["$","span","span-0",{"className":"hljs-subst","children":"$${API_URL}"}],"/posts/",["$","span","span-1",{"className":"hljs-subst","children":"$${postId}"}],"`"]}]
+f3:["$","span","span-46",{"className":"hljs-attr","children":"signal"}]
+f4:["$","span","span-47",{"className":"hljs-keyword","children":"if"}]
+f5:["$","span","span-48",{"className":"hljs-property","children":"ok"}]
+f6:["$","span","span-49",{"className":"hljs-keyword","children":"throw"}]
+f7:["$","span","span-50",{"className":"hljs-keyword","children":"new"}]
+f8:["$","span","span-51",{"className":"hljs-title class_","children":"Error"}]
+f9:["$","span","span-52",{"className":"hljs-string","children":["`Error fetching post id: ",["$","span","span-0",{"className":"hljs-subst","children":"$${postId}"}],"`"]}]
+fa:["$","span","span-53",{"className":"hljs-keyword","children":"const"}]
+fb:["$","span","span-54",{"className":"hljs-keyword","children":"await"}]
+fc:["$","span","span-55",{"className":"hljs-title function_","children":"json"}]
+fd:["$","span","span-56",{"className":"hljs-keyword","children":"return"}]
+fe:["$","span","span-57",{"className":"hljs-keyword","children":"as"}]
+ff:["$","span","span-58",{"className":"hljs-attr","children":"userId"}]
+100:["$","span","span-59",{"className":"hljs-built_in","children":"number"}]
+101:["$","span","span-60",{"className":"hljs-attr","children":"id"}]
+102:["$","span","span-61",{"className":"hljs-built_in","children":"number"}]
+103:["$","span","span-62",{"className":"hljs-attr","children":"title"}]
+104:["$","span","span-63",{"className":"hljs-built_in","children":"string"}]
+105:["$","span","span-64",{"className":"hljs-attr","children":"body"}]
+106:["$","span","span-65",{"className":"hljs-built_in","children":"string"}]
+28:0
+e:"$undefined"
+b:"$undefined"
+27:"$undefined"
+20:"$undefined"

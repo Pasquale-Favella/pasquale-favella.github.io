@@ -1,0 +1,10 @@
+:HL["/_next/static/chunks/2yjola02_sxui.css","style"]
+:HL["/_next/static/chunks/1zp0q11putt7j.css","style"]
+:HL["/_next/static/media/bodoni_moda_latin_wght_italic-s.p.2ebojhi24cjg8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/bodoni_moda_latin_wght_normal-s.p.328xhr0-_klet.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/inter_latin_wght_normal-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"14","s":[]},"h":65632,"c":"$Q4"}]]
+2:[["children",{"s":"blog","h":131136,"c":"$Q3"}]]
+1:[["children",{"s":"(site)","h":131072,"c":"$Q2"}]]
+0:{"b":"U_cyP0rhsgNek34fjlBWq","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
