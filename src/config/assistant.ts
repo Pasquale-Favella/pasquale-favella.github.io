@@ -100,7 +100,7 @@ export const assistantProfile = {
 
 export const assistantSuggestions = [
   "Why would a team hire Pasquale?",
-  "What has he written about Kafka?",
+  "Why did he leave chemistry?",
   "Summarise his latest article",
   "Which projects is he working on?",
 ] as const;
