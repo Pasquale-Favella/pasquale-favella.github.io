@@ -214,12 +214,18 @@ export function StoryThread() {
     const main = svg.current?.parentElement;
     if (!main) return;
     let frame = 0;
+    let placed = false;
     const build = () => {
       frame = 0;
       top.current = main.getBoundingClientRect().top + window.scrollY;
       viewport.set(window.innerHeight);
       const next = layoutStory(main);
       if (next) {
+        // The spring was created with placeholder measurements (an 800px viewport, `main` at the top
+        // of the page). Start it at the real reading line, or it would ink in a stretch of the thread
+        // and pull it back as it settles: on a phone, where the hero is short, that shows as a flash.
+        if (!placed) inked.jump(scrollY.get() + window.innerHeight * 0.72 - top.current);
+        placed = true;
         arriveAt.current = next.sun.at;
         // Mounting the whole circuit is a large render: let React slice it around user input.
         startTransition(() => setStory(next));
@@ -251,7 +257,7 @@ export function StoryThread() {
       observer.disconnect();
       window.removeEventListener("resize", relayout);
     };
-  }, [viewport]);
+  }, [viewport, inked, scrollY]);
 
   useEffect(() => {
     if (still) finale.jump(1);
